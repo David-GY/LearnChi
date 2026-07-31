@@ -42,4 +42,22 @@ export const lessons = [
   { id:"community", level:"HSK 3–4 · MOE B", title:"People & community", goal:"Ask for directions, make plans, and compare register in both languages.", mandarin:"qǐngwèn, chēzhàn zài nǎlǐ?", hokkien:"chhiáⁿ-mn̄g, chhia-thâu tī tó-uī?", drills:["Map a neighbourhood", "Role-play a market exchange", "Contrast polite question frames"] },
   { id:"work-study", level:"HSK 5–6 · MOE B", title:"Work, study & opinions", goal:"Explain plans, reasons, and preferences in connected speech.", mandarin:"wǒ rènwéi zhège fāng'àn hěn shíjì", hokkien:"góa kā-kì tio̍h chit ê hong-àn chin si̍t-chài", drills:["Link clauses with reasons", "Read a short notice", "Record a 45-second opinion"] },
   { id:"culture", level:"HSK 7–9 · MOE C", title:"Culture & public life", goal:"Discuss culture, education, and society with register awareness.", mandarin:"wénhuà chuánchéng xūyào chuàngxīn", hokkien:"bûn-hòa thoân-sêng su-iàu chhòng-sin", drills:["Annotate an editorial", "Compare formal vocabulary", "Use an idiom or proverb in context"] },
+  { id:"filipino-family", level:"Philippine Chinese context", title:"Family, kinship & respect", goal:"Learn the kinship words that often anchor heritage-language conversations, then record your family’s own form.", mandarin:"wǒ qù gēn āgōng āpó chīfàn", hokkien:"góa khì kah a-kong a-má chia̍h-pn̄g", drills:["Build a family tree", "Ask an elder which variety your family uses", "Save family-specific alternatives as notes"] },
+  { id:"shop-community", level:"Philippine Chinese context", title:"Shop, food & community", goal:"Practise heritage-community situations while separating shared Hokkien roots from local Philippine usage.", mandarin:"wǒmen qù diànlǐ mǎ dōngxi", hokkien:"lán lâi khì tiàm niá-mi̍h", drills:["Role-play customer and shopkeeper", "Label a family business", "Compare a borrowed Filipino word with your household form"] },
+  { id:"heritage-story", level:"Philippine Chinese context", title:"Heritage story lab", goal:"Interview relatives ethically, preserve a short story, and tag uncertain vocabulary for review.", mandarin:"zhè shì wǒmen jiātíng de gùshì", hokkien:"che sī lán ka-têng ê kò͘-sū", drills:["Prepare an interview prompt", "Transcribe one minute of speech", "Mark Taiwanese-reference vs family-variety forms"] },
+];
+
+export const philippineChineseContext = [
+  { han:"阿公", poj:"a-kong", meaning:"grandfather / elder male relative", note:"Kinship terms are a strong bridge into Philippine Chinese family speech." },
+  { han:"阿媽", poj:"a-má", meaning:"grandmother / elder female relative", note:"Ask relatives whether the household has another preferred form." },
+  { han:"厝", poj:"chhù", meaning:"home; house", note:"Use for mapping the places where heritage language is heard." },
+  { han:"店", poj:"tiàm", meaning:"shop; store", note:"Useful for family-business and market role-plays." },
+  { han:"食飯", poj:"chia̍h-pn̄g", meaning:"eat a meal", note:"A tone-sandhi practice phrase: chia̍h8 → chia̍h4 before pn̄g7." },
+  { han:"逐家", poj:"ta̍k-ke", meaning:"everyone", note:"Use in family invitations and group greetings." },
+  { han:"朋友", poj:"pêⁿ-iú", meaning:"friend", note:"A core relationship word for school and community contexts." },
+  { han:"生理", poj:"seng-lí", meaning:"business; trade", note:"Taiwanese-reference form; confirm family-local usage before production practice." },
+  { han:"拜拜", poj:"pài-pài", meaning:"worship; pay respects", note:"Treat religious and family practices as learner-led, context-sensitive topics." },
+  { han:"故事", poj:"kò͘-sū", meaning:"story", note:"Use for oral-history and family interview lessons." },
+  { han:"學校", poj:"ha̍k-hāu", meaning:"school", note:"A bridge from heritage speech to everyday student life." },
+  { han:"先生", poj:"sian-siⁿ", meaning:"teacher; Mr.", note:"Register and local usage may differ by family and generation." },
 ];

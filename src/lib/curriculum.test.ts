@@ -1,4 +1,4 @@
-import { curriculum, lessons, sampleSandhi, starterVocabulary } from "./curriculum";
+import { curriculum, lessons, philippineChineseContext, sampleSandhi, starterVocabulary } from "./curriculum";
 
 describe("starter curriculum", () => {
   it("covers the complete HSK/MOE presentation curve", () => {
@@ -11,7 +11,11 @@ describe("starter curriculum", () => {
     expect(sampleSandhi[0]).toMatchObject({ base:"chia̍h8", spoken:"chia̍h4", changed:true });
   });
   it("contains increasing-depth bilingual lesson practice", () => {
-    expect(lessons).toHaveLength(5);
+    expect(lessons).toHaveLength(8);
     expect(lessons.every((lesson) => lesson.mandarin && lesson.hokkien && lesson.drills.length >= 3)).toBe(true);
+  });
+  it("keeps Philippine Chinese materials explicitly variation-aware", () => {
+    expect(philippineChineseContext).toHaveLength(12);
+    expect(philippineChineseContext.every((item) => item.poj && item.note)).toBe(true);
   });
 });
