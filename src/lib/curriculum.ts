@@ -35,3 +35,11 @@ export const curriculum = [
   { band:"HSK 4–6", hokkien:"MOE B", focus:"Connected speech, grammar, character contrasts", units:["Travel & community", "Work & study", "News & opinions"] },
   { band:"HSK 7–9", hokkien:"MOE C", focus:"Academic registers, professional fluency, idioms", units:["Society & culture", "Research & debate", "Chengyu & rhetoric"] }
 ];
+
+export const lessons = [
+  { id:"sound-foundations", level:"HSK 1 · MOE A", title:"Sound foundations", goal:"Introduce yourself with clear initials, finals, tones, and everyday courtesy.", mandarin:"nǐ hǎo · wǒ jiào…", hokkien:"lí-hó · góa kiò…", drills:["Hear and sort Mandarin tone pairs", "Read POJ vowels and nasal markers", "Shadow a two-turn greeting"] },
+  { id:"food-routine", level:"HSK 2 · MOE A", title:"Food & daily routines", goal:"Order a meal and describe your day while noticing Hokkien tone changes.", mandarin:"wǒ xiǎng chī fàn", hokkien:"góa beh chia̍h-pn̄g", drills:["Build a meal sentence", "Trace 飯 / 饭", "Mark chia̍h8 → chia̍h4 before pn̄g7"] },
+  { id:"community", level:"HSK 3–4 · MOE B", title:"People & community", goal:"Ask for directions, make plans, and compare register in both languages.", mandarin:"qǐngwèn, chēzhàn zài nǎlǐ?", hokkien:"chhiáⁿ-mn̄g, chhia-thâu tī tó-uī?", drills:["Map a neighbourhood", "Role-play a market exchange", "Contrast polite question frames"] },
+  { id:"work-study", level:"HSK 5–6 · MOE B", title:"Work, study & opinions", goal:"Explain plans, reasons, and preferences in connected speech.", mandarin:"wǒ rènwéi zhège fāng'àn hěn shíjì", hokkien:"góa kā-kì tio̍h chit ê hong-àn chin si̍t-chài", drills:["Link clauses with reasons", "Read a short notice", "Record a 45-second opinion"] },
+  { id:"culture", level:"HSK 7–9 · MOE C", title:"Culture & public life", goal:"Discuss culture, education, and society with register awareness.", mandarin:"wénhuà chuánchéng xūyào chuàngxīn", hokkien:"bûn-hòa thoân-sêng su-iàu chhòng-sin", drills:["Annotate an editorial", "Compare formal vocabulary", "Use an idiom or proverb in context"] },
+];
