@@ -9,7 +9,7 @@ describe("LearningStudio", () => {
   it("starts with global language, character, and phonetic choices", async () => {
     const user = userEvent.setup();
     renderStudio();
-    expect(screen.getByRole("heading", { name: /Choose how you want to learn Chinese/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Chinese for real life/i })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /学习 Simplified/i }));
     await user.click(screen.getByRole("button", { name: /Kuoyin/i }));
     await user.click(screen.getByRole("button", { name: /Browse Mandarin lessons/i }));

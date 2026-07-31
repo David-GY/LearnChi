@@ -1,0 +1,31 @@
+.brand { margin-bottom: 2rem; }
+.home-hero { grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; margin-bottom: 1.75rem; }
+.home-hero h1 { max-width: 18ch; font-size: clamp(2.8rem, 5vw, 4.4rem); }
+.home-hero > div > p:last-child { margin-bottom: 0; }
+.home-stats { min-width: 17rem; }
+
+.preference-panel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding: 1.25rem; }
+.preference-step { display: block; margin: 0; padding: .75rem; border: 0; }
+.preference-step > span { display: none; }
+.preference-step h2 { font-size: 1rem; }
+.preference-step p { min-height: 2.3rem; margin: .25rem 0 .75rem; font-size: .84rem; }
+.preference-panel .choice-grid.two, .preference-panel .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.preference-panel .choice-grid button, .preference-panel .choice-row button { min-width: 0; padding: .7rem; }
+.preference-panel .choice-grid b { font-size: 1.3rem; }
+.preference-panel .choice-row b { font-size: 1rem; }
+.primary-cta { grid-column: 1 / -1; }
+
+.catalog-header { margin-bottom: 1.5rem; }
+.catalog-header h1 { font-size: clamp(2.2rem, 4vw, 3.6rem); }
+.level-intro { padding: 1.25rem 0; }
+.catalog-card { min-height: 24rem; }
+.catalog-card h2 + p { margin-bottom: .75rem; }
+.lesson-meta { display: flex; flex-wrap: wrap; gap: .35rem; }
+.lesson-meta span { padding: .28rem .5rem; border-radius: 999px; background: #eef5ef; color: #497460; font-size: .72rem; font-weight: 700; }
+.lesson-focus { margin: .75rem 0; color: #526158; font-size: .9rem; }
+
+@media (max-width: 960px) {
+  .preference-panel { grid-template-columns: 1fr; }
+  .preference-step { padding: .5rem; }
+  .preference-step p { min-height: 0; }
+}

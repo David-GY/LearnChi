@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./styles.css";
+import "./declutter.css";
 import "./mobile.css";
 import { DisplayPreferencesProvider } from "@/context/DisplayPreferences";
 
