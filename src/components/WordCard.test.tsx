@@ -38,9 +38,9 @@ describe("WordCard global preferences", () => {
     expect(screen.getByRole("heading", { name: "台湾" })).toBeInTheDocument();
     expect(screen.getByLabelText("phonetic reading")).toHaveTextContent("ㄊㄞˊ ㄨㄢ");
   });
-  it("renders accessible, lazily loaded audio", () => {
+  it("renders accessible mapped audio", () => {
     render(<DisplayPreferencesProvider><WordCard word={word} /></DisplayPreferencesProvider>);
     expect(screen.getByLabelText("Play mandarin audio")).toBeEnabled();
-    expect(document.querySelector("audio")).toHaveAttribute("preload", "none");
+    expect(document.querySelector("audio")).toHaveAttribute("preload", "metadata");
   });
 });
