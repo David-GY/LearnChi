@@ -1,0 +1,9 @@
+@font-face { font-family: "Noto Serif TC"; src: local("Noto Serif TC"); font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #19211d; background: #f8f8f5; font-family: system-ui, sans-serif; }
+main { max-width: 42rem; margin: 4rem auto; padding: 0 1.25rem; }
+.controls { display: flex; gap: 1rem; margin: 1.5rem 0; }
+.word-card { background: white; border-radius: 1rem; padding: 1.5rem; box-shadow: 0 8px 24px #17231a12; }
+.word-card__language { color: #557363; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
+.word-card h2 { margin: .25rem 0; font-size: 3rem; }.font-songti { font-family: "Noto Serif TC", serif; }
+button, select { padding: .5rem .75rem; border-radius: .5rem; border: 1px solid #b9c5bc; background: white; }

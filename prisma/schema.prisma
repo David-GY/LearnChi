@@ -1,0 +1,79 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
+
+enum Language { MANDARIN HOKKIEN }
+enum Script { SIMPLIFIED TRADITIONAL }
+enum Romanization { PINYIN ZHUYIN POJ TAILO }
+enum HskBand { HSK_1 HSK_2 HSK_3 HSK_4 HSK_5 HSK_6 HSK_7 HSK_8 HSK_9 }
+enum MoeBand { A B C }
+
+model Concept {
+  id String @id @default(cuid())
+  gloss String
+  senses Sense[]
+  curriculum CurriculumPlacement[]
+  createdAt DateTime @default(now())
+}
+model Sense {
+  id String @id @default(cuid())
+  conceptId String
+  concept Concept @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+  language Language
+  definition String?
+  forms LexicalForm[]
+  audio AudioAsset[]
+  @@index([conceptId, language])
+}
+model LexicalForm {
+  id String @id @default(cuid())
+  senseId String
+  sense Sense @relation(fields: [senseId], references: [id], onDelete: Cascade)
+  script Script?
+  hanzi String?
+  romanization Romanization?
+  reading String?
+  isPreferred Boolean @default(false)
+  sandhi SandhiSyllable[]
+  @@index([senseId, script, romanization])
+}
+model SandhiSyllable {
+  id String @id @default(cuid())
+  lexicalFormId String
+  lexicalForm LexicalForm @relation(fields: [lexicalFormId], references: [id], onDelete: Cascade)
+  position Int
+  baseTone Int
+  spokenTone Int
+  baseReading String
+  spokenReading String
+  @@unique([lexicalFormId, position])
+}
+model AudioAsset {
+  id String @id @default(cuid())
+  senseId String
+  sense Sense @relation(fields: [senseId], references: [id], onDelete: Cascade)
+  locale String
+  url String
+  tone Int? // Hokkien: 1 through 8 when audio is a syllable/tone asset
+  speaker String?
+  @@index([senseId, locale])
+}
+model CurriculumPlacement {
+  id String @id @default(cuid())
+  conceptId String
+  concept Concept @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+  language Language
+  hsk HskBand?
+  moe MoeBand?
+  @@unique([conceptId, language])
+}
+model ReviewCard {
+  id String @id @default(cuid())
+  userId String
+  conceptId String
+  dueAt DateTime @default(now())
+  stability Float @default(0)
+  difficulty Float @default(5)
+  lapses Int @default(0)
+  @@unique([userId, conceptId])
+  @@index([userId, dueAt])
+}
