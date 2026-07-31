@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import { AssessmentQuiz } from "@/components/AssessmentQuiz";
-import { getCardWrittenForm, getPracticalLesson, learningCards } from "@/lib/courseLibrary";
+import { useDisplayPreferences } from "@/context/DisplayPreferences";
+import { getCardWrittenForm, learningCards, type PracticalLesson } from "@/lib/courseLibrary";
 import type { Language } from "@/lib/types";
 
 type LessonSection = "overview" | "grammar" | "speaking" | "listening" | "quiz";
 
-export function CourseLesson({ language }: { language: Language }) {
-  const lesson = getPracticalLesson(language);
+export function CourseLesson({ language, lesson }: { language: Language; lesson: PracticalLesson }) {
+  const preferences = useDisplayPreferences();
   const [section, setSection] = useState<LessonSection>("overview");
   const [listeningAnswers, setListeningAnswers] = useState<Record<string, number>>({});
   const vocabulary = learningCards.filter(card => lesson.vocabularyIds.includes(card.id));
@@ -34,7 +35,7 @@ export function CourseLesson({ language }: { language: Language }) {
     {section === "overview" && <div className="course-panel">
       <h2>Learning outcomes</h2><ul>{lesson.outcomes.map(outcome => <li key={outcome}>{outcome}</li>)}</ul>
       <h2>Target vocabulary</h2>
-      <div className="mini-vocab">{vocabulary.map(item => <span key={item.id}>{getCardWrittenForm(item, language)} · {language === "mandarin" ? item.mandarin.pinyin : item.hokkien.poj}</span>)}</div>
+      <div className="mini-vocab">{vocabulary.map(item => <span key={item.id}>{getCardWrittenForm(item, language, preferences.characters)} · {language === "mandarin" ? item.mandarin[preferences.mandarinPhonetic] : item.hokkien[preferences.hokkienPhonetic]}</span>)}</div>
     </div>}
 
     {section === "grammar" && <div className="grammar-grid">{lesson.grammar.map(point => <article key={point.id}>
