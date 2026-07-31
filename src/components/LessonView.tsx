@@ -1,0 +1,8 @@
+"use client";
+import { useState } from "react";
+import { getLesson, type LessonMode } from "@/lib/lessonEngine";
+import type { Language } from "@/lib/types";
+import { ReadingPassage } from "./ReadingPassage";
+import { SentenceBuilder } from "./SentenceBuilder";
+import { WordCard } from "./WordCard";
+export function LessonView({ lessonId, language }: { lessonId:string; language:Language }) { const [mode,setMode]=useState<LessonMode>("study"); const [score,setScore]=useState(0); const lesson=getLesson(lessonId,language); const first=lesson.context[0]; const builder=lesson.exercises.find(item=>item.type==="sentence-builder")!; return <article className="lesson-view"><div className="mode-nav"><button className={mode==="study"?"active":""} onClick={()=>setMode("study")}>Study & read</button><button className={mode==="drill"?"active":""} onClick={()=>setMode("drill")}>Vocabulary drill</button><button className={mode==="apply"?"active":""} onClick={()=>setMode("apply")}>Application</button><span>{mode==="study"?"33":mode==="drill"?"66":"100"}% · {score} points</span></div>{mode==="study"&&<><ReadingPassage context={first} lesson={lesson}/><div className="grammar-grid">{lesson.grammar.map(rule=><article key={rule.id}><h3>{rule.title}</h3><code>{rule.pattern}</code><p>{rule.explanation}</p><small>{rule.examples.join(" · ")}</small></article>)}</div></>}{mode==="drill"&&<div className="card-grid">{lesson.vocabulary.map(word=><WordCard key={word.id} word={word} language={lesson.language}/>)}</div>}{mode==="apply"&&<><SentenceBuilder prompt={builder.prompt} answer={builder.answer}/><button onClick={()=>setScore(score+1)}>I completed this practice</button></>}</article>; }
