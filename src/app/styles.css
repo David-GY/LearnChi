@@ -1,9 +1,10 @@
 @font-face { font-family: "Noto Serif TC"; src: local("Noto Serif TC"); font-display: swap; }
 * { box-sizing: border-box; }
 body { margin: 0; color: #19211d; background: #f8f8f5; font-family: system-ui, sans-serif; }
-main { max-width: 42rem; margin: 4rem auto; padding: 0 1.25rem; }
+main { max-width: 72rem; margin: 4rem auto; padding: 0 1.25rem; }.eyebrow { color:#3f7460; font-weight:700; letter-spacing:.1em; text-transform:uppercase; font-size:.75rem }.intro { max-width:38rem; color:#526158; font-size:1.08rem }
 .controls { display: flex; gap: 1rem; margin: 1.5rem 0; }
-.word-card { background: white; border-radius: 1rem; padding: 1.5rem; box-shadow: 0 8px 24px #17231a12; }
+.word-card { background: white; border-radius: 1rem; padding: 1.25rem; box-shadow: 0 8px 24px #17231a12; }
 .word-card__language { color: #557363; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
 .word-card h2 { margin: .25rem 0; font-size: 3rem; }.font-songti { font-family: "Noto Serif TC", serif; }
 button, select { padding: .5rem .75rem; border-radius: .5rem; border: 1px solid #b9c5bc; background: white; }
+.path-grid,.card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1rem; margin:1rem 0 2.5rem }.path-card { border:1px solid #d9e2da; border-radius:1rem; padding:1.25rem; background:#eef5ef }.path-card p { color:#497460; font-weight:700; margin-top:0 }.path-card ul { padding-left:1.1rem; color:#526158 }.card-grid .word-card { min-height:17rem }.card-grid .word-card h2 { font-size:2.2rem } section h2 span { color:#668173; font-size:.9rem; font-weight:500 }
