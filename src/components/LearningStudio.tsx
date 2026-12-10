@@ -18,6 +18,7 @@ type Screen = "home" | "catalog" | "learn";
 
 export function LearningStudio() {
   const preferences = useDisplayPreferences();
+  const [ready, setReady] = useState(false);
   const [language, setLanguage] = useState<Language>("mandarin");
   const [screen, setScreen] = useState<Screen>("home");
   const [level, setLevel] = useState("HSK 1");
@@ -34,6 +35,7 @@ export function LearningStudio() {
   const visibleLessons = levelLessons.filter(lesson => !hskLevel || track === "All" || lesson.topic === track);
   const hydratedLesson = useMemo(() => selected ? hydrateCatalogLesson(selected, preferences.characters) : undefined, [selected, preferences.characters]);
 
+  useEffect(() => setReady(true), []);
   useEffect(() => {
     if (lastScreen.current !== screen) heading.current?.focus();
     lastScreen.current = screen;
@@ -56,12 +58,12 @@ export function LearningStudio() {
       <div><h1 tabIndex={-1} ref={heading}>Chinese for real life.</h1><p>Practice Mandarin for work, daily life, and travel, or study Fil-Chi Hokkien for home and community.</p></div>
       <div className="home-stats"><strong>{lessons.length}</strong><span>scenario lessons</span><strong>{language === "mandarin" ? "HSK 1–9" : "MOE A1–C2"}</strong><span>study levels</span></div>
     </section>
-    <section className="preference-panel" aria-label="Learning preferences">
+    <fieldset className="preference-panel" aria-label="Learning preferences" disabled={!ready}>
       <div className="preference-step"><span>1</span><div><h2>Language</h2><p>Choose the course you want to study.</p><div className="choice-grid two"><button className={language === "mandarin" ? "selected" : ""} onClick={() => chooseLanguage("mandarin")}><b>普通話</b><span>Mandarin</span><small>HSK 1–9</small></button><button className={language === "hokkien" ? "selected" : ""} onClick={() => chooseLanguage("hokkien")}><b>福建話</b><span>Fil-Chi Hokkien</span><small>MOE A1–C2</small></button></div></div></div>
       <div className="preference-step"><span>2</span><div><h2>Chinese characters</h2><p>Apply your preferred writing system throughout the course.</p><div className="choice-row"><button className={preferences.characters === "traditional" ? "selected" : ""} onClick={() => preferences.setCharacters("traditional")}><b>學習</b> Traditional</button><button className={preferences.characters === "simplified" ? "selected" : ""} onClick={() => preferences.setCharacters("simplified")}><b>学习</b> Simplified</button></div></div></div>
       <div className="preference-step"><span>3</span><div><h2>Pronunciation guide</h2><p>{language === "mandarin" ? "Choose Pinyin or Kuoyin (Zhuyin/Bopomofo)." : "Choose POJ or the Ministry of Education’s Tâi-lô."}</p>{language === "mandarin" ? <div className="choice-row"><button className={preferences.mandarinPhonetic === "pinyin" ? "selected" : ""} onClick={() => preferences.setMandarinPhonetic("pinyin")}><b>nǐ hǎo</b> Pinyin</button><button className={preferences.mandarinPhonetic === "zhuyin" ? "selected" : ""} onClick={() => preferences.setMandarinPhonetic("zhuyin")}><b>ㄋㄧˇ ㄏㄠˇ</b> Kuoyin</button></div> : <div className="choice-row"><button className={preferences.hokkienPhonetic === "poj" ? "selected" : ""} onClick={() => preferences.setHokkienPhonetic("poj")}><b>Lí hó</b> POJ</button><button className={preferences.hokkienPhonetic === "tailo" ? "selected" : ""} onClick={() => preferences.setHokkienPhonetic("tailo")}><b>Lí hó</b> Tâi-lô</button></div>}</div></div>
       <button className="primary-cta" onClick={() => setScreen("catalog")}>Browse {language === "mandarin" ? "Mandarin" : "Hokkien"} lessons <span>→</span></button>
-    </section>
+    </fieldset>
   </main>;
 
   if (screen === "catalog") return <main className="catalog-page">
