@@ -3,19 +3,19 @@ import { getHskReview, hskTracks } from "./hskCurriculum";
 import { interactions } from "./hsk/interactions";
 
 describe("difficulty curriculum", () => {
-  it("covers HSK 1–4 with six scenarios per level and retains the advanced levels", () => {
+  it("covers all nine HSK tiers with level-specific scenarios and review questions", () => {
     expect(curriculumLevels("mandarin")).toEqual(["HSK 1","HSK 2","HSK 3","HSK 4","HSK 5","HSK 6","HSK 7","HSK 8","HSK 9"]);
-    expect(catalogByLanguage("mandarin")).toHaveLength(39);
-    for (const level of [1, 2, 3, 4]) {
+    expect(catalogByLanguage("mandarin")).toHaveLength(44);
+    for (const level of [1, 2, 3, 4, 5, 6, 7, 8, 9]) {
       const lessons = catalogByLanguage("mandarin").filter(item => item.levelOrder === level);
-      expect(lessons).toHaveLength(6);
-      expect(new Set(lessons.map(lesson => lesson.topic))).toEqual(new Set(hskTracks));
-      expect(getHskReview(level, "simplified")).toHaveLength(12);
+      expect(lessons).toHaveLength(level <= 4 ? 6 : 4);
+      expect(lessons.every(lesson => hskTracks.some(track => track === lesson.topic))).toBe(true);
+      expect(getHskReview(level, "simplified")).toHaveLength(lessons.length * 2);
     }
   });
 
-  it("gives each HSK 1–4 scenario its own complete, bilingual practice material", () => {
-    const entries = catalogByLanguage("mandarin").filter(entry => entry.levelOrder <= 4);
+  it("gives each HSK scenario its own complete, bilingual practice material", () => {
+    const entries = catalogByLanguage("mandarin");
     const passages = new Set<string>();
 
     for (const entry of entries) {
@@ -46,8 +46,8 @@ describe("difficulty curriculum", () => {
     expect(passages.size).toBe(entries.length * 3);
   });
 
-  it("provides a distinct simulation with three recoverable turns for every HSK 1–4 lesson", () => {
-    const ids = catalogByLanguage("mandarin").filter(entry => entry.levelOrder <= 4).map(entry => entry.id).sort();
+  it("provides a distinct simulation with three recoverable turns for every HSK lesson", () => {
+    const ids = catalogByLanguage("mandarin").map(entry => entry.id).sort();
     expect(Object.keys(interactions).sort()).toEqual(ids);
     const references = new Set<string>();
 

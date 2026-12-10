@@ -23,10 +23,14 @@ describe("LearningStudio", () => {
     renderStudio();
     await user.click(screen.getByRole("button", { name: /Browse Mandarin lessons/i }));
     await user.click(screen.getByRole("button", { name: "HSK 9" }));
+    expect(screen.getByRole("link", { name: "Shared HSK 7–9 exam" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Lead a technical strategy review" })).toBeInTheDocument();
     const card = screen.getByRole("heading", { name: "Lead a technical strategy review" }).closest("article")!;
     await user.click(card.querySelector("button")!);
     expect(screen.getByRole("heading", { name: "HSK 9: Lead a technical strategy review" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Start simulation" })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Level review" }));
+    expect(screen.getAllByRole("group")).toHaveLength(8);
   });
 
   it("shows a separate Hokkien progression", async () => {

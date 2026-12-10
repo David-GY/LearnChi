@@ -51,7 +51,7 @@ export function CourseLesson({ language, lesson, onSimulate }: {
           <span>{item[preferences.mandarinPhonetic]}</span>
           <span>{item.meaning}</span>
           {(!item.syllabusLevel || item.syllabusLevel > Number(lesson.id.split("-")[1])) &&
-            <small>{item.syllabusLevel ? `HSK ${item.syllabusLevel} preview` : "Scenario vocabulary"}</small>}
+            <small>{item.syllabusLevel ? `HSK ${item.syllabusLevel >= 7 ? "7–9" : item.syllabusLevel} preview` : "Scenario vocabulary"}</small>}
         </li>,
       )}</ul> : <div className="mini-vocab">{vocabulary.map(item => <span key={item.id}>{getCardWrittenForm(item, language, preferences.characters)} · {language === "mandarin" ? item.mandarin[preferences.mandarinPhonetic] : item.hokkien[preferences.hokkienPhonetic]}</span>)}</div>}
       {lesson.reading && <details className="lesson-plan"><summary>30-minute study plan</summary>

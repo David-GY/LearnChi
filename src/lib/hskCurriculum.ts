@@ -2,20 +2,31 @@ import { hsk1 } from "./hsk/level1";
 import { hsk2 } from "./hsk/level2";
 import { hsk3 } from "./hsk/level3";
 import { hsk4 } from "./hsk/level4";
+import { hsk5 } from "./hsk/level5";
+import { hsk6 } from "./hsk/level6";
+import { hsk7 } from "./hsk/level7";
+import { hsk8 } from "./hsk/level8";
+import { hsk9 } from "./hsk/level9";
 import { localizeQuestion, type HskLessonSeed, type HskTrack } from "./hskTypes";
 import type { LessonSegment, PracticalLesson } from "./courseLibrary";
 import type { CharacterSystem } from "./types";
 
 export const hskSyllabusUrl = "https://www.chinesetest.cn/syllabus";
+export const hskAdvancedExamUrl = "https://www.chinesetest.cn/HSK/7-9?lang=en";
 export const hskTracks: HskTrack[] = ["Business", "Daily life", "Travel"];
 export const hskLevels = [
   { words: 300, goal: "Handle short exchanges about names, meals, prices and places." },
   { words: 500, goal: "Make plans, exchange contact details and follow basic directions." },
   { words: 1000, goal: "Explain needs and confirm details at work, at home and on a trip." },
   { words: 2000, goal: "Explain a problem, connect reasons and agree on what happens next." },
+  { words: 3600, goal: "Check reports, compare options, and resolve service problems with clear conditions." },
+  { words: 5400, goal: "Negotiate trade-offs, justify decisions, and adapt your language for different audiences." },
+  { words: 11000, goal: "Structure a persuasive case and support it with relevant evidence." },
+  { words: 11000, goal: "Qualify evidence, explain ethical trade-offs, and propose safeguards." },
+  { words: 11000, goal: "Interpret precise wording, reconcile competing priorities, and brief people under uncertainty." },
 ];
 
-export const hskLessons = [hsk1, hsk2, hsk3, hsk4].flatMap((lessons, index) =>
+export const hskLessons = [hsk1, hsk2, hsk3, hsk4, hsk5, hsk6, hsk7, hsk8, hsk9].flatMap((lessons, index) =>
   lessons.map((lesson: HskLessonSeed) => ({ ...lesson, level: index + 1, id: `hsk-${index + 1}-${lesson.slug}` })),
 );
 

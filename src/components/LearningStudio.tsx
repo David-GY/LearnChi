@@ -6,7 +6,7 @@ import { useDisplayPreferences } from "@/context/DisplayPreferences";
 import type { Language } from "@/lib/types";
 import { getPracticalLesson } from "@/lib/courseLibrary";
 import { catalogByLanguage, curriculumLevels, hydrateCatalogLesson, type CatalogLesson } from "@/lib/curriculumCatalog";
-import { getHskReview, hskLevels, hskSyllabusUrl, hskTracks } from "@/lib/hskCurriculum";
+import { getHskReview, hskAdvancedExamUrl, hskLevels, hskSyllabusUrl, hskTracks } from "@/lib/hskCurriculum";
 import type { HskTrack } from "@/lib/hskTypes";
 import { AssessmentQuiz } from "./AssessmentQuiz";
 import { ConversationCoach } from "./ConversationCoach";
@@ -36,6 +36,7 @@ export function LearningStudio() {
   const levelNumber = language === "mandarin" ? Number(level.slice(4)) : 0;
   const hskLevel = hskLevels[levelNumber - 1];
   const levelLessons = lessons.filter(item => item.level === level);
+  const levelTracks = hskTracks.filter(topic => levelLessons.some(lesson => lesson.topic === topic));
   const visibleLessons = levelLessons.filter(lesson => !hskLevel || track === "All" || lesson.topic === track);
   const hydratedLesson = useMemo(() => selected ? hydrateCatalogLesson(selected, preferences.characters) : undefined, [selected, preferences.characters]);
 
@@ -76,11 +77,14 @@ export function LearningStudio() {
     <section className="level-intro">
       <div><h2>{level}</h2><span>{levelLessons.length} lessons</span></div>
       <div><p>{hskLevel?.goal ?? (language === "mandarin" ? "Practice extended conversations, writing, and discussion." : "Practice for Philippine Chinese home, community, and business life.")}</p>
-        {hskLevel && <p className="syllabus-note"><a href={hskSyllabusUrl}>HSK 3.0 syllabus</a> · {hskLevel.words.toLocaleString("en-US")} cumulative exam vocabulary entries. LearnChi teaches a selection through scenarios.</p>}
+        {hskLevel && <p className="syllabus-note">
+          <a href={levelNumber >= 7 ? hskAdvancedExamUrl : hskSyllabusUrl}>{levelNumber >= 7 ? "Shared HSK 7–9 exam" : "HSK 3.0 syllabus"}</a>
+          {" · "}{hskLevel.words.toLocaleString("en-US")} cumulative exam vocabulary entries{levelNumber >= 7 ? " across the advanced band. LearnChi groups practice into three tiers." : ". LearnChi teaches a selection through scenarios."}
+        </p>}
       </div>
     </section>
     {hskLevel && <nav className="track-nav" aria-label="Lesson topics">
-      {(["All", ...hskTracks] as const).map(topic => <button key={topic} aria-pressed={topic === track} onClick={() => setTrack(topic)}>{topic}</button>)}
+      {(["All", ...levelTracks] as const).map(topic => <button key={topic} aria-pressed={topic === track} onClick={() => setTrack(topic)}>{topic}</button>)}
       <span aria-live="polite">{visibleLessons.length} shown</span>
     </nav>}
     <section className="catalog-grid" aria-label="Lessons">{visibleLessons.map(lesson => <article className="catalog-card" key={lesson.id}>
