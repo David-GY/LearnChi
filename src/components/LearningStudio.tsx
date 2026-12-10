@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { useDisplayPreferences } from "@/context/DisplayPreferences";
 import type { Language } from "@/lib/types";
 import { getPracticalLesson } from "@/lib/courseLibrary";
@@ -11,7 +12,10 @@ import { AssessmentQuiz } from "./AssessmentQuiz";
 import { ConversationCoach } from "./ConversationCoach";
 import { CourseLesson } from "./CourseLesson";
 import { FlashcardDeck } from "./FlashcardDeck";
-import { ScenarioPractice } from "./ScenarioPractice";
+
+const ScenarioPractice = dynamic(() => import("./ScenarioPractice").then(module => module.ScenarioPractice), {
+  loading: () => <p role="status">Loading simulation…</p>,
+});
 
 type Area = "lesson" | "flashcards" | "conversation" | "assessment";
 type Screen = "home" | "catalog" | "learn";
@@ -89,10 +93,10 @@ export function LearningStudio() {
 
   return <main>
     <header className="site-header"><div><button className="text-button" onClick={() => setScreen("catalog")}>← Course library</button><p className="eyebrow">{selected?.level} · {selected?.topic}</p><h1 ref={heading} tabIndex={-1}>LearnChi Studio</h1></div><button onClick={() => setScreen("home")}>Change settings</button></header>
-    <nav className="app-nav" aria-label="Study tools">{(["lesson","flashcards","conversation","assessment"] as Area[]).map(item => <button aria-pressed={area === item} className={area === item ? "active" : ""} onClick={() => setArea(item)} key={item}>{item === "assessment" ? (hskLevel ? "Level review" : "Practice quiz") : item}</button>)}</nav>
-    {area === "lesson" && hydratedLesson && <CourseLesson key={`${hydratedLesson.id}-${preferences.characters}`} language={language} lesson={hydratedLesson}/>} 
+    <nav className="app-nav" aria-label="Study tools">{(["lesson","flashcards","conversation","assessment"] as Area[]).map(item => <button aria-pressed={area === item} className={area === item ? "active" : ""} onClick={() => setArea(item)} key={item}>{item === "assessment" ? (hskLevel ? "Level review" : "Practice quiz") : item === "conversation" && hskLevel ? "Simulation" : item}</button>)}</nav>
+    {area === "lesson" && hydratedLesson && <CourseLesson key={`${hydratedLesson.id}-${preferences.characters}`} language={language} lesson={hydratedLesson} onSimulate={hskLevel ? () => setArea("conversation") : undefined}/>}
     {area === "flashcards" && <FlashcardDeck key={hydratedLesson?.id} language={language} words={hydratedLesson?.vocabulary}/>}
-    {area === "conversation" && (hydratedLesson?.vocabulary ? <ScenarioPractice lesson={hydratedLesson}/> : <ConversationCoach key={language} language={language}/>)}
+    {area === "conversation" && (hydratedLesson?.vocabulary && selected ? <ScenarioPractice key={hydratedLesson.id} lessonId={hydratedLesson.id} title={selected.title}/> : <ConversationCoach key={language} language={language}/>)}
     {area === "assessment" && <AssessmentQuiz key={level} questions={hskLevel ? getHskReview(levelNumber, preferences.characters) : getPracticalLesson(language).quiz} title={hskLevel ? `${level} review` : "Practice quiz"}/>}
   </main>;
 }

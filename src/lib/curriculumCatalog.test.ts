@@ -1,5 +1,6 @@
 import { catalogByLanguage, curriculumCatalog, curriculumLevels, hydrateCatalogLesson } from "./curriculumCatalog";
 import { getHskReview, hskTracks } from "./hskCurriculum";
+import { interactions } from "./hsk/interactions";
 
 describe("difficulty curriculum", () => {
   it("covers HSK 1–4 with six scenarios per level and retains the advanced levels", () => {
@@ -43,6 +44,31 @@ describe("difficulty curriculum", () => {
       }
     }
     expect(passages.size).toBe(entries.length * 3);
+  });
+
+  it("provides a distinct simulation with three recoverable turns for every HSK 1–4 lesson", () => {
+    const ids = catalogByLanguage("mandarin").filter(entry => entry.levelOrder <= 4).map(entry => entry.id).sort();
+    expect(Object.keys(interactions).sort()).toEqual(ids);
+    const references = new Set<string>();
+
+    for (const id of ids) {
+      const interaction = interactions[id]!;
+      references.add(interaction.reference.simplified);
+      expect(interaction.reference.translation).toBeTruthy();
+      expect(interaction.turns).toHaveLength(3);
+      expect(interaction.closing.simplified).toBeTruthy();
+      expect(interaction.transfer.sample.zhuyin).toMatch(/[ㄅ-ㄩ]/);
+      for (const turn of interaction.turns) {
+        expect(turn.choices).toHaveLength(2);
+        expect([0, 1]).toContain(turn.answer);
+        expect(turn.choices[0].simplified).not.toBe(turn.choices[1].simplified);
+        expect(turn.choices[0].feedback).not.toBe(turn.choices[1].feedback);
+        expect(turn.repair.simplified).not.toBe(turn.line.simplified);
+        expect(turn.repair.translation).toBeTruthy();
+      }
+    }
+
+    expect(references.size).toBe(ids.length);
   });
 
   it("covers the Hokkien A1-C2 progression with Philippine Chinese contexts", () => {

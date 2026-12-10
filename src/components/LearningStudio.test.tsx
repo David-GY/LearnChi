@@ -70,4 +70,16 @@ describe("LearningStudio", () => {
     await user.click(screen.getByRole("button", { name: "Try again" }));
     expect(submit).toBeDisabled();
   });
+
+  it("opens a lesson simulation with a reference document and two possible replies", async () => {
+    const user = userEvent.setup();
+    renderStudio();
+    await user.click(screen.getByRole("button", { name: /Browse Mandarin lessons/i }));
+    await user.click(screen.getByRole("button", { name: /open lesson: greet a visitor/i }));
+    await user.click(screen.getByRole("button", { name: "Start simulation" }));
+    expect(await screen.findByRole("heading", { name: "In this situation" })).toBeVisible();
+    expect(screen.getByText("Turn 1 of 3")).toBeVisible();
+    expect(screen.getByRole("group", { name: "Choose your reply" })).toBeVisible();
+    expect(screen.getByRole("checkbox", { name: "Show English and pronunciation" })).not.toBeChecked();
+  });
 });

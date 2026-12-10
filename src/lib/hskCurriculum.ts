@@ -22,11 +22,12 @@ export const hskLessons = [hsk1, hsk2, hsk3, hsk4].flatMap((lessons, index) =>
 export const getHskLesson = (id: string) => hskLessons.find(lesson => lesson.id === id);
 
 const plan = [
-  [5, "review", "Vocabulary", "Say each word and recall its meaning before revealing the flashcard."],
-  [5, "grammar", "Grammar", "Read the example, then replace a word to make it your own."],
-  [7, "speaking", "Speaking", "Practice both roles. Then answer the prompts without the model."],
-  [5, "listening", "Listening", "Listen first, answer, then check the transcript for the clue."],
-  [5, "reading", "Reading", "Find the detail that answers the question before opening the translation."],
+  [4, "review", "Vocabulary", "Say each word and recall its meaning before revealing the flashcard."],
+  [4, "grammar", "Grammar", "Read the example, then replace a word to make it your own."],
+  [5, "speaking", "Speaking", "Practice both roles. Then answer the prompts without the model."],
+  [4, "listening", "Listening", "Listen first, answer, then check the transcript for the clue."],
+  [4, "reading", "Reading", "Find the detail that answers the question before opening the translation."],
+  [6, "speaking", "Simulation", "Check the reference, handle the follow-up, and practice with the facts changed."],
   [3, "review", "Lesson check", "Submit your answers, then read the explanations."],
 ] as const;
 

@@ -156,6 +156,180 @@
   resize: vertical;
 }
 
+.simulation-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border-radius: .55rem;
+  background: #e9f4ed;
+}
+
+.simulation-link h3,
+.simulation-link p {
+  margin: 0 0 .2rem;
+}
+
+.simulation-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.simulation-title {
+  margin: 0 0 1.1rem;
+  padding: 0 0 .85rem;
+  border-bottom: 1px solid #d9e2da;
+  scroll-margin-top: 8.5rem;
+}
+
+.simulation-brief h3,
+.simulation-exchange h3 {
+  margin: 0 0 .75rem;
+  scroll-margin-top: 8.5rem;
+}
+
+.simulation-brief dt,
+.simulation-reference figcaption,
+.simulation-speaker {
+  font-weight: 700;
+  color: #285e47;
+}
+
+.simulation-brief dd {
+  margin: .2rem 0 .75rem;
+}
+
+.simulation-reference {
+  margin: 1rem 0 0;
+  padding: .85rem 1rem;
+  background: #f0f5f1;
+  border: 1px solid #d9e2da;
+  border-radius: .55rem;
+}
+
+.simulation-reference p {
+  margin: .45rem 0 0;
+  white-space: pre-line;
+}
+
+.scenario-practice .simulation-help {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  margin-bottom: .55rem;
+}
+
+.simulation-help input {
+  accent-color: #1f5d47;
+}
+
+.simulation-message,
+.simulation-feedback,
+.simulation-transfer {
+  padding: .9rem;
+  border: 1px solid #d9e2da;
+  border-radius: .55rem;
+  margin-bottom: .9rem;
+}
+
+.simulation-message {
+  background: #f6f9f7;
+}
+
+.simulation-speaker,
+.simulation-feedback p {
+  margin: 0 0 .4rem;
+}
+
+.simulation-chinese {
+  display: block;
+  font-size: 1.12rem;
+  font-weight: 650;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.simulation-gloss {
+  display: grid;
+  gap: .15rem;
+  margin-top: .25rem;
+  color: #4d6257;
+  font-size: .9rem;
+}
+
+.simulation-message .audio-controls,
+.simulation-message > button,
+.simulation-repair button,
+.simulation-transfer details button {
+  margin: .65rem 0 0;
+}
+
+.simulation-choices {
+  min-inline-size: 0;
+  border: 0;
+  padding: 0;
+  margin: 0 0 .85rem;
+  display: grid;
+  gap: .5rem;
+}
+
+.simulation-choices legend {
+  font-weight: 700;
+  margin: 0 0 .55rem;
+}
+
+.simulation-choices button {
+  text-align: left;
+  padding: .65rem .8rem;
+  min-height: 44px;
+}
+
+.simulation-choices button[aria-pressed="true"] {
+  border: 2px solid #285e47;
+  background: #e9f4ed;
+}
+
+.simulation-choices button:disabled {
+  color: #4d6257;
+}
+
+.simulation-feedback {
+  background: #f6f9f7;
+}
+
+.simulation-repair {
+  margin: .75rem 0;
+  border-left: .2rem solid #885111;
+  padding-left: .65rem;
+}
+
+.simulation-link button,
+.simulation-action {
+  background: #173d30;
+  border-color: #173d30;
+  color: white;
+  min-height: 44px;
+}
+
+.simulation-feedback .simulation-action {
+  margin-top: .5rem;
+}
+
+.simulation-transfer h4 {
+  margin-top: 0;
+}
+
+.simulation-transfer summary {
+  padding-block: .45rem;
+  cursor: pointer;
+}
+
 @media (max-width: 700px) {
   .course-nav {
     flex-wrap: wrap;
@@ -166,5 +340,11 @@
   }
   .track-nav span {
     margin-inline-start: 0;
+  }
+  .simulation-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .simulation-link button {
+    width: 100%;
   }
 }

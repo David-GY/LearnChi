@@ -1,41 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AssessmentQuiz } from "@/components/AssessmentQuiz";
 import { useDisplayPreferences } from "@/context/DisplayPreferences";
 import { getCardWrittenForm, learningCards, type PracticalLesson } from "@/lib/courseLibrary";
 import type { Language } from "@/lib/types";
+import { useLessonAudio } from "./useLessonAudio";
 
 type LessonSection = "overview" | "grammar" | "speaking" | "listening" | "reading" | "quiz";
 
-export function CourseLesson({ language, lesson }: { language: Language; lesson: PracticalLesson }) {
+export function CourseLesson({ language, lesson, onSimulate }: {
+  language: Language;
+  lesson: PracticalLesson;
+  onSimulate?: () => void;
+}) {
   const preferences = useDisplayPreferences();
   const [section, setSection] = useState<LessonSection>("overview");
   const [listeningAnswers, setListeningAnswers] = useState<Record<string, number>>({});
-  const [audioError, setAudioError] = useState(false);
+  const { audioError, clearAudioError, speak } = useLessonAudio(language, section);
   const vocabulary = learningCards.filter(card => lesson.vocabularyIds.includes(card.id));
   const scriptTag = preferences.characters === "simplified" ? "zh-Hans" : "zh-Hant";
   const sections: LessonSection[] = ["overview", "grammar", "speaking", "listening"];
   if (lesson.reading) sections.push("reading");
   sections.push("quiz");
-
-  useEffect(() => () => window.speechSynthesis?.cancel(), [section]);
-
-  const speak = (text: string, rate = 1) => {
-    if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") {
-      setAudioError(true);
-      return;
-    }
-    setAudioError(false);
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = language === "mandarin" ? "zh-CN" : "zh-TW";
-    utterance.rate = rate;
-    utterance.onerror = event => {
-      if (event.error !== "canceled" && event.error !== "interrupted") setAudioError(true);
-    };
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(utterance);
-  };
 
   return <section className="course">
     <header className="course-hero">
@@ -45,7 +32,7 @@ export function CourseLesson({ language, lesson }: { language: Language; lesson:
     {!lesson.reading && <div className="timeline">{lesson.segments.map(segment => <article key={segment.id}><b>{segment.minutes} min</b><span>{segment.title}</span></article>)}</div>}
     <nav className="course-nav" aria-label="Lesson sections">
       {sections.map(item => <button aria-pressed={section === item} className={section === item ? "active" : ""} onClick={() => {
-        setAudioError(false);
+        clearAudioError();
         setSection(item);
       }} key={item}>{item[0].toUpperCase() + item.slice(1)}</button>)}
     </nav>
@@ -53,6 +40,10 @@ export function CourseLesson({ language, lesson }: { language: Language; lesson:
 
     {section === "overview" && <div className="course-panel">
       <h2>Learning outcomes</h2><ul>{lesson.outcomes.map(outcome => <li key={outcome}>{outcome}</li>)}</ul>
+      {onSimulate && <aside className="simulation-link">
+        <div><h3>Practice the interaction</h3><p>Use the reference, choose what to say, and work through the other person’s replies.</p></div>
+        <button type="button" onClick={onSimulate}>Start simulation</button>
+      </aside>}
       <h2>Target vocabulary</h2>
       {lesson.vocabulary ? <ul className="lesson-vocabulary">{lesson.vocabulary.map(item =>
         <li key={item.simplified}>
