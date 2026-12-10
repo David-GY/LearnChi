@@ -177,4 +177,136 @@ export const interactions8 = {
       sample: {"simplified": "接驳车到西门后还要走十八分钟，十一点零四分才能到。我们改坐无障碍车，在北门下车，预计十点四十六分到登记处。", "traditional": "接駁車到西門後還要走十八分鐘，十一點零四分才能到。我們改坐無障礙車，在北門下車，預計十點四十六分到登記處。", "translation": "With an 18-minute walk, the shuttle reaches registration at 11:04. We’ll take the accessible car to North Entrance and expect to reach registration by 10:46.", "pinyin": "jiē bó chē dào xī mén hòu hái yào zǒu shí bā fēn zhōng, shí yì diǎn líng sì fēn cái néng dào. wǒ men gǎi zuò wú zhàng ài chē, zài běi mén xià chē, yù jì shí diǎn sì shí liù fēn dào dēng jì chù.", "zhuyin": "ㄐㄧㄝ ㄅㄛˊ ㄔㄜ ㄉㄠˋ ㄒㄧ ㄇㄣˊ ㄏㄡˋ ㄏㄞˊ ㄧㄠˋ ㄗㄡˇ ㄕˊ ㄅㄚ ㄈㄣ ㄓㄨㄥ， ㄕˊ ㄧˋ ㄉㄧㄢˇ ㄌㄧㄥˊ ㄙˋ ㄈㄣ ㄘㄞˊ ㄋㄥˊ ㄉㄠˋ。 ㄨㄛˇ ˙ㄇㄣ ㄍㄞˇ ㄗㄨㄛˋ ㄨˊ ㄓㄤˋ ㄞˋ ㄔㄜ， ㄗㄞˋ ㄅㄟˇ ㄇㄣˊ ㄒㄧㄚˋ ㄔㄜ， ㄩˋ ㄐㄧˋ ㄕˊ ㄉㄧㄢˇ ㄙˋ ㄕˊ ㄌㄧㄡˋ ㄈㄣ ㄉㄠˋ ㄉㄥ ㄐㄧˋ ㄔㄨˋ。"},
     },
   },
+  "hsk-8-payment-milestones": {
+    brief: "A supplier needs cash to buy material for an ¥80,000 order. Their draft requests 50% on signing. You can approve at most 30% upfront. Samples need written approval, and the two equal batches will be accepted separately.",
+    role: "Purchasing manager on a supplier call",
+    objective: "Agree on a workable 30/20/25/25 schedule, define what triggers each payment, and document how a delayed batch is handled.",
+    reference: {"simplified": "订单总额：80000元｜两批各占一半\n供方要求签单先付50%｜采购上限：30%\n待定：样品批准款、首批验收款、第二批尾款", "traditional": "訂單總額：80000元｜兩批各佔一半\n供方要求籤單先付50%｜採購上限：30%\n待定：樣品批准款、首批驗收款、第二批尾款", "label": "Draft commercial terms", "translation": "Order ¥80,000, two equal batches.\nSupplier asks for 50% on signing. Purchasing limit is 30%.\nSample approval payment and balances for each batch are undecided."},
+    turns: [
+      {
+        speaker: "Supplier account manager",
+        line: {"simplified": "要先买材料，签单能不能付四万元？", "traditional": "要先買材料，簽單能不能付四萬元？", "translation": "We need to buy material first. Can you pay ¥40,000 on signing?", "pinyin": "yào xiān mǎi cái liào, qiān dān néng bù néng fù sì wàn yuán?", "zhuyin": "ㄧㄠˋ ㄒㄧㄢ ㄇㄞˇ ㄘㄞˊ ㄌㄧㄠˋ， ㄑㄧㄢ ㄉㄢ ㄋㄥˊ ㄅㄨˋ ㄋㄥˊ ㄈㄨˋ ㄙˋ ㄨㄢˋ ㄩㄢˊ？"},
+        choices: [
+          {"simplified": "签单最多先付两万四千元。样品经书面批准后再付一万六千元，届时累计四万元。", "traditional": "簽單最多先付兩萬四千元。樣品經書面批准後再付一萬六千元，屆時累計四萬元。", "translation": "On signing we can pay at most ¥24,000. Once the sample is approved in writing, we can pay ¥16,000 more, bringing the total to ¥40,000.", "pinyin": "qiān dān zuì duō xiān fù liǎng wàn sì qiān yuán. yàng pǐn jīng shū miàn pī zhǔn hòu zài fù yī wàn liù qiān yuán, jiè shí lěi jì sì wàn yuán.", "zhuyin": "ㄑㄧㄢ ㄉㄢ ㄗㄨㄟˋ ㄉㄨㄛ ㄒㄧㄢ ㄈㄨˋ ㄌㄧㄤˇ ㄨㄢˋ ㄙˋ ㄑㄧㄢ ㄩㄢˊ。 ㄧㄤˋ ㄆㄧㄣˇ ㄐㄧㄥ ㄕㄨ ㄇㄧㄢˋ ㄆㄧ ㄓㄨㄣˇ ㄏㄡˋ ㄗㄞˋ ㄈㄨˋ ㄧ ㄨㄢˋ ㄌㄧㄡˋ ㄑㄧㄢ ㄩㄢˊ， ㄐㄧㄝˋ ㄕˊ ㄌㄟˇ ㄐㄧˋ ㄙˋ ㄨㄢˋ ㄩㄢˊ。", "feedback": "You respect the advance limit and give the supplier a documented path to half the order value."},
+          {"simplified": "可以先付四万元，月底再补批。", "traditional": "可以先付四萬元，月底再補批。", "translation": "We can pay ¥40,000 up front and get approval at the end of the month.", "pinyin": "kě yǐ xiān fù sì wàn yuán, yuè dǐ zài bǔ pī.", "zhuyin": "ㄎㄜˇ ㄧˇ ㄒㄧㄢ ㄈㄨˋ ㄙˋ ㄨㄢˋ ㄩㄢˊ， ㄩㄝˋ ㄉㄧˇ ㄗㄞˋ ㄅㄨˇ ㄆㄧ。", "feedback": "That exceeds your signing limit and assumes approval after payment."},
+        ],
+        answer: 0,
+        repair: {"simplified": "你们的预付款上限不是三成吗？另外两成可以到哪个节点再付？", "traditional": "你們的預付款上限不是三成嗎？另外兩成可以到哪個節點再付？", "translation": "Isn’t the advance capped at 30%? At what milestone could you pay the next 20%?", "pinyin": "nǐ men de yù fù kuǎn shàng xiàn bú shì sān chéng ma? lìng wài liǎng chéng kě yǐ dào nǎ ge jié diǎn zài fù?", "zhuyin": "ㄋㄧˇ ˙ㄇㄣ ˙ㄉㄜ ㄩˋ ㄈㄨˋ ㄎㄨㄢˇ ㄕㄤˋ ㄒㄧㄢˋ ㄅㄨˊ ㄕˋ ㄙㄢ ㄔㄥˊ ˙ㄇㄚ？ ㄌㄧㄥˋ ㄨㄞˋ ㄌㄧㄤˇ ㄔㄥˊ ㄎㄜˇ ㄧˇ ㄉㄠˋ ㄋㄚˇ ˙ㄍㄜ ㄐㄧㄝˊ ㄉㄧㄢˇ ㄗㄞˋ ㄈㄨˋ？"},
+      },
+      {
+        speaker: "Supplier account manager",
+        line: {"simplified": "两批货的款项，可以在每批出库时分别付吗？", "traditional": "兩批貨的款項，可以在每批出庫時分別付嗎？", "translation": "Can you pay for each batch as it leaves our warehouse?", "pinyin": "liǎng pī huò de kuǎn xiàng, kě yǐ zài měi pī chū kù shí fēn bié fù ma?", "zhuyin": "ㄌㄧㄤˇ ㄆㄧ ㄏㄨㄛˋ ˙ㄉㄜ ㄎㄨㄢˇ ㄒㄧㄤˋ， ㄎㄜˇ ㄧˇ ㄗㄞˋ ㄇㄟˇ ㄆㄧ ㄔㄨ ㄎㄨˋ ㄕˊ ㄈㄣ ㄅㄧㄝˊ ㄈㄨˋ ˙ㄇㄚ？"},
+        choices: [
+          {"simplified": "可以，每批出库就付清对应尾款。", "traditional": "可以，每批出庫就付清對應尾款。", "translation": "Sure, we’ll pay the balance for each batch on dispatch.", "pinyin": "kě yǐ, měi pī chū kù jiù fù qīng duì yìng wěi kuǎn.", "zhuyin": "ㄎㄜˇ ㄧˇ， ㄇㄟˇ ㄆㄧ ㄔㄨ ㄎㄨˋ ㄐㄧㄡˋ ㄈㄨˋ ㄑㄧㄥ ㄉㄨㄟˋ ㄧㄥˋ ㄨㄟˇ ㄎㄨㄢˇ。", "feedback": "That triggers payment before the receiving team can verify the batch."},
+          {"simplified": "每批验收合格后各付两万元，收到对应验收单后十个工作日内付款。", "traditional": "每批驗收合格後各付兩萬元，收到對應驗收單後十個工作日內付款。", "translation": "Pay ¥20,000 after each batch passes inspection, within ten business days of its acceptance record.", "pinyin": "měi pī yàn shōu hé gé hòu gè fù liǎng wàn yuán, shōu dào duì yìng yàn shōu dān hòu shí gè gōng zuò rì nèi fù kuǎn.", "zhuyin": "ㄇㄟˇ ㄆㄧ ㄧㄢˋ ㄕㄡ ㄏㄜˊ ㄍㄜˊ ㄏㄡˋ ㄍㄜˋ ㄈㄨˋ ㄌㄧㄤˇ ㄨㄢˋ ㄩㄢˊ， ㄕㄡ ㄉㄠˋ ㄉㄨㄟˋ ㄧㄥˋ ㄧㄢˋ ㄕㄡ ㄉㄢ ㄏㄡˋ ㄕˊ ㄍㄜˋ ㄍㄨㄥ ㄗㄨㄛˋ ㄖˋ ㄋㄟˋ ㄈㄨˋ ㄎㄨㄢˇ。", "feedback": "You quantify both installments and distinguish dispatch from acceptance."},
+        ],
+        answer: 1,
+        repair: {"simplified": "出库和验收之间还有运输和检查。你们能按什么凭证放款？", "traditional": "出庫和驗收之間還有運輸和檢查。你們能按什麼憑證放款？", "translation": "There’s shipping and inspection between dispatch and acceptance. What evidence do you use to release payment?", "pinyin": "chū kù hé yàn shōu zhī jiān hái yǒu yùn shū hé jiǎn chá. nǐ men néng àn shén me píng zhèng fàng kuǎn?", "zhuyin": "ㄔㄨ ㄎㄨˋ ㄏㄜˊ ㄧㄢˋ ㄕㄡ ㄓ ㄐㄧㄢ ㄏㄞˊ ㄧㄡˇ ㄩㄣˋ ㄕㄨ ㄏㄜˊ ㄐㄧㄢˇ ㄔㄚˊ。 ㄋㄧˇ ˙ㄇㄣ ㄋㄥˊ ㄢˋ ㄕㄣˊ ˙ㄇㄜ ㄆㄧㄥˊ ㄓㄥˋ ㄈㄤˋ ㄎㄨㄢˇ？"},
+      },
+      {
+        speaker: "Supplier account manager",
+        line: {"simplified": "如果第二批需返工，是不是两笔尾款都要等？", "traditional": "如果第二批需返工，是不是兩筆尾款都要等？", "translation": "If the second batch needs rework, do both balances wait?", "pinyin": "rú guǒ dì èr pī xū fǎn gōng, shì bú shì liǎng bǐ wěi kuǎn dōu yào děng?", "zhuyin": "ㄖㄨˊ ㄍㄨㄛˇ ㄉㄧˋ ㄦˋ ㄆㄧ ㄒㄩ ㄈㄢˇ ㄍㄨㄥ， ㄕˋ ㄅㄨˊ ㄕˋ ㄌㄧㄤˇ ㄅㄧˇ ㄨㄟˇ ㄎㄨㄢˇ ㄉㄡ ㄧㄠˋ ㄉㄥˇ？"},
+        choices: [
+          {"simplified": "首批合格就按期付首批款，只暂缓第二批的两万元。请把这条和各付款节点写进确认邮件。", "traditional": "首批合格就按期付首批款，只暫緩第二批的兩萬元。請把這條和各付款節點寫進確認郵件。", "translation": "If the first batch passes, we pay it on schedule and hold only the second batch’s ¥20,000. Put that and the milestones in the confirmation email.", "pinyin": "shǒu pī hé gé jiù àn qī fù shǒu pī kuǎn, zhǐ zàn huǎn dì èr pī de liǎng wàn yuán. qǐng bǎ zhè tiáo hé gè fù kuǎn jié diǎn xiě jìn què rèn yóu jiàn.", "zhuyin": "ㄕㄡˇ ㄆㄧ ㄏㄜˊ ㄍㄜˊ ㄐㄧㄡˋ ㄢˋ ㄑㄧ ㄈㄨˋ ㄕㄡˇ ㄆㄧ ㄎㄨㄢˇ， ㄓˇ ㄗㄢˋ ㄏㄨㄢˇ ㄉㄧˋ ㄦˋ ㄆㄧ ˙ㄉㄜ ㄌㄧㄤˇ ㄨㄢˋ ㄩㄢˊ。 ㄑㄧㄥˇ ㄅㄚˇ ㄓㄜˋ ㄊㄧㄠˊ ㄏㄜˊ ㄍㄜˋ ㄈㄨˋ ㄎㄨㄢˇ ㄐㄧㄝˊ ㄉㄧㄢˇ ㄒㄧㄝˇ ㄐㄧㄣˋ ㄑㄩㄝˋ ㄖㄣˋ ㄧㄡˊ ㄐㄧㄢˋ。", "feedback": "The delay affects the disputed batch only. Written confirmation records the exception."},
+          {"simplified": "两笔都先暂停，不管首批是否合格。", "traditional": "兩筆都先暫停，不管首批是否合格。", "translation": "Hold both, regardless of whether the first batch passes.", "pinyin": "liǎng bǐ dōu xiān zàn tíng, bù guǎn shǒu pī shì fǒu hé gé.", "zhuyin": "ㄌㄧㄤˇ ㄅㄧˇ ㄉㄡ ㄒㄧㄢ ㄗㄢˋ ㄊㄧㄥˊ， ㄅㄨˋ ㄍㄨㄢˇ ㄕㄡˇ ㄆㄧ ㄕˋ ㄈㄡˇ ㄏㄜˊ ㄍㄜˊ。", "feedback": "That changes the first batch’s accepted milestone and leaves the supplier uncertain about its cash flow."},
+        ],
+        answer: 0,
+        repair: {"simplified": "首批已经合格，也要受第二批返工影响吗？", "traditional": "首批已經合格，也要受第二批返工影響嗎？", "translation": "Should the first batch be affected even if it has passed acceptance?", "pinyin": "shǒu pī yǐ jīng hé gé, yě yào shòu dì èr pī fǎn gōng yǐng xiǎng ma?", "zhuyin": "ㄕㄡˇ ㄆㄧ ㄧˇ ㄐㄧㄥ ㄏㄜˊ ㄍㄜˊ， ㄧㄝˇ ㄧㄠˋ ㄕㄡˋ ㄉㄧˋ ㄦˋ ㄆㄧ ㄈㄢˇ ㄍㄨㄥ ㄧㄥˇ ㄒㄧㄤˇ ˙ㄇㄚ？"},
+      },
+    ],
+    closing: {"simplified": "明白。签单付三成，样品获批付两成，两批分别验收后各付四分之一。我发邮件确认。", "traditional": "明白。簽單付三成，樣品獲批付兩成，兩批分別驗收後各付四分之一。我發郵件確認。", "translation": "Understood. Thirty percent at signing, twenty percent after sample approval, and a quarter after each batch passes. I’ll confirm by email.", "pinyin": "míng bái. qiān dān fù sān chéng, yàng pǐn huò pī fù liǎng chéng, liǎng pī fēn bié yàn shōu hòu gè fù sì fēn zhī yī. wǒ fā yóu jiàn què rèn.", "zhuyin": "ㄇㄧㄥˊ ㄅㄞˊ。 ㄑㄧㄢ ㄉㄢ ㄈㄨˋ ㄙㄢ ㄔㄥˊ， ㄧㄤˋ ㄆㄧㄣˇ ㄏㄨㄛˋ ㄆㄧ ㄈㄨˋ ㄌㄧㄤˇ ㄔㄥˊ， ㄌㄧㄤˇ ㄆㄧ ㄈㄣ ㄅㄧㄝˊ ㄧㄢˋ ㄕㄡ ㄏㄡˋ ㄍㄜˋ ㄈㄨˋ ㄙˋ ㄈㄣ ㄓ ㄧ。 ㄨㄛˇ ㄈㄚ ㄧㄡˊ ㄐㄧㄢˋ ㄑㄩㄝˋ ㄖㄣˋ。"},
+    takeaway: "For every installment, name the percentage, trigger, record, and payment window. Distinguish cash already advanced from the balance still due.",
+    transfer: {
+      prompt: "A new ¥60,000 order allows 20% upfront and 30% after sample approval. Propose how to handle the remaining half if two equal batches pass on different days.",
+      sample: {"simplified": "签单付一万二千元，样品获批付一万八千元。剩余三万元分两笔，每批验收合格后各付一万五千元。", "traditional": "簽單付一萬二千元，樣品獲批付一萬八千元。剩餘三萬元分兩筆，每批驗收合格後各付一萬五千元。", "translation": "Pay ¥12,000 at signing and ¥18,000 after sample approval. Split the remaining ¥30,000 into ¥15,000 after each accepted batch.", "pinyin": "qiān dān fù yī wàn èr qiān yuán, yàng pǐn huò pī fù yī wàn bā qiān yuán. shèng yú sān wàn yuán fēn liǎng bǐ, měi pī yàn shōu hé gé hòu gè fù yī wàn wǔ qiān yuán.", "zhuyin": "ㄑㄧㄢ ㄉㄢ ㄈㄨˋ ㄧ ㄨㄢˋ ㄦˋ ㄑㄧㄢ ㄩㄢˊ， ㄧㄤˋ ㄆㄧㄣˇ ㄏㄨㄛˋ ㄆㄧ ㄈㄨˋ ㄧ ㄨㄢˋ ㄅㄚ ㄑㄧㄢ ㄩㄢˊ。 ㄕㄥˋ ㄩˊ ㄙㄢ ㄨㄢˋ ㄩㄢˊ ㄈㄣ ㄌㄧㄤˇ ㄅㄧˇ， ㄇㄟˇ ㄆㄧ ㄧㄢˋ ㄕㄡ ㄏㄜˊ ㄍㄜˊ ㄏㄡˋ ㄍㄜˋ ㄈㄨˋ ㄧ ㄨㄢˋ ㄨˇ ㄑㄧㄢ ㄩㄢˊ。"},
+    },
+  },
+  "hsk-8-change-control": {
+    brief: "Your supplier is packing PO 621 in two batches. Batch one is already half packed in revision A. The retail team wants revision B, but quality can only approve a sample Thursday. There are 120 unused A boxes after batch one.",
+    role: "Buyer handling a supplier change request",
+    objective: "Protect the first shipment, make the second batch conditional on approval, and prevent mixing old and new packaging.",
+    reference: {"simplified": "首批：A版，已装一半，周三发\nB版：样品周四审，结果待书面确认\n第二批：周五装箱｜A版余料预计120个", "traditional": "首批：A版，已裝一半，週三發\nB版：樣品週四審，結果待書面確認\n第二批：週五裝箱｜A版餘料預計120個", "label": "Purchase order 621 change note", "translation": "Batch one: revision A, half packed, ships Wednesday.\nB sample reviewed Thursday; written approval pending.\nBatch two packs Friday. Estimated A leftovers: 120."},
+    turns: [
+      {
+        speaker: "Supplier production coordinator",
+        line: {"simplified": "零售说要新版。首批已装一半，要不要马上拆开重装？", "traditional": "零售說要新版。首批已裝一半，要不要馬上拆開重裝？", "translation": "Retail wants the new version. Half of batch one is packed. Should we unpack and redo it now?", "pinyin": "líng shòu shuō yào xīn bǎn. shǒu pī yǐ zhuāng yí bàn, yào bù yào mǎ shàng chāi kāi zhòng zhuāng?", "zhuyin": "ㄌㄧㄥˊ ㄕㄡˋ ㄕㄨㄛ ㄧㄠˋ ㄒㄧㄣ ㄅㄢˇ。 ㄕㄡˇ ㄆㄧ ㄧˇ ㄓㄨㄤ ㄧˊ ㄅㄢˋ， ㄧㄠˋ ㄅㄨˋ ㄧㄠˋ ㄇㄚˇ ㄕㄤˋ ㄔㄞ ㄎㄞ ㄓㄨㄥˋ ㄓㄨㄤ？"},
+        choices: [
+          {"simplified": "先拆开，样品批不批都先把B版装上。", "traditional": "先拆開，樣品批不批都先把B版裝上。", "translation": "Unpack it and use B whether the sample is approved or not.", "pinyin": "xiān chāi kāi, yàng pǐn pī bù pī dōu xiān bǎ B bǎn zhuāng shàng.", "zhuyin": "ㄒㄧㄢ ㄔㄞ ㄎㄞ， ㄧㄤˋ ㄆㄧㄣˇ ㄆㄧ ㄅㄨˋ ㄆㄧ ㄉㄡ ㄒㄧㄢ ㄅㄚˇ B ㄅㄢˇ ㄓㄨㄤ ㄕㄤˋ。", "feedback": "That discards existing work and treats a sample review as a production approval."},
+          {"simplified": "首批保留A版并按周三发。新版还没批准，先不要拆箱。", "traditional": "首批保留A版並按週三發。新版還沒批准，先不要拆箱。", "translation": "Keep revision A for batch one and ship Wednesday. The new version isn’t approved, so don’t unpack it.", "pinyin": "shǒu pī bǎo liú A bǎn bìng àn zhōu sān fā. xīn bǎn hái méi pī zhǔn, xiān bú yào chāi xiāng.", "zhuyin": "ㄕㄡˇ ㄆㄧ ㄅㄠˇ ㄌㄧㄡˊ A ㄅㄢˇ ㄅㄧㄥˋ ㄢˋ ㄓㄡ ㄙㄢ ㄈㄚ。 ㄒㄧㄣ ㄅㄢˇ ㄏㄞˊ ㄇㄟˊ ㄆㄧ ㄓㄨㄣˇ， ㄒㄧㄢ ㄅㄨˊ ㄧㄠˋ ㄔㄞ ㄒㄧㄤ。", "feedback": "You protect the shipment already in progress and avoid undocumented rework."},
+        ],
+        answer: 1,
+        repair: {"simplified": "如果周四样品没通过，首批已经换成B版怎么办？", "traditional": "如果週四樣品沒通過，首批已經換成B版怎麼辦？", "translation": "If the sample fails Thursday, what happens to batch one if we’ve already switched it to B?", "pinyin": "rú guǒ zhōu sì yàng pǐn méi tōng guò, shǒu pī yǐ jīng huàn chéng B bǎn zěn me bàn?", "zhuyin": "ㄖㄨˊ ㄍㄨㄛˇ ㄓㄡ ㄙˋ ㄧㄤˋ ㄆㄧㄣˇ ㄇㄟˊ ㄊㄨㄥ ㄍㄨㄛˋ， ㄕㄡˇ ㄆㄧ ㄧˇ ㄐㄧㄥ ㄏㄨㄢˋ ㄔㄥˊ B ㄅㄢˇ ㄗㄣˇ ˙ㄇㄜ ㄅㄢˋ？"},
+      },
+      {
+        speaker: "Supplier production coordinator",
+        line: {"simplified": "我们想周四晚先用B版装第二批，以免周五赶不及。可以电话确认吗？", "traditional": "我們想週四晚先用B版裝第二批，以免週五趕不及。可以電話確認嗎？", "translation": "We’d like to pack batch two with B Thursday evening so we can make Friday. Can you approve over the phone?", "pinyin": "wǒ men xiǎng zhōu sì wǎn xiān yòng B bǎn zhuāng dì èr pī, yǐ miǎn zhōu wǔ gǎn bù jí. kě yǐ diàn huà què rèn ma?", "zhuyin": "ㄨㄛˇ ˙ㄇㄣ ㄒㄧㄤˇ ㄓㄡ ㄙˋ ㄨㄢˇ ㄒㄧㄢ ㄩㄥˋ B ㄅㄢˇ ㄓㄨㄤ ㄉㄧˋ ㄦˋ ㄆㄧ， ㄧˇ ㄇㄧㄢˇ ㄓㄡ ㄨˇ ㄍㄢˇ ㄅㄨˋ ㄐㄧˊ。 ㄎㄜˇ ㄧˇ ㄉㄧㄢˋ ㄏㄨㄚˋ ㄑㄩㄝˋ ㄖㄣˋ ˙ㄇㄚ？"},
+        choices: [
+          {"simplified": "请等书面批准。获批后自第二批起整批用B；周五还没获批就先暂停装箱并通知我。", "traditional": "請等書面批准。獲批後自第二批起整批用B；週五還沒獲批就先暫停裝箱並通知我。", "translation": "Wait for written approval. Once approved, switch the entire second batch to B. If it’s still pending Friday, pause packing and tell me.", "pinyin": "qǐng děng shū miàn pī zhǔn. huò pī hòu zì dì èr pī qǐ zhěng pī yòng B； zhōu wǔ hái méi huò pī jiù xiān zàn tíng zhuāng xiāng bìng tōng zhī wǒ.", "zhuyin": "ㄑㄧㄥˇ ㄉㄥˇ ㄕㄨ ㄇㄧㄢˋ ㄆㄧ ㄓㄨㄣˇ。 ㄏㄨㄛˋ ㄆㄧ ㄏㄡˋ ㄗˋ ㄉㄧˋ ㄦˋ ㄆㄧ ㄑㄧˇ ㄓㄥˇ ㄆㄧ ㄩㄥˋ B； ㄓㄡ ㄨˇ ㄏㄞˊ ㄇㄟˊ ㄏㄨㄛˋ ㄆㄧ ㄐㄧㄡˋ ㄒㄧㄢ ㄗㄢˋ ㄊㄧㄥˊ ㄓㄨㄤ ㄒㄧㄤ ㄅㄧㄥˋ ㄊㄨㄥ ㄓ ㄨㄛˇ。", "feedback": "Both the approval trigger and the fallback are explicit."},
+          {"simplified": "电话说好就可以，只要以后补一份记录。", "traditional": "電話說好就可以，只要以後補一份記錄。", "translation": "A verbal okay is enough if we add a record later.", "pinyin": "diàn huà shuō hǎo jiù kě yǐ, zhǐ yào yǐ hòu bǔ yī fèn jì lù.", "zhuyin": "ㄉㄧㄢˋ ㄏㄨㄚˋ ㄕㄨㄛ ㄏㄠˇ ㄐㄧㄡˋ ㄎㄜˇ ㄧˇ， ㄓˇ ㄧㄠˋ ㄧˇ ㄏㄡˋ ㄅㄨˇ ㄧ ㄈㄣˋ ㄐㄧˋ ㄌㄨˋ。", "feedback": "The stated release condition is written approval before packing."},
+        ],
+        answer: 0,
+        repair: {"simplified": "品控还没确认。你能说清楚谁批准、什么时候才可以装吗？", "traditional": "品控還沒確認。你能說清楚誰批准、什麼時候才可以裝嗎？", "translation": "Quality hasn’t approved it. Who signs off, and when can we start packing?", "pinyin": "pǐn kòng hái méi què rèn. nǐ néng shuō qīng chǔ shuí pī zhǔn, shén me shí hòu cái kě yǐ zhuāng ma?", "zhuyin": "ㄆㄧㄣˇ ㄎㄨㄥˋ ㄏㄞˊ ㄇㄟˊ ㄑㄩㄝˋ ㄖㄣˋ。 ㄋㄧˇ ㄋㄥˊ ㄕㄨㄛ ㄑㄧㄥ ㄔㄨˇ ㄕㄨㄟˊ ㄆㄧ ㄓㄨㄣˇ、 ㄕㄣˊ ˙ㄇㄜ ㄕˊ ㄏㄡˋ ㄘㄞˊ ㄎㄜˇ ㄧˇ ㄓㄨㄤ ˙ㄇㄚ？"},
+      },
+      {
+        speaker: "Supplier production coordinator",
+        line: {"simplified": "首批后剩下一百二十个A版盒，能用在第二批里面吗？", "traditional": "首批後剩下一百二十個A版盒，能用在第二批裡面嗎？", "translation": "There will be 120 A boxes after batch one. Can we use them in batch two?", "pinyin": "shǒu pī hòu shèng xià yì bǎi èr shí gè A bǎn hé, néng yòng zài dì èr pī lǐ miàn ma?", "zhuyin": "ㄕㄡˇ ㄆㄧ ㄏㄡˋ ㄕㄥˋ ㄒㄧㄚˋ ㄧˋ ㄅㄞˇ ㄦˋ ㄕˊ ㄍㄜˋ A ㄅㄢˇ ㄏㄜˊ， ㄋㄥˊ ㄩㄥˋ ㄗㄞˋ ㄉㄧˋ ㄦˋ ㄆㄧ ㄌㄧˇ ㄇㄧㄢˋ ˙ㄇㄚ？"},
+        choices: [
+          {"simplified": "把A版用完再换B版，外箱都标B。", "traditional": "把A版用完再換B版，外箱都標B。", "translation": "Use all the A boxes before switching to B, and label every case B.", "pinyin": "bǎ A bǎn yòng wán zài huàn B bǎn, wài xiāng dōu biāo B。", "zhuyin": "ㄅㄚˇ A ㄅㄢˇ ㄩㄥˋ ㄨㄢˊ ㄗㄞˋ ㄏㄨㄢˋ B ㄅㄢˇ， ㄨㄞˋ ㄒㄧㄤ ㄉㄡ ㄅㄧㄠ B。", "feedback": "That mislabels mixed material and undermines traceability."},
+          {"simplified": "不能混用。请把余料计数贴A版标识后单独存放，第二批外箱统一标B版。", "traditional": "不能混用。請把餘料計數貼A版標識後單獨存放，第二批外箱統一標B版。", "translation": "Don’t mix revisions. Count and label the leftover A boxes and store them separately. Mark all batch-two cases B.", "pinyin": "bù néng hùn yòng. qǐng bǎ yú liào jì shù tiē A bǎn biāo shí hòu dān dú cún fàng, dì èr pī wài xiāng tǒng yī biāo B bǎn.", "zhuyin": "ㄅㄨˋ ㄋㄥˊ ㄏㄨㄣˋ ㄩㄥˋ。 ㄑㄧㄥˇ ㄅㄚˇ ㄩˊ ㄌㄧㄠˋ ㄐㄧˋ ㄕㄨˋ ㄊㄧㄝ A ㄅㄢˇ ㄅㄧㄠ ㄕˊ ㄏㄡˋ ㄉㄢ ㄉㄨˊ ㄘㄨㄣˊ ㄈㄤˋ， ㄉㄧˋ ㄦˋ ㄆㄧ ㄨㄞˋ ㄒㄧㄤ ㄊㄨㄥˇ ㄧ ㄅㄧㄠ B ㄅㄢˇ。", "feedback": "You specify physical segregation and visible identification at the receiving end."},
+        ],
+        answer: 1,
+        repair: {"simplified": "如果同一批外箱都写B，收货时怎么知道哪些里面是A？", "traditional": "如果同一批外箱都寫B，收貨時怎麼知道哪些裡面是A？", "translation": "If every case says B, how would receiving know which ones contain A?", "pinyin": "rú guǒ tóng yī pī wài xiāng dōu xiě B， shōu huò shí zěn me zhī dào nǎ xiē lǐ miàn shì A？", "zhuyin": "ㄖㄨˊ ㄍㄨㄛˇ ㄊㄨㄥˊ ㄧ ㄆㄧ ㄨㄞˋ ㄒㄧㄤ ㄉㄡ ㄒㄧㄝˇ B， ㄕㄡ ㄏㄨㄛˋ ㄕˊ ㄗㄣˇ ˙ㄇㄜ ㄓ ㄉㄠˋ ㄋㄚˇ ㄒㄧㄝ ㄌㄧˇ ㄇㄧㄢˋ ㄕˋ A？"},
+      },
+    ],
+    closing: {"simplified": "我会先按A版发首批。第二批等书面批准，余料挂牌隔离，发货前发外箱照片。", "traditional": "我會先按A版發首批。第二批等書面批准，餘料掛牌隔離，發貨前發外箱照片。", "translation": "Batch one goes out as A. We’ll wait for written approval for batch two, segregate the leftovers with labels, and send case photos before dispatch.", "pinyin": "wǒ huì xiān àn A bǎn fā shǒu pī. dì èr pī děng shū miàn pī zhǔn, yú liào guà pái gé lí, fā huò qián fā wài xiāng zhào piàn.", "zhuyin": "ㄨㄛˇ ㄏㄨㄟˋ ㄒㄧㄢ ㄢˋ A ㄅㄢˇ ㄈㄚ ㄕㄡˇ ㄆㄧ。 ㄉㄧˋ ㄦˋ ㄆㄧ ㄉㄥˇ ㄕㄨ ㄇㄧㄢˋ ㄆㄧ ㄓㄨㄣˇ， ㄩˊ ㄌㄧㄠˋ ㄍㄨㄚˋ ㄆㄞˊ ㄍㄜˊ ㄌㄧˊ， ㄈㄚ ㄏㄨㄛˋ ㄑㄧㄢˊ ㄈㄚ ㄨㄞˋ ㄒㄧㄤ ㄓㄠˋ ㄆㄧㄢˋ。"},
+    takeaway: "Agree on both ends of the cutoff. Write the last old batch, the first approved new batch, and what receiving should see on the label.",
+    transfer: {
+      prompt: "A buyer wants revision C at the third batch. The second batch is already packed in B and C’s sample decision is late. State the cutoff and what to do with batch three while approval is pending.",
+      sample: {"simplified": "第二批仍按B版发货。C版获书面批准后才从第三批切换；批准未到前，第三批先暂停装箱。", "traditional": "第二批仍按B版發貨。C版獲書面批准後才從第三批切換；批准未到前，第三批先暫停裝箱。", "translation": "Ship batch two as B. Switch starting with batch three only after written approval of C. Until then, pause batch-three packing.", "pinyin": "dì èr pī réng àn B bǎn fā huò.C bǎn huò shū miàn pī zhǔn hòu cái cóng dì sān pī qiè huàn; pī zhǔn wèi dào qián, dì sān pī xiān zàn tíng zhuāng xiāng.", "zhuyin": "ㄉㄧˋ ㄦˋ ㄆㄧ ㄖㄥˊ ㄢˋ B ㄅㄢˇ ㄈㄚ ㄏㄨㄛˋ。C ㄅㄢˇ ㄏㄨㄛˋ ㄕㄨ ㄇㄧㄢˋ ㄆㄧ ㄓㄨㄣˇ ㄏㄡˋ ㄘㄞˊ ㄘㄨㄥˊ ㄉㄧˋ ㄙㄢ ㄆㄧ ㄑㄧㄝˋ ㄏㄨㄢˋ； ㄆㄧ ㄓㄨㄣˇ ㄨㄟˋ ㄉㄠˋ ㄑㄧㄢˊ， ㄉㄧˋ ㄙㄢ ㄆㄧ ㄒㄧㄢ ㄗㄢˋ ㄊㄧㄥˊ ㄓㄨㄤ ㄒㄧㄤ。"},
+    },
+  },
+  "hsk-8-separate-tickets": {
+    brief: "It’s 14:20 and your delayed incoming flight is now due at 15:25. The bag tag ends at this airport and you need 45 minutes to collect it and change terminals. Your separate 16:20 flight stops checking passengers in at 15:50. An 18:10 seat is available if you change the ticket online before 15:00.",
+    role: "Traveler holding separate tickets",
+    objective: "Check whether the original connection works, change the separately booked flight before the seller’s deadline, and confirm how to handle your bag.",
+    reference: {"simplified": "前段航班预计15:25到｜行李条到本站\n提取和换航站楼：约45分钟\n后段16:20，15:50截止值机｜另单购买\n18:10有座，原售票渠道15:00前可换", "traditional": "前段航班預計15:25到｜行李條到本站\n提取和換航站樓：約45分鐘\n後段16:20，15:50截止值機｜另單購買\n18:10有座，原售票渠道15:00前可換", "label": "Journey and transfer note", "translation": "Incoming ETA 15:25. Bag tag ends here.\nBaggage and terminal transfer take about 45 minutes.\nSeparate 16:20 flight closes check-in at 15:50.\n18:10 flight has seats. Original seller can change it before 15:00."},
+    turns: [
+      {
+        speaker: "Onward booking agent",
+        line: {"simplified": "三点二十五到，下一班四点二十飞，您觉得还能赶上原票吗？", "traditional": "三點二十五到，下一班四點二十飛，您覺得還能趕上原票嗎？", "translation": "Arrive at 15:25 and depart at 16:20. Do you think the original ticket still works?", "pinyin": "sān diǎn èr shí wǔ dào, xià yī bān sì diǎn èr shí fēi, nín jué de hái néng gǎn shàng yuán piào ma?", "zhuyin": "ㄙㄢ ㄉㄧㄢˇ ㄦˋ ㄕˊ ㄨˇ ㄉㄠˋ， ㄒㄧㄚˋ ㄧ ㄅㄢ ㄙˋ ㄉㄧㄢˇ ㄦˋ ㄕˊ ㄈㄟ， ㄋㄧㄣˊ ㄐㄩㄝˊ ˙ㄉㄜ ㄏㄞˊ ㄋㄥˊ ㄍㄢˇ ㄕㄤˋ ㄩㄢˊ ㄆㄧㄠˋ ˙ㄇㄚ？"},
+        choices: [
+          {"simplified": "取行李和换航站楼要四十五分钟，预计四点十分到柜台，已过了三点五十的值机截止时间。", "traditional": "取行李和換航站樓要四十五分鐘，預計四點十分到櫃檯，已過了三點五十的值機截止時間。", "translation": "Baggage and the terminal move take 45 minutes, so I’d reach the desk at 16:10, after the 15:50 cutoff.", "pinyin": "qǔ xíng lǐ hé huàn háng zhàn lóu yào sì shí wǔ fēn zhōng, yù jì sì diǎn shí fēn dào guì tái, yǐ guò le sān diǎn wǔ shí de zhí jī jié zhǐ shí jiān.", "zhuyin": "ㄑㄩˇ ㄒㄧㄥˊ ㄌㄧˇ ㄏㄜˊ ㄏㄨㄢˋ ㄏㄤˊ ㄓㄢˋ ㄌㄡˊ ㄧㄠˋ ㄙˋ ㄕˊ ㄨˇ ㄈㄣ ㄓㄨㄥ， ㄩˋ ㄐㄧˋ ㄙˋ ㄉㄧㄢˇ ㄕˊ ㄈㄣ ㄉㄠˋ ㄍㄨㄟˋ ㄊㄞˊ， ㄧˇ ㄍㄨㄛˋ ˙ㄌㄜ ㄙㄢ ㄉㄧㄢˇ ㄨˇ ㄕˊ ˙ㄉㄜ ㄓˊ ㄐㄧ ㄐㄧㄝˊ ㄓˇ ㄕˊ ㄐㄧㄢ。", "feedback": "You compare the desk arrival with the cutoff, not departure with landing."},
+          {"simplified": "四点二十才起飞，三点二十五到，时间完全够。", "traditional": "四點二十才起飛，三點二十五到，時間完全夠。", "translation": "It doesn’t depart until 16:20, so arriving at 15:25 is plenty of time.", "pinyin": "sì diǎn èr shí cái qǐ fēi, sān diǎn èr shí wǔ dào, shí jiān wán quán gòu.", "zhuyin": "ㄙˋ ㄉㄧㄢˇ ㄦˋ ㄕˊ ㄘㄞˊ ㄑㄧˇ ㄈㄟ， ㄙㄢ ㄉㄧㄢˇ ㄦˋ ㄕˊ ㄨˇ ㄉㄠˋ， ㄕˊ ㄐㄧㄢ ㄨㄢˊ ㄑㄩㄢˊ ㄍㄡˋ。", "feedback": "The true cutoff is 15:50 and you won’t reach the desk before then."},
+        ],
+        answer: 0,
+        repair: {"simplified": "四点二十是起飞时间。算上换楼，您几点能到柜台？", "traditional": "四點二十是起飛時間。算上換樓，您幾點能到櫃檯？", "translation": "16:20 is departure. What time do you reach the desk after the terminal transfer?", "pinyin": "sì diǎn èr shí shì qǐ fēi shí jiān. suàn shàng huàn lóu, nín jǐ diǎn néng dào guì tái?", "zhuyin": "ㄙˋ ㄉㄧㄢˇ ㄦˋ ㄕˊ ㄕˋ ㄑㄧˇ ㄈㄟ ㄕˊ ㄐㄧㄢ。 ㄙㄨㄢˋ ㄕㄤˋ ㄏㄨㄢˋ ㄌㄡˊ， ㄋㄧㄣˊ ㄐㄧˇ ㄉㄧㄢˇ ㄋㄥˊ ㄉㄠˋ ㄍㄨㄟˋ ㄊㄞˊ？"},
+      },
+      {
+        speaker: "Onward booking agent",
+        line: {"simplified": "两段是分开买的。您是否要等前段的航司自动改后段？", "traditional": "兩段是分開買的。您是否要等前段的航司自動改後段？", "translation": "The legs were booked separately. Will you wait for the inbound carrier to change the onward leg automatically?", "pinyin": "liǎng duàn shì fēn kāi mǎi de. nín shì fǒu yào děng qián duàn de háng sī zì dòng gǎi hòu duàn?", "zhuyin": "ㄌㄧㄤˇ ㄉㄨㄢˋ ㄕˋ ㄈㄣ ㄎㄞ ㄇㄞˇ ˙ㄉㄜ。 ㄋㄧㄣˊ ㄕˋ ㄈㄡˇ ㄧㄠˋ ㄉㄥˇ ㄑㄧㄢˊ ㄉㄨㄢˋ ˙ㄉㄜ ㄏㄤˊ ㄙ ㄗˋ ㄉㄨㄥˋ ㄍㄞˇ ㄏㄡˋ ㄉㄨㄢˋ？"},
+        choices: [
+          {"simplified": "我等第一段落地之后再问能不能换。", "traditional": "我等第一段落地之後再問能不能換。", "translation": "I’ll wait until the first leg lands to ask about a change.", "pinyin": "wǒ děng dì yī duàn luò dì zhī hòu zài wèn néng bù néng huàn.", "zhuyin": "ㄨㄛˇ ㄉㄥˇ ㄉㄧˋ ㄧ ㄉㄨㄢˋ ㄌㄨㄛˋ ㄉㄧˋ ㄓ ㄏㄡˋ ㄗㄞˋ ㄨㄣˋ ㄋㄥˊ ㄅㄨˋ ㄋㄥˊ ㄏㄨㄢˋ。", "feedback": "A 15:25 arrival misses the 15:00 change window shown in the offer."},
+          {"simplified": "不用等。我现在联系后段原售票渠道，三点前确认换到十八点十分，并问清差价。", "traditional": "不用等。我現在聯繫後段原售票渠道，三點前確認換到十八點十分，並問清差價。", "translation": "I won’t wait. I’ll contact the original onward seller now to confirm the 18:10 before three and ask about the fare difference.", "pinyin": "bù yòng děng. wǒ xiàn zài lián xì hòu duàn yuán shòu piào qú dào, sān diǎn qián què rèn huàn dào shí bā diǎn shí fēn, bìng wèn qīng chā jià.", "zhuyin": "ㄅㄨˋ ㄩㄥˋ ㄉㄥˇ。 ㄨㄛˇ ㄒㄧㄢˋ ㄗㄞˋ ㄌㄧㄢˊ ㄒㄧˋ ㄏㄡˋ ㄉㄨㄢˋ ㄩㄢˊ ㄕㄡˋ ㄆㄧㄠˋ ㄑㄩˊ ㄉㄠˋ， ㄙㄢ ㄉㄧㄢˇ ㄑㄧㄢˊ ㄑㄩㄝˋ ㄖㄣˋ ㄏㄨㄢˋ ㄉㄠˋ ㄕˊ ㄅㄚ ㄉㄧㄢˇ ㄕˊ ㄈㄣ， ㄅㄧㄥˋ ㄨㄣˋ ㄑㄧㄥ ㄔㄚ ㄐㄧㄚˋ。", "feedback": "You use the right booking channel while the option is still available."},
+        ],
+        answer: 1,
+        repair: {"simplified": "十八点十分有座，但原渠道三点前才接受这项变更。您现在能联系吗？", "traditional": "十八點十分有座，但原渠道三點前才接受這項變更。您現在能聯繫嗎？", "translation": "There is space at 18:10, but the original seller takes this change only before three. Can you contact them now?", "pinyin": "shí bā diǎn shí fēn yǒu zuò, dàn yuán qú dào sān diǎn qián cái jiē shòu zhè xiàng biàn gēng. nín xiàn zài néng lián xì ma?", "zhuyin": "ㄕˊ ㄅㄚ ㄉㄧㄢˇ ㄕˊ ㄈㄣ ㄧㄡˇ ㄗㄨㄛˋ， ㄉㄢˋ ㄩㄢˊ ㄑㄩˊ ㄉㄠˋ ㄙㄢ ㄉㄧㄢˇ ㄑㄧㄢˊ ㄘㄞˊ ㄐㄧㄝ ㄕㄡˋ ㄓㄜˋ ㄒㄧㄤˋ ㄅㄧㄢˋ ㄍㄥ。 ㄋㄧㄣˊ ㄒㄧㄢˋ ㄗㄞˋ ㄋㄥˊ ㄌㄧㄢˊ ㄒㄧˋ ˙ㄇㄚ？"},
+      },
+      {
+        speaker: "Onward booking agent",
+        line: {"simplified": "好，后段已经收到换票确认。行李能直接到最终目的地吗？", "traditional": "好，後段已經收到換票確認。行李能直接到最終目的地嗎？", "translation": "The onward change is confirmed. Can your bag go straight to your final destination?", "pinyin": "hǎo, hòu duàn yǐ jīng shōu dào huàn piào què rèn. xíng lǐ néng zhí jiē dào zuì zhōng mù dì dì ma?", "zhuyin": "ㄏㄠˇ， ㄏㄡˋ ㄉㄨㄢˋ ㄧˇ ㄐㄧㄥ ㄕㄡ ㄉㄠˋ ㄏㄨㄢˋ ㄆㄧㄠˋ ㄑㄩㄝˋ ㄖㄣˋ。 ㄒㄧㄥˊ ㄌㄧˇ ㄋㄥˊ ㄓˊ ㄐㄧㄝ ㄉㄠˋ ㄗㄨㄟˋ ㄓㄨㄥ ㄇㄨˋ ㄉㄧˋ ㄉㄧˋ ˙ㄇㄚ？"},
+        choices: [
+          {"simplified": "行李条只到这里。我会先在本场提取，再到新航站楼重新办理托运。", "traditional": "行李條只到這裡。我會先在本場提取，再到新航站樓重新辦理託運。", "translation": "The bag tag ends here. I’ll collect it and check it again at the new terminal.", "pinyin": "xíng lǐ tiáo zhǐ dào zhè lǐ. wǒ huì xiān zài běn chǎng tí qǔ, zài dào xīn háng zhàn lóu chóng xīn bàn lǐ tuō yùn.", "zhuyin": "ㄒㄧㄥˊ ㄌㄧˇ ㄊㄧㄠˊ ㄓˇ ㄉㄠˋ ㄓㄜˋ ㄌㄧˇ。 ㄨㄛˇ ㄏㄨㄟˋ ㄒㄧㄢ ㄗㄞˋ ㄅㄣˇ ㄔㄤˇ ㄊㄧˊ ㄑㄩˇ， ㄗㄞˋ ㄉㄠˋ ㄒㄧㄣ ㄏㄤˊ ㄓㄢˋ ㄌㄡˊ ㄔㄨㄥˊ ㄒㄧㄣ ㄅㄢˋ ㄌㄧˇ ㄊㄨㄛ ㄩㄣˋ。", "feedback": "You follow the actual bag tag and budget the transfer time."},
+          {"simplified": "我有新机票，所以行李一定已经改到最终目的地了。", "traditional": "我有新機票，所以行李一定已經改到最終目的地了。", "translation": "I have a new ticket, so the bag must have been retagged through to my destination.", "pinyin": "wǒ yǒu xīn jī piào, suǒ yǐ xíng lǐ yí dìng yǐ jīng gǎi dào zuì zhōng mù dì dì le.", "zhuyin": "ㄨㄛˇ ㄧㄡˇ ㄒㄧㄣ ㄐㄧ ㄆㄧㄠˋ， ㄙㄨㄛˇ ㄧˇ ㄒㄧㄥˊ ㄌㄧˇ ㄧˊ ㄉㄧㄥˋ ㄧˇ ㄐㄧㄥ ㄍㄞˇ ㄉㄠˋ ㄗㄨㄟˋ ㄓㄨㄥ ㄇㄨˋ ㄉㄧˋ ㄉㄧˋ ˙ㄌㄜ。", "feedback": "Changing the onward booking doesn’t change the bag tag by itself."},
+        ],
+        answer: 0,
+        repair: {"simplified": "请看一下行李条的目的地。您需要在哪里提取？", "traditional": "請看一下行李條的目的地。您需要在哪裡提取？", "translation": "Check the destination on the bag tag. Where do you collect the bag?", "pinyin": "qǐng kàn yí xià xíng lǐ tiáo de mù dì dì. nín xū yào zài nǎ lǐ tí qǔ?", "zhuyin": "ㄑㄧㄥˇ ㄎㄢˋ ㄧˊ ㄒㄧㄚˋ ㄒㄧㄥˊ ㄌㄧˇ ㄊㄧㄠˊ ˙ㄉㄜ ㄇㄨˋ ㄉㄧˋ ㄉㄧˋ。 ㄋㄧㄣˊ ㄒㄩ ㄧㄠˋ ㄗㄞˋ ㄋㄚˇ ㄌㄧˇ ㄊㄧˊ ㄑㄩˇ？"},
+      },
+    ],
+    closing: {"simplified": "已换到十八点十分。请保留新确认单和行李条，取完行李再去后段航站楼。", "traditional": "已換到十八點十分。請保留新確認單和行李條，取完行李再去後段航站樓。", "translation": "You’re booked on the 18:10. Keep the new confirmation and bag tag, and go to the onward terminal after reclaiming your bag.", "pinyin": "yǐ huàn dào shí bā diǎn shí fēn. qǐng bǎo liú xīn què rèn dān hé xíng lǐ tiáo, qǔ wán xíng lǐ zài qù hòu duàn háng zhàn lóu.", "zhuyin": "ㄧˇ ㄏㄨㄢˋ ㄉㄠˋ ㄕˊ ㄅㄚ ㄉㄧㄢˇ ㄕˊ ㄈㄣ。 ㄑㄧㄥˇ ㄅㄠˇ ㄌㄧㄡˊ ㄒㄧㄣ ㄑㄩㄝˋ ㄖㄣˋ ㄉㄢ ㄏㄜˊ ㄒㄧㄥˊ ㄌㄧˇ ㄊㄧㄠˊ， ㄑㄩˇ ㄨㄢˊ ㄒㄧㄥˊ ㄌㄧˇ ㄗㄞˋ ㄑㄩˋ ㄏㄡˋ ㄉㄨㄢˋ ㄏㄤˊ ㄓㄢˋ ㄌㄡˊ。"},
+    takeaway: "Separate bookings, check-in cutoffs, and bag tags are three distinct checks. A later departure only helps if you can confirm it through the correct seller in time.",
+    transfer: {
+      prompt: "A replacement train leaves at 20:00, with gate checks closing at 19:45. You arrive at 19:10 and the inter-station transfer takes 40 minutes. Explain the issue before buying.",
+      sample: {"simplified": "我十九点五十分才能到检票口，晚于十九点四十五分的截止时间。请帮我查更晚且有确认座位的班次。", "traditional": "我十九點五十分才能到檢票口，晚於十九點四十五分的截止時間。請幫我查更晚且有確認座位的班次。", "translation": "I can’t reach the gate until 19:50, after the 19:45 cutoff. Please find a later service with a confirmed seat.", "pinyin": "wǒ shí jiǔ diǎn wǔ shí fēn cái néng dào jiǎn piào kǒu, wǎn yú shí jiǔ diǎn sì shí wǔ fēn de jié zhǐ shí jiān. qǐng bāng wǒ chá gèng wǎn qiě yǒu què rèn zuò wèi de bān cì.", "zhuyin": "ㄨㄛˇ ㄕˊ ㄐㄧㄡˇ ㄉㄧㄢˇ ㄨˇ ㄕˊ ㄈㄣ ㄘㄞˊ ㄋㄥˊ ㄉㄠˋ ㄐㄧㄢˇ ㄆㄧㄠˋ ㄎㄡˇ， ㄨㄢˇ ㄩˊ ㄕˊ ㄐㄧㄡˇ ㄉㄧㄢˇ ㄙˋ ㄕˊ ㄨˇ ㄈㄣ ˙ㄉㄜ ㄐㄧㄝˊ ㄓˇ ㄕˊ ㄐㄧㄢ。 ㄑㄧㄥˇ ㄅㄤ ㄨㄛˇ ㄔㄚˊ ㄍㄥˋ ㄨㄢˇ ㄑㄧㄝˇ ㄧㄡˇ ㄑㄩㄝˋ ㄖㄣˋ ㄗㄨㄛˋ ㄨㄟˋ ˙ㄉㄜ ㄅㄢ ㄘˋ。"},
+    },
+  },
 } satisfies Record<string, LessonInteraction>;

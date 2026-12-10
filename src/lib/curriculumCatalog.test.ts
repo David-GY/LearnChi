@@ -5,12 +5,20 @@ import { interactions } from "./hsk/interactions";
 describe("difficulty curriculum", () => {
   it("covers all nine HSK tiers with level-specific scenarios and review questions", () => {
     expect(curriculumLevels("mandarin")).toEqual(["HSK 1","HSK 2","HSK 3","HSK 4","HSK 5","HSK 6","HSK 7","HSK 8","HSK 9"]);
-    expect(catalogByLanguage("mandarin")).toHaveLength(44);
+    expect(catalogByLanguage("mandarin")).toHaveLength(67);
     for (const level of [1, 2, 3, 4, 5, 6, 7, 8, 9]) {
       const lessons = catalogByLanguage("mandarin").filter(item => item.levelOrder === level);
-      expect(lessons).toHaveLength(level <= 4 ? 6 : 4);
+      expect(lessons).toHaveLength(level <= 4 ? 8 : 7);
       expect(lessons.every(lesson => hskTracks.some(track => track === lesson.topic))).toBe(true);
       expect(getHskReview(level, "simplified")).toHaveLength(lessons.length * 2);
+    }
+  });
+
+  it("offers supplier or other business practice and at least one travel scenario at every level", () => {
+    for (const level of curriculumLevels("mandarin")) {
+      const lessons = catalogByLanguage("mandarin").filter(lesson => lesson.level === level);
+      expect(lessons.filter(lesson => lesson.topic === "Business").length).toBeGreaterThanOrEqual(3);
+      expect(lessons.some(lesson => lesson.topic === "Travel")).toBe(true);
     }
   });
 

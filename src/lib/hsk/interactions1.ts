@@ -265,4 +265,92 @@ export const interactions1 = {
       sample: {"simplified": "请问，东边的电梯在咖啡店里吗？", "traditional": "請問，東邊的電梯在咖啡店裡嗎？", "translation": "Excuse me, is the east lift inside the café?", "pinyin": "qǐng wèn, dōng biān de diàn tī zài kā fēi diàn lǐ ma?", "zhuyin": "ㄑㄧㄥˇ ㄨㄣˋ， ㄉㄨㄥ ㄅㄧㄢ ˙ㄉㄜ ㄉㄧㄢˋ ㄊㄧ ㄗㄞˋ ㄎㄚ ㄈㄟ ㄉㄧㄢˋ ㄌㄧˇ ˙ㄇㄚ？"},
     },
   },
+  "hsk-1-supplier-introduction": {
+    brief: "You’re Xiao He from Jinhai Company. You’re calling a supplier to find someone who sells computers. Today you only need to speak to the right person.",
+    role: "Buyer calling a supplier",
+    objective: "Give your name and company, ask who sells computers, and ask to speak to that person.",
+    reference: {"simplified": "金海公司，小何｜买电脑｜找谁？", "traditional": "金海公司，小何｜買電腦｜找誰？", "label": "Call note", "translation": "Jinhai Company, Xiao He | Buy computers | Ask who to speak to"},
+    turns: [
+      {
+        speaker: "Staff member",
+        line: {"simplified": "您好，请问您是哪位？", "traditional": "您好，請問您是哪位？", "translation": "Hello, who's calling, please?", "pinyin": "nín hǎo, qǐng wèn nín shì nǎ wèi?", "zhuyin": "ㄋㄧㄣˊ ㄏㄠˇ， ㄑㄧㄥˇ ㄨㄣˋ ㄋㄧㄣˊ ㄕˋ ㄋㄚˇ ㄨㄟˋ？"},
+        choices: [
+          {"simplified": "您好，我是金海公司的小何。", "traditional": "您好，我是金海公司的小何。", "translation": "Hello, I'm Xiao He from Jinhai Company.", "pinyin": "nín hǎo, wǒ shì jīn hǎi gōng sī de xiǎo hé.", "zhuyin": "ㄋㄧㄣˊ ㄏㄠˇ， ㄨㄛˇ ㄕˋ ㄐㄧㄣ ㄏㄞˇ ㄍㄨㄥ ㄙ ˙ㄉㄜ ㄒㄧㄠˇ ㄏㄜˊ。", "feedback": "The staff member has your name and company."},
+          {"simplified": "您好，我是金海公司的小高。", "traditional": "您好，我是金海公司的小高。", "translation": "Hello, I'm Xiao Gao from Jinhai Company.", "pinyin": "nín hǎo, wǒ shì jīn hǎi gōng sī de xiǎo gāo.", "zhuyin": "ㄋㄧㄣˊ ㄏㄠˇ， ㄨㄛˇ ㄕˋ ㄐㄧㄣ ㄏㄞˇ ㄍㄨㄥ ㄙ ˙ㄉㄜ ㄒㄧㄠˇ ㄍㄠ。", "feedback": "Check the family name on your call note. You’re Xiao He."},
+        ],
+        answer: 0,
+        repair: {"simplified": "请问您叫什么名字？", "traditional": "請問您叫什麼名字？", "translation": "May I ask what your name is?", "pinyin": "qǐng wèn nín jiào shén me míng zi?", "zhuyin": "ㄑㄧㄥˇ ㄨㄣˋ ㄋㄧㄣˊ ㄐㄧㄠˋ ㄕㄣˊ ˙ㄇㄜ ㄇㄧㄥˊ ˙ㄗ？"},
+      },
+      {
+        speaker: "Staff member",
+        line: {"simplified": "您好，小何。您想买什么？", "traditional": "您好，小何。您想買什麼？", "translation": "Hello, Xiao He. What would you like to buy?", "pinyin": "nín hǎo, xiǎo hé. nín xiǎng mǎi shén me?", "zhuyin": "ㄋㄧㄣˊ ㄏㄠˇ， ㄒㄧㄠˇ ㄏㄜˊ。 ㄋㄧㄣˊ ㄒㄧㄤˇ ㄇㄞˇ ㄕㄣˊ ˙ㄇㄜ？"},
+        choices: [
+          {"simplified": "我想买手机。请问，谁卖手机？", "traditional": "我想買手機。請問，誰賣手機？", "translation": "I'd like to buy phones. Who sells phones, please?", "pinyin": "wǒ xiǎng mǎi shǒu jī. qǐng wèn, shuí mài shǒu jī?", "zhuyin": "ㄨㄛˇ ㄒㄧㄤˇ ㄇㄞˇ ㄕㄡˇ ㄐㄧ。 ㄑㄧㄥˇ ㄨㄣˋ， ㄕㄨㄟˊ ㄇㄞˋ ㄕㄡˇ ㄐㄧ？", "feedback": "Ask for the person who sells the item on your call note."},
+          {"simplified": "我想买电脑。请问，谁卖电脑？", "traditional": "我想買電腦。請問，誰賣電腦？", "translation": "I'd like to buy computers. Who sells computers, please?", "pinyin": "wǒ xiǎng mǎi diàn nǎo. qǐng wèn, shuí mài diàn nǎo?", "zhuyin": "ㄨㄛˇ ㄒㄧㄤˇ ㄇㄞˇ ㄉㄧㄢˋ ㄋㄠˇ。 ㄑㄧㄥˇ ㄨㄣˋ， ㄕㄨㄟˊ ㄇㄞˋ ㄉㄧㄢˋ ㄋㄠˇ？", "feedback": "谁卖电脑 asks the staff member to identify the right person."},
+        ],
+        answer: 1,
+        repair: {"simplified": "您想买手机，还是想买电脑？", "traditional": "您想買手機，還是想買電腦？", "translation": "Would you like to buy phones or computers?", "pinyin": "nín xiǎng mǎi shǒu jī, hái shì xiǎng mǎi diàn nǎo?", "zhuyin": "ㄋㄧㄣˊ ㄒㄧㄤˇ ㄇㄞˇ ㄕㄡˇ ㄐㄧ， ㄏㄞˊ ㄕˋ ㄒㄧㄤˇ ㄇㄞˇ ㄉㄧㄢˋ ㄋㄠˇ？"},
+      },
+      {
+        speaker: "Staff member",
+        line: {"simplified": "小郑卖电脑，小吴卖手机。", "traditional": "小鄭賣電腦，小吳賣手機。", "translation": "Xiao Zheng sells computers, and Xiao Wu sells phones.", "pinyin": "xiǎo zhèng mài diàn nǎo, xiǎo wú mài shǒu jī.", "zhuyin": "ㄒㄧㄠˇ ㄓㄥˋ ㄇㄞˋ ㄉㄧㄢˋ ㄋㄠˇ， ㄒㄧㄠˇ ㄨˊ ㄇㄞˋ ㄕㄡˇ ㄐㄧ。"},
+        choices: [
+          {"simplified": "谢谢。我可以找小郑吗？", "traditional": "謝謝。我可以找小鄭嗎？", "translation": "Thanks. May I speak to Xiao Zheng?", "pinyin": "xiè xie. wǒ kě yǐ zhǎo xiǎo zhèng ma?", "zhuyin": "ㄒㄧㄝˋ ˙ㄒㄧㄝ。 ㄨㄛˇ ㄎㄜˇ ㄧˇ ㄓㄠˇ ㄒㄧㄠˇ ㄓㄥˋ ˙ㄇㄚ？", "feedback": "You ask for the contact who sells computers."},
+          {"simplified": "谢谢。我可以找小吴吗？", "traditional": "謝謝。我可以找小吳嗎？", "translation": "Thanks. May I speak to Xiao Wu?", "pinyin": "xiè xie. wǒ kě yǐ zhǎo xiǎo wú ma?", "zhuyin": "ㄒㄧㄝˋ ˙ㄒㄧㄝ。 ㄨㄛˇ ㄎㄜˇ ㄧˇ ㄓㄠˇ ㄒㄧㄠˇ ㄨˊ ˙ㄇㄚ？", "feedback": "Xiao Wu sells phones. Ask for the person who sells computers."},
+        ],
+        answer: 0,
+        repair: {"simplified": "您要找卖电脑的小郑吗？", "traditional": "您要找賣電腦的小鄭嗎？", "translation": "Are you asking for Xiao Zheng, who sells computers?", "pinyin": "nín yào zhǎo mài diàn nǎo de xiǎo zhèng ma?", "zhuyin": "ㄋㄧㄣˊ ㄧㄠˋ ㄓㄠˇ ㄇㄞˋ ㄉㄧㄢˋ ㄋㄠˇ ˙ㄉㄜ ㄒㄧㄠˇ ㄓㄥˋ ˙ㄇㄚ？"},
+      },
+    ],
+    closing: {"simplified": "可以，小郑在这儿。", "traditional": "可以，小鄭在這兒。", "translation": "Yes, Xiao Zheng is here.", "pinyin": "kě yǐ, xiǎo zhèng zài zhèr.", "zhuyin": "ㄎㄜˇ ㄧˇ， ㄒㄧㄠˇ ㄓㄥˋ ㄗㄞˋ ㄓㄜˋㄦ。"},
+    takeaway: "Use 谁卖… to find the right contact and 我可以找…吗 to ask for them by name.",
+    transfer: {
+      prompt: "You're Xiao Liu from Dongshan Company and you want to buy phones. Introduce yourself and ask who sells phones.",
+      sample: {"simplified": "您好，我是东山公司的小刘。我想买手机。请问，谁卖手机？", "traditional": "您好，我是東山公司的小劉。我想買手機。請問，誰賣手機？", "translation": "Hello, I'm Xiao Liu from Dongshan Company. I'd like to buy phones. Who sells phones, please?", "pinyin": "nín hǎo, wǒ shì dōng shān gōng sī de xiǎo liú. wǒ xiǎng mǎi shǒu jī. qǐng wèn, shuí mài shǒu jī?", "zhuyin": "ㄋㄧㄣˊ ㄏㄠˇ， ㄨㄛˇ ㄕˋ ㄉㄨㄥ ㄕㄢ ㄍㄨㄥ ㄙ ˙ㄉㄜ ㄒㄧㄠˇ ㄌㄧㄡˊ。 ㄨㄛˇ ㄒㄧㄤˇ ㄇㄞˇ ㄕㄡˇ ㄐㄧ。 ㄑㄧㄥˇ ㄨㄣˋ， ㄕㄨㄟˊ ㄇㄞˋ ㄕㄡˇ ㄐㄧ？"},
+    },
+  },
+  "hsk-1-airport-pickup": {
+    brief: "Your airport driver calls. You are Xu Ning. You’ve just arrived at Terminal 2, and the ride is booked to the Xihu Hotel.",
+    role: "Traveler meeting a driver",
+    objective: "Tell the driver your name and terminal, then confirm the hotel.",
+    reference: {"simplified": "许宁｜二号航站楼｜西湖酒店", "traditional": "許寧｜二號航站樓｜西湖酒店", "label": "Ride booking", "translation": "Xu Ning | Terminal 2 | Xihu Hotel"},
+    turns: [
+      {
+        speaker: "Driver",
+        line: {"simplified": "您好，您叫什么名字？", "traditional": "您好，您叫什麼名字？", "translation": "Hello, what’s your name?", "pinyin": "nín hǎo, nín jiào shén me míng zi?", "zhuyin": "ㄋㄧㄣˊ ㄏㄠˇ， ㄋㄧㄣˊ ㄐㄧㄠˋ ㄕㄣˊ ˙ㄇㄜ ㄇㄧㄥˊ ˙ㄗ？"},
+        choices: [
+          {"simplified": "您好，我叫许安。", "traditional": "您好，我叫許安。", "translation": "Hello, I’m Xu An.", "pinyin": "nín hǎo, wǒ jiào xǔ ān.", "zhuyin": "ㄋㄧㄣˊ ㄏㄠˇ， ㄨㄛˇ ㄐㄧㄠˋ ㄒㄩˇ ㄢ。", "feedback": "Your driver needs the name shown on your booking."},
+          {"simplified": "您好，我叫许宁。", "traditional": "您好，我叫許寧。", "translation": "Hello, I’m Xu Ning.", "pinyin": "nín hǎo, wǒ jiào xǔ níng.", "zhuyin": "ㄋㄧㄣˊ ㄏㄠˇ， ㄨㄛˇ ㄐㄧㄠˋ ㄒㄩˇ ㄋㄧㄥˊ。", "feedback": "The driver can match your name to the booking."},
+        ],
+        answer: 1,
+        repair: {"simplified": "请再说一下您的名字。", "traditional": "請再說一下您的名字。", "translation": "Please say your name again.", "pinyin": "qǐng zài shuō yí xià nín de míng zi.", "zhuyin": "ㄑㄧㄥˇ ㄗㄞˋ ㄕㄨㄛ ㄧˊ ㄒㄧㄚˋ ㄋㄧㄣˊ ˙ㄉㄜ ㄇㄧㄥˊ ˙ㄗ。"},
+      },
+      {
+        speaker: "Driver",
+        line: {"simplified": "许宁，您好！您在哪个航站楼？", "traditional": "許寧，您好！您在哪個航站樓？", "translation": "Hello, Xu Ning! Which terminal are you at?", "pinyin": "xǔ níng, nín hǎo! nín zài nǎ ge háng zhàn lóu?", "zhuyin": "ㄒㄩˇ ㄋㄧㄥˊ， ㄋㄧㄣˊ ㄏㄠˇ！ ㄋㄧㄣˊ ㄗㄞˋ ㄋㄚˇ ˙ㄍㄜ ㄏㄤˊ ㄓㄢˋ ㄌㄡˊ？"},
+        choices: [
+          {"simplified": "我在二号航站楼。", "traditional": "我在二號航站樓。", "translation": "I’m at Terminal 2.", "pinyin": "wǒ zài èr hào háng zhàn lóu.", "zhuyin": "ㄨㄛˇ ㄗㄞˋ ㄦˋ ㄏㄠˋ ㄏㄤˊ ㄓㄢˋ ㄌㄡˊ。", "feedback": "This tells the driver exactly where you are."},
+          {"simplified": "我在一号航站楼。", "traditional": "我在一號航站樓。", "translation": "I’m at Terminal 1.", "pinyin": "wǒ zài yī hào háng zhàn lóu.", "zhuyin": "ㄨㄛˇ ㄗㄞˋ ㄧ ㄏㄠˋ ㄏㄤˊ ㄓㄢˋ ㄌㄡˊ。", "feedback": "Check the terminal number on the booking."},
+        ],
+        answer: 0,
+        repair: {"simplified": "您在一号还是二号航站楼？", "traditional": "您在一號還是二號航站樓？", "translation": "Are you at Terminal 1 or Terminal 2?", "pinyin": "nín zài yī hào hái shì èr hào háng zhàn lóu?", "zhuyin": "ㄋㄧㄣˊ ㄗㄞˋ ㄧ ㄏㄠˋ ㄏㄞˊ ㄕˋ ㄦˋ ㄏㄠˋ ㄏㄤˊ ㄓㄢˋ ㄌㄡˊ？"},
+      },
+      {
+        speaker: "Driver",
+        line: {"simplified": "好，二号航站楼。您去西湖酒店，对吗？", "traditional": "好，二號航站樓。您去西湖酒店，對嗎？", "translation": "Okay, Terminal 2. You’re going to the Xihu Hotel, right?", "pinyin": "hǎo, èr hào háng zhàn lóu. nín qù xī hú jiǔ diàn, duì ma?", "zhuyin": "ㄏㄠˇ， ㄦˋ ㄏㄠˋ ㄏㄤˊ ㄓㄢˋ ㄌㄡˊ。 ㄋㄧㄣˊ ㄑㄩˋ ㄒㄧ ㄏㄨˊ ㄐㄧㄡˇ ㄉㄧㄢˋ， ㄉㄨㄟˋ ˙ㄇㄚ？"},
+        choices: [
+          {"simplified": "我去东湖酒店。", "traditional": "我去東湖酒店。", "translation": "I’m going to the Donghu Hotel.", "pinyin": "wǒ qù dōng hú jiǔ diàn.", "zhuyin": "ㄨㄛˇ ㄑㄩˋ ㄉㄨㄥ ㄏㄨˊ ㄐㄧㄡˇ ㄉㄧㄢˋ。", "feedback": "Read the hotel name on the booking. 西湖 is Xihu."},
+          {"simplified": "对，我去西湖酒店。", "traditional": "對，我去西湖酒店。", "translation": "Yes, I’m going to the Xihu Hotel.", "pinyin": "duì, wǒ qù xī hú jiǔ diàn.", "zhuyin": "ㄉㄨㄟˋ， ㄨㄛˇ ㄑㄩˋ ㄒㄧ ㄏㄨˊ ㄐㄧㄡˇ ㄉㄧㄢˋ。", "feedback": "Repeating the name confirms the correct drop-off."},
+        ],
+        answer: 1,
+        repair: {"simplified": "请看一下，您去西湖酒店还是东湖酒店？", "traditional": "請看一下，您去西湖酒店還是東湖酒店？", "translation": "Please check. Are you going to the Xihu Hotel or the Donghu Hotel?", "pinyin": "qǐng kàn yí xià, nín qù xī hú jiǔ diàn hái shì dōng hú jiǔ diàn?", "zhuyin": "ㄑㄧㄥˇ ㄎㄢˋ ㄧˊ ㄒㄧㄚˋ， ㄋㄧㄣˊ ㄑㄩˋ ㄒㄧ ㄏㄨˊ ㄐㄧㄡˇ ㄉㄧㄢˋ ㄏㄞˊ ㄕˋ ㄉㄨㄥ ㄏㄨˊ ㄐㄧㄡˇ ㄉㄧㄢˋ？"},
+      },
+    ],
+    closing: {"simplified": "好的，我去二号航站楼。", "traditional": "好的，我去二號航站樓。", "translation": "Okay, I’m heading to Terminal 2.", "pinyin": "hǎo de, wǒ qù èr hào háng zhàn lóu.", "zhuyin": "ㄏㄠˇ ˙ㄉㄜ， ㄨㄛˇ ㄑㄩˋ ㄦˋ ㄏㄠˋ ㄏㄤˊ ㄓㄢˋ ㄌㄡˊ。"},
+    takeaway: "Use 在 for your current location and 去 for your destination.",
+    transfer: {
+      prompt: "You’re Gao Yi at Terminal 3, going to the Nanshan Hotel. Give the driver all three details.",
+      sample: {"simplified": "我叫高一。我在三号航站楼。我去南山酒店。", "traditional": "我叫高一。我在三號航站樓。我去南山酒店。", "translation": "I’m Gao Yi. I’m at Terminal 3. I’m going to the Nanshan Hotel.", "pinyin": "wǒ jiào gāo yī. wǒ zài sān hào háng zhàn lóu. wǒ qù nán shān jiǔ diàn.", "zhuyin": "ㄨㄛˇ ㄐㄧㄠˋ ㄍㄠ ㄧ。 ㄨㄛˇ ㄗㄞˋ ㄙㄢ ㄏㄠˋ ㄏㄤˊ ㄓㄢˋ ㄌㄡˊ。 ㄨㄛˇ ㄑㄩˋ ㄋㄢˊ ㄕㄢ ㄐㄧㄡˇ ㄉㄧㄢˋ。"},
+    },
+  },
 } satisfies Record<string, LessonInteraction>;

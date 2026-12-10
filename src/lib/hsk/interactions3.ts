@@ -265,4 +265,92 @@ export const interactions3 = {
       sample: {"simplified": "星期二的客人名单已经写好了，在我桌上。请先给林老师打电话，问客人几点到，再在今天下午四点前给王经理发邮件。", "traditional": "星期二的客人名單已經寫好了，在我桌上。請先給林老師打電話，問客人幾點到，再在今天下午四點前給王經理發郵件。", "translation": "Tuesday’s visitor list is ready and on my desk. Please call Teacher Lin first to ask what time the guests will arrive, then email Manager Wang by four this afternoon.", "pinyin": "xīng qī èr de kè rén míng dān yǐ jīng xiě hǎo le, zài wǒ zhuō shàng. qǐng xiān gěi lín lǎo shī dǎ diàn huà, wèn kè rén jǐ diǎn dào, zài zài jīn tiān xià wǔ sì diǎn qián gěi wáng jīng lǐ fà yóu jiàn.", "zhuyin": "ㄒㄧㄥ ㄑㄧ ㄦˋ ˙ㄉㄜ ㄎㄜˋ ㄖㄣˊ ㄇㄧㄥˊ ㄉㄢ ㄧˇ ㄐㄧㄥ ㄒㄧㄝˇ ㄏㄠˇ ˙ㄌㄜ， ㄗㄞˋ ㄨㄛˇ ㄓㄨㄛ ㄕㄤˋ。 ㄑㄧㄥˇ ㄒㄧㄢ ㄍㄟˇ ㄌㄧㄣˊ ㄌㄠˇ ㄕ ㄉㄚˇ ㄉㄧㄢˋ ㄏㄨㄚˋ， ㄨㄣˋ ㄎㄜˋ ㄖㄣˊ ㄐㄧˇ ㄉㄧㄢˇ ㄉㄠˋ， ㄗㄞˋ ㄗㄞˋ ㄐㄧㄣ ㄊㄧㄢ ㄒㄧㄚˋ ㄨˇ ㄙˋ ㄉㄧㄢˇ ㄑㄧㄢˊ ㄍㄟˇ ㄨㄤˊ ㄐㄧㄥ ㄌㄧˇ ㄈㄚˋ ㄧㄡˊ ㄐㄧㄢˋ。"},
     },
   },
+  "hsk-3-order-change-call": {
+    brief: "Your office needs fewer black mugs. Call the supplier about order 7143 before the items are packed. Change the black mugs from 40 to 25 and keep the white mugs at 15.",
+    role: "Office buyer calling to change an order",
+    objective: "Identify the order, ask if it has been packed, and confirm both quantities after the change.",
+    reference: {"simplified": "订单7143｜黑色杯子：四十个→二十五个｜白色杯子：十五个，不变", "traditional": "訂單7143｜黑色杯子：四十個→二十五個｜白色杯子：十五個，不變", "label": "Order note", "translation": "Order 7143 | Black mugs: 40 → 25 | White mugs: keep 15"},
+    turns: [
+      {
+        speaker: "Supplier",
+        line: {"simplified": "您好，您是问已经买的东西吗？订单号是多少？", "traditional": "您好，您是問已經買的東西嗎？訂單號是多少？", "translation": "Hello, are you calling about something you've already ordered? What's the order number?", "pinyin": "nín hǎo, nín shì wèn yǐ jīng mǎi de dōng xī ma? dìng dān hào shì duō shǎo?", "zhuyin": "ㄋㄧㄣˊ ㄏㄠˇ， ㄋㄧㄣˊ ㄕˋ ㄨㄣˋ ㄧˇ ㄐㄧㄥ ㄇㄞˇ ˙ㄉㄜ ㄉㄨㄥ ㄒㄧ ˙ㄇㄚ？ ㄉㄧㄥˋ ㄉㄢ ㄏㄠˋ ㄕˋ ㄉㄨㄛ ㄕㄠˇ？"},
+        choices: [
+          {"simplified": "订单号是七一三四。请问，已经打包了吗？", "traditional": "訂單號是七一三四。請問，已經打包了嗎？", "translation": "The order number is 7134. Has it been packed yet?", "pinyin": "dìng dān hào shì qī yī sān sì. qǐng wèn, yǐ jīng dǎ bāo le ma?", "zhuyin": "ㄉㄧㄥˋ ㄉㄢ ㄏㄠˋ ㄕˋ ㄑㄧ ㄧ ㄙㄢ ㄙˋ。 ㄑㄧㄥˇ ㄨㄣˋ， ㄧˇ ㄐㄧㄥ ㄉㄚˇ ㄅㄠ ˙ㄌㄜ ˙ㄇㄚ？", "feedback": "You asked about packing. Check the last two digits of the order number."},
+          {"simplified": "订单号是七一四三。请问，已经打包了吗？", "traditional": "訂單號是七一四三。請問，已經打包了嗎？", "translation": "The order number is 7143. Has it been packed yet?", "pinyin": "dìng dān hào shì qī yī sì sān. qǐng wèn, yǐ jīng dǎ bāo le ma?", "zhuyin": "ㄉㄧㄥˋ ㄉㄢ ㄏㄠˋ ㄕˋ ㄑㄧ ㄧ ㄙˋ ㄙㄢ。 ㄑㄧㄥˇ ㄨㄣˋ， ㄧˇ ㄐㄧㄥ ㄉㄚˇ ㄅㄠ ˙ㄌㄜ ˙ㄇㄚ？", "feedback": "The supplier can find the right order and tell you whether packing has happened."},
+        ],
+        answer: 1,
+        repair: {"simplified": "请再看一下订单号。最后两个数字是什么？", "traditional": "請再看一下訂單號。最後兩個數字是什麼？", "translation": "Could you check the order number again? What are the last two digits?", "pinyin": "qǐng zài kàn yí xià dìng dān hào. zuì hòu liǎng gè shù zì shì shén me?", "zhuyin": "ㄑㄧㄥˇ ㄗㄞˋ ㄎㄢˋ ㄧˊ ㄒㄧㄚˋ ㄉㄧㄥˋ ㄉㄢ ㄏㄠˋ。 ㄗㄨㄟˋ ㄏㄡˋ ㄌㄧㄤˇ ㄍㄜˋ ㄕㄨˋ ㄗˋ ㄕˋ ㄕㄣˊ ˙ㄇㄜ？"},
+      },
+      {
+        speaker: "Supplier",
+        line: {"simplified": "还没打包。您想改什么？", "traditional": "還沒打包。您想改什麼？", "translation": "It hasn't been packed yet. What would you like to change?", "pinyin": "hái méi dǎ bāo. nín xiǎng gǎi shén me?", "zhuyin": "ㄏㄞˊ ㄇㄟˊ ㄉㄚˇ ㄅㄠ。 ㄋㄧㄣˊ ㄒㄧㄤˇ ㄍㄞˇ ㄕㄣˊ ˙ㄇㄜ？"},
+        choices: [
+          {"simplified": "只改黑色的杯子，从四十个改成二十五个。", "traditional": "只改黑色的杯子，從四十個改成二十五個。", "translation": "Change only the black mugs, from forty to twenty-five.", "pinyin": "zhǐ gǎi hēi sè de bēi zi, cóng sì shí gè gǎi chéng èr shí wǔ gè.", "zhuyin": "ㄓˇ ㄍㄞˇ ㄏㄟ ㄙㄜˋ ˙ㄉㄜ ㄅㄟ ˙ㄗ， ㄘㄨㄥˊ ㄙˋ ㄕˊ ㄍㄜˋ ㄍㄞˇ ㄔㄥˊ ㄦˋ ㄕˊ ㄨˇ ㄍㄜˋ。", "feedback": "The color, old quantity, and new quantity identify the exact change."},
+          {"simplified": "只改白色的杯子，从十五个改成二十五个。", "traditional": "只改白色的杯子，從十五個改成二十五個。", "translation": "Change only the white mugs, from fifteen to twenty-five.", "pinyin": "zhǐ gǎi bái sè de bēi zi, cóng shí wǔ gè gǎi chéng èr shí wǔ gè.", "zhuyin": "ㄓˇ ㄍㄞˇ ㄅㄞˊ ㄙㄜˋ ˙ㄉㄜ ㄅㄟ ˙ㄗ， ㄘㄨㄥˊ ㄕˊ ㄨˇ ㄍㄜˋ ㄍㄞˇ ㄔㄥˊ ㄦˋ ㄕˊ ㄨˇ ㄍㄜˋ。", "feedback": "The office needs fewer black mugs. Keep the white mugs as ordered."},
+        ],
+        answer: 0,
+        repair: {"simplified": "是哪种杯子要改成二十五个？", "traditional": "是哪種杯子要改成二十五個？", "translation": "Which mugs should we change to twenty-five?", "pinyin": "shì nǎ zhǒng bēi zi yào gǎi chéng èr shí wǔ gè?", "zhuyin": "ㄕˋ ㄋㄚˇ ㄓㄨㄥˇ ㄅㄟ ˙ㄗ ㄧㄠˋ ㄍㄞˇ ㄔㄥˊ ㄦˋ ㄕˊ ㄨˇ ㄍㄜˋ？"},
+      },
+      {
+        speaker: "Supplier",
+        line: {"simplified": "黑色二十五个。白色的也要改吗？", "traditional": "黑色二十五個。白色的也要改嗎？", "translation": "Twenty-five black mugs. Should I change the white ones too?", "pinyin": "hēi sè èr shí wǔ gè. bái sè de yě yào gǎi ma?", "zhuyin": "ㄏㄟ ㄙㄜˋ ㄦˋ ㄕˊ ㄨˇ ㄍㄜˋ。 ㄅㄞˊ ㄙㄜˋ ˙ㄉㄜ ㄧㄝˇ ㄧㄠˋ ㄍㄞˇ ˙ㄇㄚ？"},
+        choices: [
+          {"simplified": "对，白色的也改成二十五个。", "traditional": "對，白色的也改成二十五個。", "translation": "Yes, change the white ones to twenty-five too.", "pinyin": "duì, bái sè de yě gǎi chéng èr shí wǔ gè.", "zhuyin": "ㄉㄨㄟˋ， ㄅㄞˊ ㄙㄜˋ ˙ㄉㄜ ㄧㄝˇ ㄍㄞˇ ㄔㄥˊ ㄦˋ ㄕˊ ㄨˇ ㄍㄜˋ。", "feedback": "The note keeps the white mugs at fifteen. Read back both quantities."},
+          {"simplified": "白色的不变，还是十五个。黑色的是二十五个。", "traditional": "白色的不變，還是十五個。黑色的是二十五個。", "translation": "Keep the white ones at fifteen. The black ones are twenty-five.", "pinyin": "bái sè de bù biàn, hái shì shí wǔ gè. hēi sè de shì èr shí wǔ gè.", "zhuyin": "ㄅㄞˊ ㄙㄜˋ ˙ㄉㄜ ㄅㄨˋ ㄅㄧㄢˋ， ㄏㄞˊ ㄕˋ ㄕˊ ㄨˇ ㄍㄜˋ。 ㄏㄟ ㄙㄜˋ ˙ㄉㄜ ㄕˋ ㄦˋ ㄕˊ ㄨˇ ㄍㄜˋ。", "feedback": "This confirms both quantities before the supplier packs the order."},
+        ],
+        answer: 1,
+        repair: {"simplified": "请再看一下，白色的还是十五个吗？", "traditional": "請再看一下，白色的還是十五個嗎？", "translation": "Please check again. Are the white ones still fifteen?", "pinyin": "qǐng zài kàn yí xià, bái sè de hái shì shí wǔ gè ma?", "zhuyin": "ㄑㄧㄥˇ ㄗㄞˋ ㄎㄢˋ ㄧˊ ㄒㄧㄚˋ， ㄅㄞˊ ㄙㄜˋ ˙ㄉㄜ ㄏㄞˊ ㄕˋ ㄕˊ ㄨˇ ㄍㄜˋ ˙ㄇㄚ？"},
+      },
+    ],
+    closing: {"simplified": "明白。七一四三，黑色二十五个，白色十五个。我现在写下来。", "traditional": "明白。七一四三，黑色二十五個，白色十五個。我現在寫下來。", "translation": "Got it. Order 7143: twenty-five black and fifteen white. I'll write that down now.", "pinyin": "míng bái. qī yī sì sān, hēi sè èr shí wǔ gè, bái sè shí wǔ gè. wǒ xiàn zài xiě xià lái.", "zhuyin": "ㄇㄧㄥˊ ㄅㄞˊ。 ㄑㄧ ㄧ ㄙˋ ㄙㄢ， ㄏㄟ ㄙㄜˋ ㄦˋ ㄕˊ ㄨˇ ㄍㄜˋ， ㄅㄞˊ ㄙㄜˋ ㄕˊ ㄨˇ ㄍㄜˋ。 ㄨㄛˇ ㄒㄧㄢˋ ㄗㄞˋ ㄒㄧㄝˇ ㄒㄧㄚˋ ㄌㄞˊ。"},
+    takeaway: "Give the order number and check packing first. Use 只改 and 不变 to keep the change to one item.",
+    transfer: {
+      prompt: "Order 2860 hasn’t been packed. Change its white notebooks from thirty to twenty. The shop has sixteen black notebooks on your order, and you still need all sixteen.",
+      sample: {"simplified": "您好，订单号是二八六零。请只改白色的本子，从三十本改成二十本。黑色的不变，还是十六本。", "traditional": "您好，訂單號是二八六零。請只改白色的本子，從三十本改成二十本。黑色的不變，還是十六本。", "translation": "Hello, the order number is 2860. Please change only the white notebooks, from thirty to twenty. Keep the black ones at sixteen.", "pinyin": "nín hǎo, dìng dān hào shì èr bā liù líng. qǐng zhǐ gǎi bái sè de běn zi, cóng sān shí běn gǎi chéng èr shí běn. hēi sè de bù biàn, hái shì shí liù běn.", "zhuyin": "ㄋㄧㄣˊ ㄏㄠˇ， ㄉㄧㄥˋ ㄉㄢ ㄏㄠˋ ㄕˋ ㄦˋ ㄅㄚ ㄌㄧㄡˋ ㄌㄧㄥˊ。 ㄑㄧㄥˇ ㄓˇ ㄍㄞˇ ㄅㄞˊ ㄙㄜˋ ˙ㄉㄜ ㄅㄣˇ ˙ㄗ， ㄘㄨㄥˊ ㄙㄢ ㄕˊ ㄅㄣˇ ㄍㄞˇ ㄔㄥˊ ㄦˋ ㄕˊ ㄅㄣˇ。 ㄏㄟ ㄙㄜˋ ˙ㄉㄜ ㄅㄨˋ ㄅㄧㄢˋ， ㄏㄞˊ ㄕˋ ㄕˊ ㄌㄧㄡˋ ㄅㄣˇ。"},
+    },
+  },
+  "hsk-3-lost-property": {
+    brief: "You’ve left the station and realize you forgot your backpack. It was under your seat just before you got off. You have your ticket and a description of the bag. Give the last four digits of your callback number when staff ask.",
+    role: "Train passenger reporting a lost backpack",
+    objective: "Report the train and seat, describe the bag and its location, and give the callback digits staff request.",
+    reference: {"simplified": "G28次｜四号车厢，7B座｜红色书包，里面有个白色杯子｜手机号码最后四位：3942", "traditional": "G28次｜四號車廂，7B座｜紅色書包，裡面有個白色杯子｜手機號碼最後四位：3942", "label": "Ticket and bag details", "translation": "Train G28 | Car 4, seat 7B | Red backpack with a white cup inside | Phone number ends in 3942"},
+    turns: [
+      {
+        speaker: "Station staff",
+        line: {"simplified": "您好。您是在哪一班火车上丢的？坐在哪儿？", "traditional": "您好。您是在哪一班火車上丟的？坐在哪兒？", "translation": "Hello. Which train were you on when you lost it? Where were you sitting?", "pinyin": "nín hǎo. nín shì zài nǎ yī bān huǒ chē shàng diū de? zuò zài nǎr?", "zhuyin": "ㄋㄧㄣˊ ㄏㄠˇ。 ㄋㄧㄣˊ ㄕˋ ㄗㄞˋ ㄋㄚˇ ㄧ ㄅㄢ ㄏㄨㄛˇ ㄔㄜ ㄕㄤˋ ㄉㄧㄡ ˙ㄉㄜ？ ㄗㄨㄛˋ ㄗㄞˋ ㄋㄚˇㄦ？"},
+        choices: [
+          {"simplified": "我坐的是G28次火车，四号车厢，7B座。", "traditional": "我坐的是G28次火車，四號車廂，7B座。", "translation": "I was on train G28, car 4, seat 7B.", "pinyin": "wǒ zuò de shì G28 cì huǒ chē, sì hào chē xiāng,7B zuò.", "zhuyin": "ㄨㄛˇ ㄗㄨㄛˋ ˙ㄉㄜ ㄕˋ G28 ㄘˋ ㄏㄨㄛˇ ㄔㄜ， ㄙˋ ㄏㄠˋ ㄔㄜ ㄒㄧㄤ，7B ㄗㄨㄛˋ。", "feedback": "The train number, car, and seat give staff a place to start looking."},
+          {"simplified": "我坐的是G28次火车，七号车厢，4B座。", "traditional": "我坐的是G28次火車，七號車廂，4B座。", "translation": "I was on train G28, car 7, seat 4B.", "pinyin": "wǒ zuò de shì G28 cì huǒ chē, qī hào chē xiāng,4B zuò.", "zhuyin": "ㄨㄛˇ ㄗㄨㄛˋ ˙ㄉㄜ ㄕˋ G28 ㄘˋ ㄏㄨㄛˇ ㄔㄜ， ㄑㄧ ㄏㄠˋ ㄔㄜ ㄒㄧㄤ，4B ㄗㄨㄛˋ。", "feedback": "Check which number is the car and which is the seat."},
+        ],
+        answer: 0,
+        repair: {"simplified": "您再看一下，车厢和座位的号码是多少？", "traditional": "您再看一下，車廂和座位的號碼是多少？", "translation": "Could you check your ticket again? What are the car and seat numbers?", "pinyin": "nín zài kàn yí xià, chē xiāng hé zuò wèi de hào mǎ shì duō shǎo?", "zhuyin": "ㄋㄧㄣˊ ㄗㄞˋ ㄎㄢˋ ㄧˊ ㄒㄧㄚˋ， ㄔㄜ ㄒㄧㄤ ㄏㄜˊ ㄗㄨㄛˋ ㄨㄟˋ ˙ㄉㄜ ㄏㄠˋ ㄇㄚˇ ㄕˋ ㄉㄨㄛ ㄕㄠˇ？"},
+      },
+      {
+        speaker: "Station staff",
+        line: {"simplified": "最后一次看到书包是在什么时候？书包什么样？", "traditional": "最後一次看到書包是在什麼時候？書包什麼樣？", "translation": "When did you last see the backpack? What does it look like?", "pinyin": "zuì hòu yī cì kàn dào shū bāo shì zài shén me shí hòu? shū bāo shén me yàng?", "zhuyin": "ㄗㄨㄟˋ ㄏㄡˋ ㄧ ㄘˋ ㄎㄢˋ ㄉㄠˋ ㄕㄨ ㄅㄠ ㄕˋ ㄗㄞˋ ㄕㄣˊ ˙ㄇㄜ ㄕˊ ㄏㄡˋ？ ㄕㄨ ㄅㄠ ㄕㄣˊ ˙ㄇㄜ ㄧㄤˋ？"},
+        choices: [
+          {"simplified": "下车的时候，座位下面有个红色书包，里面有个白色杯子。", "traditional": "下車的時候，座位下面有個紅色書包，裡面有個白色杯子。", "translation": "When I got off, there was a red backpack under the seat with a white cup inside.", "pinyin": "xià chē de shí hòu, zuò wèi xià miàn yǒu gè hóng sè shū bāo, lǐ miàn yǒu gè bái sè bēi zi.", "zhuyin": "ㄒㄧㄚˋ ㄔㄜ ˙ㄉㄜ ㄕˊ ㄏㄡˋ， ㄗㄨㄛˋ ㄨㄟˋ ㄒㄧㄚˋ ㄇㄧㄢˋ ㄧㄡˇ ㄍㄜˋ ㄏㄨㄥˊ ㄙㄜˋ ㄕㄨ ㄅㄠ， ㄌㄧˇ ㄇㄧㄢˋ ㄧㄡˇ ㄍㄜˋ ㄅㄞˊ ㄙㄜˋ ㄅㄟ ˙ㄗ。", "feedback": "The location, color, and item inside help staff identify your bag."},
+          {"simplified": "下车的时候，座位下面有个黑色书包，里面有个白色杯子。", "traditional": "下車的時候，座位下面有個黑色書包，裡面有個白色杯子。", "translation": "When I got off, there was a black backpack under the seat with a white cup inside.", "pinyin": "xià chē de shí hòu, zuò wèi xià miàn yǒu gè hēi sè shū bāo, lǐ miàn yǒu gè bái sè bēi zi.", "zhuyin": "ㄒㄧㄚˋ ㄔㄜ ˙ㄉㄜ ㄕˊ ㄏㄡˋ， ㄗㄨㄛˋ ㄨㄟˋ ㄒㄧㄚˋ ㄇㄧㄢˋ ㄧㄡˇ ㄍㄜˋ ㄏㄟ ㄙㄜˋ ㄕㄨ ㄅㄠ， ㄌㄧˇ ㄇㄧㄢˋ ㄧㄡˇ ㄍㄜˋ ㄅㄞˊ ㄙㄜˋ ㄅㄟ ˙ㄗ。", "feedback": "You gave the right spot and the right contents. Check the bag color on your note."},
+        ],
+        answer: 0,
+        repair: {"simplified": "我记下了，座位下面。书包是红色的还是黑色的？", "traditional": "我記下了，座位下面。書包是紅色的還是黑色的？", "translation": "I've made a note that it's under the seat. Is the backpack red or black?", "pinyin": "wǒ jì xià le, zuò wèi xià miàn. shū bāo shì hóng sè de hái shì hēi sè de?", "zhuyin": "ㄨㄛˇ ㄐㄧˋ ㄒㄧㄚˋ ˙ㄌㄜ， ㄗㄨㄛˋ ㄨㄟˋ ㄒㄧㄚˋ ㄇㄧㄢˋ。 ㄕㄨ ㄅㄠ ㄕˋ ㄏㄨㄥˊ ㄙㄜˋ ˙ㄉㄜ ㄏㄞˊ ㄕˋ ㄏㄟ ㄙㄜˋ ˙ㄉㄜ？"},
+      },
+      {
+        speaker: "Station staff",
+        line: {"simplified": "我们可以打您现在用的这个电话。请问最后四个数字是多少？", "traditional": "我們可以打您現在用的這個電話。請問最後四個數字是多少？", "translation": "We can call you back on the number you're calling from. What are its last four digits?", "pinyin": "wǒ men kě yǐ dǎ nín xiàn zài yòng de zhè ge diàn huà. qǐng wèn zuì hòu sì gè shù zì shì duō shǎo?", "zhuyin": "ㄨㄛˇ ˙ㄇㄣ ㄎㄜˇ ㄧˇ ㄉㄚˇ ㄋㄧㄣˊ ㄒㄧㄢˋ ㄗㄞˋ ㄩㄥˋ ˙ㄉㄜ ㄓㄜˋ ˙ㄍㄜ ㄉㄧㄢˋ ㄏㄨㄚˋ。 ㄑㄧㄥˇ ㄨㄣˋ ㄗㄨㄟˋ ㄏㄡˋ ㄙˋ ㄍㄜˋ ㄕㄨˋ ㄗˋ ㄕˋ ㄉㄨㄛ ㄕㄠˇ？"},
+        choices: [
+          {"simplified": "最后四个数字是三九二四。", "traditional": "最後四個數字是三九二四。", "translation": "The last four digits are 3924.", "pinyin": "zuì hòu sì gè shù zì shì sān jiǔ èr sì.", "zhuyin": "ㄗㄨㄟˋ ㄏㄡˋ ㄙˋ ㄍㄜˋ ㄕㄨˋ ㄗˋ ㄕˋ ㄙㄢ ㄐㄧㄡˇ ㄦˋ ㄙˋ。", "feedback": "Check the order of the digits so staff can verify your number."},
+          {"simplified": "最后四个数字是三九四二。", "traditional": "最後四個數字是三九四二。", "translation": "The last four digits are 3942.", "pinyin": "zuì hòu sì gè shù zì shì sān jiǔ sì èr.", "zhuyin": "ㄗㄨㄟˋ ㄏㄡˋ ㄙˋ ㄍㄜˋ ㄕㄨˋ ㄗˋ ㄕˋ ㄙㄢ ㄐㄧㄡˇ ㄙˋ ㄦˋ。", "feedback": "This verifies the phone number staff can use to reach you."},
+        ],
+        answer: 1,
+        repair: {"simplified": "请再看一下号码，最后两个是几和几？", "traditional": "請再看一下號碼，最後兩個是幾和幾？", "translation": "Please check the number again. What are the last two digits?", "pinyin": "qǐng zài kàn yí xià hào mǎ, zuì hòu liǎng gè shì jǐ hé jǐ?", "zhuyin": "ㄑㄧㄥˇ ㄗㄞˋ ㄎㄢˋ ㄧˊ ㄒㄧㄚˋ ㄏㄠˋ ㄇㄚˇ， ㄗㄨㄟˋ ㄏㄡˋ ㄌㄧㄤˇ ㄍㄜˋ ㄕˋ ㄐㄧˇ ㄏㄜˊ ㄐㄧˇ？"},
+      },
+    ],
+    closing: {"simplified": "谢谢。我先问一下车上的人，有消息就给您打电话。", "traditional": "謝謝。我先問一下車上的人，有消息就給您打電話。", "translation": "Thank you. I'll check with the staff on the train and call you if I have any news.", "pinyin": "xiè xie. wǒ xiān wèn yí xià chē shàng de rén, yǒu xiāo xī jiù gěi nín dǎ diàn huà.", "zhuyin": "ㄒㄧㄝˋ ˙ㄒㄧㄝ。 ㄨㄛˇ ㄒㄧㄢ ㄨㄣˋ ㄧˊ ㄒㄧㄚˋ ㄔㄜ ㄕㄤˋ ˙ㄉㄜ ㄖㄣˊ， ㄧㄡˇ ㄒㄧㄠ ㄒㄧ ㄐㄧㄡˋ ㄍㄟˇ ㄋㄧㄣˊ ㄉㄚˇ ㄉㄧㄢˋ ㄏㄨㄚˋ。"},
+    takeaway: "Use 下车的时候 to give the time you last saw the bag. Add the exact location and one identifying detail.",
+    transfer: {
+      prompt: "You took train G55, car 6, seat 9C. When you got off, your black backpack was beside the seat. There's a red notebook inside. Report it.",
+      sample: {"simplified": "我坐的是G55次火车，六号车厢，9C座。下车的时候，黑色书包还在座位旁边，里面有一本红色的本子。", "traditional": "我坐的是G55次火車，六號車廂，9C座。下車的時候，黑色書包還在座位旁邊，裡面有一本紅色的本子。", "translation": "I was on train G55, car 6, seat 9C. When I got off, my black backpack was still beside the seat. There's a red notebook inside.", "pinyin": "wǒ zuò de shì G55 cì huǒ chē, liù hào chē xiāng,9C zuò. xià chē de shí hòu, hēi sè shū bāo hái zài zuò wèi páng biān, lǐ miàn yǒu yī běn hóng sè de běn zi.", "zhuyin": "ㄨㄛˇ ㄗㄨㄛˋ ˙ㄉㄜ ㄕˋ G55 ㄘˋ ㄏㄨㄛˇ ㄔㄜ， ㄌㄧㄡˋ ㄏㄠˋ ㄔㄜ ㄒㄧㄤ，9C ㄗㄨㄛˋ。 ㄒㄧㄚˋ ㄔㄜ ˙ㄉㄜ ㄕˊ ㄏㄡˋ， ㄏㄟ ㄙㄜˋ ㄕㄨ ㄅㄠ ㄏㄞˊ ㄗㄞˋ ㄗㄨㄛˋ ㄨㄟˋ ㄆㄤˊ ㄅㄧㄢ， ㄌㄧˇ ㄇㄧㄢˋ ㄧㄡˇ ㄧ ㄅㄣˇ ㄏㄨㄥˊ ㄙㄜˋ ˙ㄉㄜ ㄅㄣˇ ˙ㄗ。"},
+    },
+  },
 } satisfies Record<string, LessonInteraction>;

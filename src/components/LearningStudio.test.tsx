@@ -30,7 +30,7 @@ describe("LearningStudio", () => {
     expect(screen.getByRole("heading", { name: "HSK 9: Lead a technical strategy review" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Start simulation" })).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Level review" }));
-    expect(screen.getAllByRole("group")).toHaveLength(8);
+    expect(screen.getAllByRole("group")).toHaveLength(14);
   });
 
   it("shows a separate Hokkien progression", async () => {

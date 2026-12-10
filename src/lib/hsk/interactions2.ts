@@ -265,4 +265,92 @@ export const interactions2 = {
       sample: {"simplified": "我已经订了，是陈英订的。我七点四十要出门，七点就能来吃早饭吗？", "traditional": "我已經訂了，是陳英訂的。我七點四十要出門，七點就能來吃早飯嗎？", "translation": "I have a reservation. Chen Ying made the booking. I have to leave at 7:40. Can I come down for breakfast at seven?", "pinyin": "wǒ yǐ jīng dìng le, shì chén yīng dìng de. wǒ qī diǎn sì shí yào chū mén, qī diǎn jiù néng lái chī zǎo fàn ma?", "zhuyin": "ㄨㄛˇ ㄧˇ ㄐㄧㄥ ㄉㄧㄥˋ ˙ㄌㄜ， ㄕˋ ㄔㄣˊ ㄧㄥ ㄉㄧㄥˋ ˙ㄉㄜ。 ㄨㄛˇ ㄑㄧ ㄉㄧㄢˇ ㄙˋ ㄕˊ ㄧㄠˋ ㄔㄨ ㄇㄣˊ， ㄑㄧ ㄉㄧㄢˇ ㄐㄧㄡˋ ㄋㄥˊ ㄌㄞˊ ㄔ ㄗㄠˇ ㄈㄢˋ ˙ㄇㄚ？"},
     },
   },
+  "hsk-2-stock-call": {
+    brief: "You need eighteen red notebooks for a class. Call the shop to check stock. You can get there at 1 p.m. or 4 p.m. today, and the notebooks must be at the class by 5 p.m.",
+    role: "Buyer checking stock by phone",
+    objective: "Check that the shop has at least eighteen red notebooks and agree on a pickup time.",
+    reference: {"simplified": "红色的本子：十八本｜今天下午一点或四点去拿｜下午五点上课", "traditional": "紅色的本子：十八本｜今天下午一點或四點去拿｜下午五點上課", "label": "Class shopping note", "translation": "Red notebooks: 18 | Pick up at 1 p.m. or 4 p.m. today | Class at 5 p.m."},
+    turns: [
+      {
+        speaker: "Shop assistant",
+        line: {"simplified": "您好，这里是小河书店。您要买什么？", "traditional": "您好，這裡是小河書店。您要買什麼？", "translation": "Hello, this is Xiaohe Bookstore. What would you like to buy?", "pinyin": "nín hǎo, zhè lǐ shì xiǎo hé shū diàn. nín yào mǎi shén me?", "zhuyin": "ㄋㄧㄣˊ ㄏㄠˇ， ㄓㄜˋ ㄌㄧˇ ㄕˋ ㄒㄧㄠˇ ㄏㄜˊ ㄕㄨ ㄉㄧㄢˋ。 ㄋㄧㄣˊ ㄧㄠˋ ㄇㄞˇ ㄕㄣˊ ˙ㄇㄜ？"},
+        choices: [
+          {"simplified": "请问，红色的本子还有多少本？", "traditional": "請問，紅色的本子還有多少本？", "translation": "How many red notebooks do you still have?", "pinyin": "qǐng wèn, hóng sè de běn zi hái yǒu duō shǎo běn?", "zhuyin": "ㄑㄧㄥˇ ㄨㄣˋ， ㄏㄨㄥˊ ㄙㄜˋ ˙ㄉㄜ ㄅㄣˇ ˙ㄗ ㄏㄞˊ ㄧㄡˇ ㄉㄨㄛ ㄕㄠˇ ㄅㄣˇ？", "feedback": "This checks both the color and the available quantity."},
+          {"simplified": "请问，黑色的本子还有多少本？", "traditional": "請問，黑色的本子還有多少本？", "translation": "How many black notebooks do you still have?", "pinyin": "qǐng wèn, hēi sè de běn zi hái yǒu duō shǎo běn?", "zhuyin": "ㄑㄧㄥˇ ㄨㄣˋ， ㄏㄟ ㄙㄜˋ ˙ㄉㄜ ㄅㄣˇ ˙ㄗ ㄏㄞˊ ㄧㄡˇ ㄉㄨㄛ ㄕㄠˇ ㄅㄣˇ？", "feedback": "Ask about the color on your shopping note."},
+        ],
+        answer: 0,
+        repair: {"simplified": "您想买红色的，还是黑色的？", "traditional": "您想買紅色的，還是黑色的？", "translation": "Do you want red ones or black ones?", "pinyin": "nín xiǎng mǎi hóng sè de, hái shì hēi sè de?", "zhuyin": "ㄋㄧㄣˊ ㄒㄧㄤˇ ㄇㄞˇ ㄏㄨㄥˊ ㄙㄜˋ ˙ㄉㄜ， ㄏㄞˊ ㄕˋ ㄏㄟ ㄙㄜˋ ˙ㄉㄜ？"},
+      },
+      {
+        speaker: "Shop assistant",
+        line: {"simplified": "红色的还有二十本。您要几本？", "traditional": "紅色的還有二十本。您要幾本？", "translation": "We still have twenty red ones. How many would you like?", "pinyin": "hóng sè de hái yǒu èr shí běn. nín yào jǐ běn?", "zhuyin": "ㄏㄨㄥˊ ㄙㄜˋ ˙ㄉㄜ ㄏㄞˊ ㄧㄡˇ ㄦˋ ㄕˊ ㄅㄣˇ。 ㄋㄧㄣˊ ㄧㄠˋ ㄐㄧˇ ㄅㄣˇ？"},
+        choices: [
+          {"simplified": "我要十六本红色的。", "traditional": "我要十六本紅色的。", "translation": "I'd like sixteen red ones.", "pinyin": "wǒ yào shí liù běn hóng sè de.", "zhuyin": "ㄨㄛˇ ㄧㄠˋ ㄕˊ ㄌㄧㄡˋ ㄅㄣˇ ㄏㄨㄥˊ ㄙㄜˋ ˙ㄉㄜ。", "feedback": "Match the number on the class shopping note so everyone gets a notebook."},
+          {"simplified": "我要十八本红色的。", "traditional": "我要十八本紅色的。", "translation": "I'd like eighteen red ones.", "pinyin": "wǒ yào shí bā běn hóng sè de.", "zhuyin": "ㄨㄛˇ ㄧㄠˋ ㄕˊ ㄅㄚ ㄅㄣˇ ㄏㄨㄥˊ ㄙㄜˋ ˙ㄉㄜ。", "feedback": "Eighteen is the number you need, and the shop has enough."},
+        ],
+        answer: 1,
+        repair: {"simplified": "十六本吗？您再看一下要多少本。", "traditional": "十六本嗎？您再看一下要多少本。", "translation": "Sixteen? Could you check how many you need?", "pinyin": "shí liù běn ma? nín zài kàn yí xià yào duō shǎo běn.", "zhuyin": "ㄕˊ ㄌㄧㄡˋ ㄅㄣˇ ˙ㄇㄚ？ ㄋㄧㄣˊ ㄗㄞˋ ㄎㄢˋ ㄧˊ ㄒㄧㄚˋ ㄧㄠˋ ㄉㄨㄛ ㄕㄠˇ ㄅㄣˇ。"},
+      },
+      {
+        speaker: "Shop assistant",
+        line: {"simplified": "好。今天下午两点到五点我们有人在店里。您几点来拿？", "traditional": "好。今天下午兩點到五點我們有人在店裡。您幾點來拿？", "translation": "Okay. Someone will be at the shop from 2 to 5 this afternoon. What time will you pick them up?", "pinyin": "hǎo. jīn tiān xià wǔ liǎng diǎn dào wǔ diǎn wǒ men yǒu rén zài diàn lǐ. nín jǐ diǎn lái ná?", "zhuyin": "ㄏㄠˇ。 ㄐㄧㄣ ㄊㄧㄢ ㄒㄧㄚˋ ㄨˇ ㄌㄧㄤˇ ㄉㄧㄢˇ ㄉㄠˋ ㄨˇ ㄉㄧㄢˇ ㄨㄛˇ ˙ㄇㄣ ㄧㄡˇ ㄖㄣˊ ㄗㄞˋ ㄉㄧㄢˋ ㄌㄧˇ。 ㄋㄧㄣˊ ㄐㄧˇ ㄉㄧㄢˇ ㄌㄞˊ ㄋㄚˊ？"},
+        choices: [
+          {"simplified": "我下午四点来拿，可以吗？", "traditional": "我下午四點來拿，可以嗎？", "translation": "Can I pick them up at four this afternoon?", "pinyin": "wǒ xià wǔ sì diǎn lái ná, kě yǐ ma?", "zhuyin": "ㄨㄛˇ ㄒㄧㄚˋ ㄨˇ ㄙˋ ㄉㄧㄢˇ ㄌㄞˊ ㄋㄚˊ， ㄎㄜˇ ㄧˇ ˙ㄇㄚ？", "feedback": "Four is within the pickup window and gives you time before class."},
+          {"simplified": "我下午一点来拿，可以吗？", "traditional": "我下午一點來拿，可以嗎？", "translation": "Can I pick them up at one this afternoon?", "pinyin": "wǒ xià wǔ yì diǎn lái ná, kě yǐ ma?", "zhuyin": "ㄨㄛˇ ㄒㄧㄚˋ ㄨˇ ㄧˋ ㄉㄧㄢˇ ㄌㄞˊ ㄋㄚˊ， ㄎㄜˇ ㄧˇ ˙ㄇㄚ？", "feedback": "The shop said someone will be there starting at two. Try your other available time."},
+        ],
+        answer: 0,
+        repair: {"simplified": "下午一点店里没人。您下午还能几点来？", "traditional": "下午一點店裡沒人。您下午還能幾點來？", "translation": "No one will be at the shop at one. What other time can you come this afternoon?", "pinyin": "xià wǔ yì diǎn diàn lǐ méi rén. nín xià wǔ hái néng jǐ diǎn lái?", "zhuyin": "ㄒㄧㄚˋ ㄨˇ ㄧˋ ㄉㄧㄢˇ ㄉㄧㄢˋ ㄌㄧˇ ㄇㄟˊ ㄖㄣˊ。 ㄋㄧㄣˊ ㄒㄧㄚˋ ㄨˇ ㄏㄞˊ ㄋㄥˊ ㄐㄧˇ ㄉㄧㄢˇ ㄌㄞˊ？"},
+      },
+    ],
+    closing: {"simplified": "好，十八本红色的。下午四点见。", "traditional": "好，十八本紅色的。下午四點見。", "translation": "Okay, eighteen red ones. See you at four this afternoon.", "pinyin": "hǎo, shí bā běn hóng sè de. xià wǔ sì diǎn jiàn.", "zhuyin": "ㄏㄠˇ， ㄕˊ ㄅㄚ ㄅㄣˇ ㄏㄨㄥˊ ㄙㄜˋ ˙ㄉㄜ。 ㄒㄧㄚˋ ㄨˇ ㄙˋ ㄉㄧㄢˇ ㄐㄧㄢˋ。"},
+    takeaway: "Use 还有多少本 to check how many are left and 几点来拿 to arrange pickup.",
+    transfer: {
+      prompt: "You need twelve white notebooks. Ask how many the shop has left and whether you can pick up twelve tomorrow at 11 a.m.",
+      sample: {"simplified": "请问，白色的本子还有多少本？我想买十二本，明天上午十一点来拿，可以吗？", "traditional": "請問，白色的本子還有多少本？我想買十二本，明天上午十一點來拿，可以嗎？", "translation": "How many white notebooks do you still have? I'd like twelve. Can I pick them up tomorrow at eleven in the morning?", "pinyin": "qǐng wèn, bái sè de běn zi hái yǒu duō shǎo běn? wǒ xiǎng mǎi shí èr běn, míng tiān shàng wǔ shí yì diǎn lái ná, kě yǐ ma?", "zhuyin": "ㄑㄧㄥˇ ㄨㄣˋ， ㄅㄞˊ ㄙㄜˋ ˙ㄉㄜ ㄅㄣˇ ˙ㄗ ㄏㄞˊ ㄧㄡˇ ㄉㄨㄛ ㄕㄠˇ ㄅㄣˇ？ ㄨㄛˇ ㄒㄧㄤˇ ㄇㄞˇ ㄕˊ ㄦˋ ㄅㄣˇ， ㄇㄧㄥˊ ㄊㄧㄢ ㄕㄤˋ ㄨˇ ㄕˊ ㄧˋ ㄉㄧㄢˇ ㄌㄞˊ ㄋㄚˊ， ㄎㄜˇ ㄧˇ ˙ㄇㄚ？"},
+    },
+  },
+  "hsk-2-airport-shuttle": {
+    brief: "You’re at the shuttle desk inside the bus station. You need to reach the airport by 9:15 a.m. and have one large bag. Two shuttles leave from different stops.",
+    role: "Passenger choosing an airport shuttle",
+    objective: "Choose the shuttle that reaches the airport on time, verify the boarding stop, and ask if the bus can take your bag.",
+    reference: {"simplified": "八点二十开，九点到｜汽车站东门上车\n八点五十开，九点半到｜火车站上车", "traditional": "八點二十開，九點到｜汽車站東門上車\n八點五十開，九點半到｜火車站上車", "label": "Shuttle departures", "translation": "Leaves 8:20, arrives 9:00 | Board at the bus station's east entrance\nLeaves 8:50, arrives 9:30 | Board at the train station"},
+    turns: [
+      {
+        speaker: "Ticket clerk",
+        line: {"simplified": "您好，您想坐几点的机场班车？", "traditional": "您好，您想坐幾點的機場班車？", "translation": "Hello, what time would you like to take the airport shuttle?", "pinyin": "nín hǎo, nín xiǎng zuò jǐ diǎn de jī chǎng bān chē?", "zhuyin": "ㄋㄧㄣˊ ㄏㄠˇ， ㄋㄧㄣˊ ㄒㄧㄤˇ ㄗㄨㄛˋ ㄐㄧˇ ㄉㄧㄢˇ ˙ㄉㄜ ㄐㄧ ㄔㄤˇ ㄅㄢ ㄔㄜ？"},
+        choices: [
+          {"simplified": "我想坐八点五十的车。", "traditional": "我想坐八點五十的車。", "translation": "I'd like the 8:50 shuttle.", "pinyin": "wǒ xiǎng zuò bā diǎn wǔ shí de chē.", "zhuyin": "ㄨㄛˇ ㄒㄧㄤˇ ㄗㄨㄛˋ ㄅㄚ ㄉㄧㄢˇ ㄨˇ ㄕˊ ˙ㄉㄜ ㄔㄜ。", "feedback": "Check the arrival time. The 8:50 shuttle will get there at 9:30."},
+          {"simplified": "我想坐八点二十的车。", "traditional": "我想坐八點二十的車。", "translation": "I'd like the 8:20 shuttle.", "pinyin": "wǒ xiǎng zuò bā diǎn èr shí de chē.", "zhuyin": "ㄨㄛˇ ㄒㄧㄤˇ ㄗㄨㄛˋ ㄅㄚ ㄉㄧㄢˇ ㄦˋ ㄕˊ ˙ㄉㄜ ㄔㄜ。", "feedback": "The 8:20 shuttle reaches the airport by 9:15."},
+        ],
+        answer: 1,
+        repair: {"simplified": "您九点一刻要到机场，对吗？哪一班九点到？", "traditional": "您九點一刻要到機場，對嗎？哪一班九點到？", "translation": "You need to be at the airport at 9:15, right? Which shuttle arrives at nine?", "pinyin": "nín jiǔ diǎn yī kè yào dào jī chǎng, duì ma? nǎ yī bān jiǔ diǎn dào?", "zhuyin": "ㄋㄧㄣˊ ㄐㄧㄡˇ ㄉㄧㄢˇ ㄧ ㄎㄜˋ ㄧㄠˋ ㄉㄠˋ ㄐㄧ ㄔㄤˇ， ㄉㄨㄟˋ ˙ㄇㄚ？ ㄋㄚˇ ㄧ ㄅㄢ ㄐㄧㄡˇ ㄉㄧㄢˇ ㄉㄠˋ？"},
+      },
+      {
+        speaker: "Ticket clerk",
+        line: {"simplified": "好，八点二十。您知道在哪儿上车吗？", "traditional": "好，八點二十。您知道在哪兒上車嗎？", "translation": "Okay, the 8:20. Do you know where to board?", "pinyin": "hǎo, bā diǎn èr shí. nín zhī dào zài nǎr shàng chē ma?", "zhuyin": "ㄏㄠˇ， ㄅㄚ ㄉㄧㄢˇ ㄦˋ ㄕˊ。 ㄋㄧㄣˊ ㄓ ㄉㄠˋ ㄗㄞˋ ㄋㄚˇㄦ ㄕㄤˋ ㄔㄜ ˙ㄇㄚ？"},
+        choices: [
+          {"simplified": "我在汽车站东门上车，对吗？", "traditional": "我在汽車站東門上車，對嗎？", "translation": "I board at the bus station's east entrance, right?", "pinyin": "wǒ zài qì chē zhàn dōng mén shàng chē, duì ma?", "zhuyin": "ㄨㄛˇ ㄗㄞˋ ㄑㄧˋ ㄔㄜ ㄓㄢˋ ㄉㄨㄥ ㄇㄣˊ ㄕㄤˋ ㄔㄜ， ㄉㄨㄟˋ ˙ㄇㄚ？", "feedback": "You check the boarding point for the shuttle you chose."},
+          {"simplified": "我在火车站上车，对吗？", "traditional": "我在火車站上車，對嗎？", "translation": "I board at the train station, right?", "pinyin": "wǒ zài huǒ chē zhàn shàng chē, duì ma?", "zhuyin": "ㄨㄛˇ ㄗㄞˋ ㄏㄨㄛˇ ㄔㄜ ㄓㄢˋ ㄕㄤˋ ㄔㄜ， ㄉㄨㄟˋ ˙ㄇㄚ？", "feedback": "The later shuttle leaves from the train station. Check the stop for 8:20."},
+        ],
+        answer: 0,
+        repair: {"simplified": "火车站那班八点五十开。八点二十的车在哪儿上？", "traditional": "火車站那班八點五十開。八點二十的車在哪兒上？", "translation": "The train station shuttle leaves at 8:50. Where do you board the 8:20?", "pinyin": "huǒ chē zhàn nà bān bā diǎn wǔ shí kāi. bā diǎn èr shí de chē zài nǎr shàng?", "zhuyin": "ㄏㄨㄛˇ ㄔㄜ ㄓㄢˋ ㄋㄚˋ ㄅㄢ ㄅㄚ ㄉㄧㄢˇ ㄨˇ ㄕˊ ㄎㄞ。 ㄅㄚ ㄉㄧㄢˇ ㄦˋ ㄕˊ ˙ㄉㄜ ㄔㄜ ㄗㄞˋ ㄋㄚˇㄦ ㄕㄤˋ？"},
+      },
+      {
+        speaker: "Ticket clerk",
+        line: {"simplified": "对，在东门上车。您还有什么要问的吗？", "traditional": "對，在東門上車。您還有什麼要問的嗎？", "translation": "Yes, board at the east entrance. Is there anything else you'd like to ask?", "pinyin": "duì, zài dōng mén shàng chē. nín hái yǒu shén me yào wèn de ma?", "zhuyin": "ㄉㄨㄟˋ， ㄗㄞˋ ㄉㄨㄥ ㄇㄣˊ ㄕㄤˋ ㄔㄜ。 ㄋㄧㄣˊ ㄏㄞˊ ㄧㄡˇ ㄕㄣˊ ˙ㄇㄜ ㄧㄠˋ ㄨㄣˋ ˙ㄉㄜ ˙ㄇㄚ？"},
+        choices: [
+          {"simplified": "请问，我能坐在前面吗？", "traditional": "請問，我能坐在前面嗎？", "translation": "Excuse me, can I sit near the front?", "pinyin": "qǐng wèn, wǒ néng zuò zài qián miàn ma?", "zhuyin": "ㄑㄧㄥˇ ㄨㄣˋ， ㄨㄛˇ ㄋㄥˊ ㄗㄨㄛˋ ㄗㄞˋ ㄑㄧㄢˊ ㄇㄧㄢˋ ˙ㄇㄚ？", "feedback": "Check that the shuttle can take the large bag you’re carrying."},
+          {"simplified": "请问，我能拿这个大包上车吗？", "traditional": "請問，我能拿這個大包上車嗎？", "translation": "Excuse me, can I bring this big bag on board?", "pinyin": "qǐng wèn, wǒ néng ná zhè ge dà bāo shàng chē ma?", "zhuyin": "ㄑㄧㄥˇ ㄨㄣˋ， ㄨㄛˇ ㄋㄥˊ ㄋㄚˊ ㄓㄜˋ ˙ㄍㄜ ㄉㄚˋ ㄅㄠ ㄕㄤˋ ㄔㄜ ˙ㄇㄚ？", "feedback": "The clerk can tell you whether this shuttle has room for your bag."},
+        ],
+        answer: 1,
+        repair: {"simplified": "这么大的包，您也要带去机场吗？", "traditional": "這麼大的包，您也要帶去機場嗎？", "translation": "Are you bringing that large bag to the airport too?", "pinyin": "zhè me dà de bāo, nín yě yào dài qù jī chǎng ma?", "zhuyin": "ㄓㄜˋ ˙ㄇㄜ ㄉㄚˋ ˙ㄉㄜ ㄅㄠ， ㄋㄧㄣˊ ㄧㄝˇ ㄧㄠˋ ㄉㄞˋ ㄑㄩˋ ㄐㄧ ㄔㄤˇ ˙ㄇㄚ？"},
+      },
+    ],
+    closing: {"simplified": "可以。请先给司机看看您的大包。", "traditional": "可以。請先給司機看看您的大包。", "translation": "Yes. Please show your large bag to the driver first.", "pinyin": "kě yǐ. qǐng xiān gěi sī jī kàn kàn nín de dà bāo.", "zhuyin": "ㄎㄜˇ ㄧˇ。 ㄑㄧㄥˇ ㄒㄧㄢ ㄍㄟˇ ㄙ ㄐㄧ ㄎㄢˋ ㄎㄢˋ ㄋㄧㄣˊ ˙ㄉㄜ ㄉㄚˋ ㄅㄠ。"},
+    takeaway: "Check when the shuttle arrives and where to board. Use 能…吗 to ask about your bag.",
+    transfer: {
+      prompt: "You want the 10:30 shuttle from the north entrance. Confirm where to board and ask if you may bring two bags.",
+      sample: {"simplified": "我坐十点半的车。在北门上车，对吗？我能拿两个包上车吗？", "traditional": "我坐十點半的車。在北門上車，對嗎？我能拿兩個包上車嗎？", "translation": "I'm taking the 10:30 shuttle. I board at the north entrance, right? Can I bring two bags on board?", "pinyin": "wǒ zuò shí diǎn bàn de chē. zài běi mén shàng chē, duì ma? wǒ néng ná liǎng gè bāo shàng chē ma?", "zhuyin": "ㄨㄛˇ ㄗㄨㄛˋ ㄕˊ ㄉㄧㄢˇ ㄅㄢˋ ˙ㄉㄜ ㄔㄜ。 ㄗㄞˋ ㄅㄟˇ ㄇㄣˊ ㄕㄤˋ ㄔㄜ， ㄉㄨㄟˋ ˙ㄇㄚ？ ㄨㄛˇ ㄋㄥˊ ㄋㄚˊ ㄌㄧㄤˇ ㄍㄜˋ ㄅㄠ ㄕㄤˋ ㄔㄜ ˙ㄇㄚ？"},
+    },
+  },
 } satisfies Record<string, LessonInteraction>;

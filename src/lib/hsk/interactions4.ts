@@ -265,4 +265,92 @@ export const interactions4 = {
       sample: {"simplified": "九一五号订单写着十二箱，可是只收到八箱，少了四箱。如果周五下午以前能送到，请补发四箱。", "traditional": "九一五號訂單寫著十二箱，可是只收到八箱，少了四箱。如果週五下午以前能送到，請補發四箱。", "translation": "Order 915 shows twelve boxes, but we received eight, so four are missing. Please send the missing four if they can arrive before Friday afternoon.", "pinyin": "jiǔ yī wǔ hào dìng dān xiě zhe shí èr xiāng, kě shì zhǐ shōu dào bā xiāng, shǎo le sì xiāng. rú guǒ zhōu wǔ xià wǔ yǐ qián néng sòng dào, qǐng bǔ fā sì xiāng.", "zhuyin": "ㄐㄧㄡˇ ㄧ ㄨˇ ㄏㄠˋ ㄉㄧㄥˋ ㄉㄢ ㄒㄧㄝˇ ˙ㄓㄜ ㄕˊ ㄦˋ ㄒㄧㄤ， ㄎㄜˇ ㄕˋ ㄓˇ ㄕㄡ ㄉㄠˋ ㄅㄚ ㄒㄧㄤ， ㄕㄠˇ ˙ㄌㄜ ㄙˋ ㄒㄧㄤ。 ㄖㄨˊ ㄍㄨㄛˇ ㄓㄡ ㄨˇ ㄒㄧㄚˋ ㄨˇ ㄧˇ ㄑㄧㄢˊ ㄋㄥˊ ㄙㄨㄥˋ ㄉㄠˋ， ㄑㄧㄥˇ ㄅㄨˇ ㄈㄚ ㄙˋ ㄒㄧㄤ。"},
     },
   },
+  "hsk-4-split-shipment": {
+    brief: "Your supplier calls on Monday about an order of 100 cartons. You need at least 60 in your office by 10 a.m. Thursday for a packing job. The rest can arrive by noon on Friday.",
+    role: "Buyer answering a supplier’s call",
+    objective: "Give your Thursday minimum, verify when the first delivery will arrive, and confirm both deliveries in writing.",
+    reference: {"simplified": "纸箱共100个｜周四上午10点前至少收到60个｜剩下的周五中午前到就行", "traditional": "紙箱共100個｜週四上午10點前至少收到60個｜剩下的週五中午前到就行", "label": "Packing team’s order note", "translation": "100 cartons total | Receive at least 60 by 10 a.m. Thursday | The rest can arrive by noon Friday"},
+    turns: [
+      {
+        speaker: "Supplier",
+        line: {"simplified": "您好，我提前跟您说一声，一百个纸箱不能一起送到。您最少要先收到多少个？", "traditional": "您好，我提前跟您說一聲，一百個紙箱不能一起送到。您最少要先收到多少個？", "translation": "Hello, I wanted to let you know in advance that the 100 cartons can't all arrive together. How many do you need to receive first, at a minimum?", "pinyin": "nín hǎo, wǒ tí qián gēn nín shuō yī shēng, yì bǎi gè zhǐ xiāng bù néng yì qǐ sòng dào. nín zuì shǎo yào xiān shōu dào duō shǎo gè?", "zhuyin": "ㄋㄧㄣˊ ㄏㄠˇ， ㄨㄛˇ ㄊㄧˊ ㄑㄧㄢˊ ㄍㄣ ㄋㄧㄣˊ ㄕㄨㄛ ㄧ ㄕㄥ， ㄧˋ ㄅㄞˇ ㄍㄜˋ ㄓˇ ㄒㄧㄤ ㄅㄨˋ ㄋㄥˊ ㄧˋ ㄑㄧˇ ㄙㄨㄥˋ ㄉㄠˋ。 ㄋㄧㄣˊ ㄗㄨㄟˋ ㄕㄠˇ ㄧㄠˋ ㄒㄧㄢ ㄕㄡ ㄉㄠˋ ㄉㄨㄛ ㄕㄠˇ ㄍㄜˋ？"},
+        choices: [
+          {"simplified": "周四上午十点前，我们至少要收到六十个。", "traditional": "週四上午十點前，我們至少要收到六十個。", "translation": "We need to receive at least 60 by ten on Thursday morning.", "pinyin": "zhōu sì shàng wǔ shí diǎn qián, wǒ men zhì shǎo yào shōu dào liù shí gè.", "zhuyin": "ㄓㄡ ㄙˋ ㄕㄤˋ ㄨˇ ㄕˊ ㄉㄧㄢˇ ㄑㄧㄢˊ， ㄨㄛˇ ˙ㄇㄣ ㄓˋ ㄕㄠˇ ㄧㄠˋ ㄕㄡ ㄉㄠˋ ㄌㄧㄡˋ ㄕˊ ㄍㄜˋ。", "feedback": "This gives both the minimum quantity and the exact arrival deadline."},
+          {"simplified": "周四上午十点前，先收到五十个就行。", "traditional": "週四上午十點前，先收到五十個就行。", "translation": "Receiving 50 by ten on Thursday morning would be enough.", "pinyin": "zhōu sì shàng wǔ shí diǎn qián, xiān shōu dào wǔ shí gè jiù xíng.", "zhuyin": "ㄓㄡ ㄙˋ ㄕㄤˋ ㄨˇ ㄕˊ ㄉㄧㄢˇ ㄑㄧㄢˊ， ㄒㄧㄢ ㄕㄡ ㄉㄠˋ ㄨˇ ㄕˊ ㄍㄜˋ ㄐㄧㄡˋ ㄒㄧㄥˊ。", "feedback": "Fifty would leave the packing team ten cartons short. Use 至少要 to give the actual minimum."},
+        ],
+        answer: 0,
+        repair: {"simplified": "请再看一下，周四上午十点前，您那边至少需要多少个？", "traditional": "請再看一下，週四上午十點前，您那邊至少需要多少個？", "translation": "Could you check how many you need by ten on Thursday morning?", "pinyin": "qǐng zài kàn yí xià, zhōu sì shàng wǔ shí diǎn qián, nín nà biān zhì shǎo xū yào duō shǎo gè?", "zhuyin": "ㄑㄧㄥˇ ㄗㄞˋ ㄎㄢˋ ㄧˊ ㄒㄧㄚˋ， ㄓㄡ ㄙˋ ㄕㄤˋ ㄨˇ ㄕˊ ㄉㄧㄢˇ ㄑㄧㄢˊ， ㄋㄧㄣˊ ㄋㄚˋ ㄅㄧㄢ ㄓˋ ㄕㄠˇ ㄒㄩ ㄧㄠˋ ㄉㄨㄛ ㄕㄠˇ ㄍㄜˋ？"},
+      },
+      {
+        speaker: "Supplier",
+        line: {"simplified": "我可以周三先寄出七十个。这个数量够吗？", "traditional": "我可以週三先寄出七十個。這個數量夠嗎？", "translation": "I can send out 70 on Wednesday. Is that enough?", "pinyin": "wǒ kě yǐ zhōu sān xiān jì chū qī shí gè. zhè ge shù liàng gòu ma?", "zhuyin": "ㄨㄛˇ ㄎㄜˇ ㄧˇ ㄓㄡ ㄙㄢ ㄒㄧㄢ ㄐㄧˋ ㄔㄨ ㄑㄧ ㄕˊ ㄍㄜˋ。 ㄓㄜˋ ˙ㄍㄜ ㄕㄨˋ ㄌㄧㄤˋ ㄍㄡˋ ˙ㄇㄚ？"},
+        choices: [
+          {"simplified": "够了。周三寄出就行。", "traditional": "夠了。週三寄出就行。", "translation": "That's enough. Sending them Wednesday is fine.", "pinyin": "gòu le. zhōu sān jì chū jiù xíng.", "zhuyin": "ㄍㄡˋ ˙ㄌㄜ。 ㄓㄡ ㄙㄢ ㄐㄧˋ ㄔㄨ ㄐㄧㄡˋ ㄒㄧㄥˊ。", "feedback": "The quantity works. Ask when the cartons will reach your office so you can check the deadline."},
+          {"simplified": "七十个够了。请问周四上午十点前能送到我们办公室吗？", "traditional": "七十個夠了。請問週四上午十點前能送到我們辦公室嗎？", "translation": "Seventy is enough. Can they reach our office by ten on Thursday morning?", "pinyin": "qī shí gè gòu le. qǐng wèn zhōu sì shàng wǔ shí diǎn qián néng sòng dào wǒ men bàn gōng shì ma?", "zhuyin": "ㄑㄧ ㄕˊ ㄍㄜˋ ㄍㄡˋ ˙ㄌㄜ。 ㄑㄧㄥˇ ㄨㄣˋ ㄓㄡ ㄙˋ ㄕㄤˋ ㄨˇ ㄕˊ ㄉㄧㄢˇ ㄑㄧㄢˊ ㄋㄥˊ ㄙㄨㄥˋ ㄉㄠˋ ㄨㄛˇ ˙ㄇㄣ ㄅㄢˋ ㄍㄨㄥ ㄕˋ ˙ㄇㄚ？", "feedback": "You accept the quantity and check the arrival time before agreeing to the plan."},
+        ],
+        answer: 1,
+        repair: {"simplified": "周三是寄出的时间。您要不要再确认一下送到的时间？", "traditional": "週三是寄出的時間。您要不要再確認一下送到的時間？", "translation": "Wednesday is when we send them out. Would you like to check when they'll arrive?", "pinyin": "zhōu sān shì jì chū de shí jiān. nín yào bù yào zài què rèn yí xià sòng dào de shí jiān?", "zhuyin": "ㄓㄡ ㄙㄢ ㄕˋ ㄐㄧˋ ㄔㄨ ˙ㄉㄜ ㄕˊ ㄐㄧㄢ。 ㄋㄧㄣˊ ㄧㄠˋ ㄅㄨˋ ㄧㄠˋ ㄗㄞˋ ㄑㄩㄝˋ ㄖㄣˋ ㄧˊ ㄒㄧㄚˋ ㄙㄨㄥˋ ㄉㄠˋ ˙ㄉㄜ ㄕˊ ㄐㄧㄢ？"},
+      },
+      {
+        speaker: "Supplier",
+        line: {"simplified": "可以，七十个周四上午九点送到。剩下的周五上午十一点送到。这样可以吗？", "traditional": "可以，七十個週四上午九點送到。剩下的週五上午十一點送到。這樣可以嗎？", "translation": "Yes, 70 will arrive at nine on Thursday morning. The rest will arrive at eleven on Friday morning. Does that work?", "pinyin": "kě yǐ, qī shí gè zhōu sì shàng wǔ jiǔ diǎn sòng dào. shèng xià de zhōu wǔ shàng wǔ shí yì diǎn sòng dào. zhè yàng kě yǐ ma?", "zhuyin": "ㄎㄜˇ ㄧˇ， ㄑㄧ ㄕˊ ㄍㄜˋ ㄓㄡ ㄙˋ ㄕㄤˋ ㄨˇ ㄐㄧㄡˇ ㄉㄧㄢˇ ㄙㄨㄥˋ ㄉㄠˋ。 ㄕㄥˋ ㄒㄧㄚˋ ˙ㄉㄜ ㄓㄡ ㄨˇ ㄕㄤˋ ㄨˇ ㄕˊ ㄧˋ ㄉㄧㄢˇ ㄙㄨㄥˋ ㄉㄠˋ。 ㄓㄜˋ ㄧㄤˋ ㄎㄜˇ ㄧˇ ˙ㄇㄚ？"},
+        choices: [
+          {"simplified": "可以。七十个周四上午九点到，三十个周五上午十一点到。请把两次的数量和时间发邮件给我。", "traditional": "可以。七十個週四上午九點到，三十個週五上午十一點到。請把兩次的數量和時間發郵件給我。", "translation": "Yes. Seventy at nine Thursday morning, and 30 at eleven Friday morning. Please email me the quantity and timing for both deliveries.", "pinyin": "kě yǐ. qī shí gè zhōu sì shàng wǔ jiǔ diǎn dào, sān shí gè zhōu wǔ shàng wǔ shí yì diǎn dào. qǐng bǎ liǎng cì de shù liàng hé shí jiān fā yóu jiàn gěi wǒ.", "zhuyin": "ㄎㄜˇ ㄧˇ。 ㄑㄧ ㄕˊ ㄍㄜˋ ㄓㄡ ㄙˋ ㄕㄤˋ ㄨˇ ㄐㄧㄡˇ ㄉㄧㄢˇ ㄉㄠˋ， ㄙㄢ ㄕˊ ㄍㄜˋ ㄓㄡ ㄨˇ ㄕㄤˋ ㄨˇ ㄕˊ ㄧˋ ㄉㄧㄢˇ ㄉㄠˋ。 ㄑㄧㄥˇ ㄅㄚˇ ㄌㄧㄤˇ ㄘˋ ˙ㄉㄜ ㄕㄨˋ ㄌㄧㄤˋ ㄏㄜˊ ㄕˊ ㄐㄧㄢ ㄈㄚ ㄧㄡˊ ㄐㄧㄢˋ ㄍㄟˇ ㄨㄛˇ。", "feedback": "Both arrivals meet your deadlines. Repeating the quantities and times gives the supplier a clear schedule to put in the email."},
+          {"simplified": "可以。周四九点到七十个，周五十一点再到四十个。请发邮件给我。", "traditional": "可以。週四九點到七十個，週五十一點再到四十個。請發郵件給我。", "translation": "Yes. Seventy at nine Thursday, and another 40 at eleven Friday. Please email me.", "pinyin": "kě yǐ. zhōu sì jiǔ diǎn dào qī shí gè, zhōu wǔ shí yì diǎn zài dào sì shí gè. qǐng fā yóu jiàn gěi wǒ.", "zhuyin": "ㄎㄜˇ ㄧˇ。 ㄓㄡ ㄙˋ ㄐㄧㄡˇ ㄉㄧㄢˇ ㄉㄠˋ ㄑㄧ ㄕˊ ㄍㄜˋ， ㄓㄡ ㄨˇ ㄕˊ ㄧˋ ㄉㄧㄢˇ ㄗㄞˋ ㄉㄠˋ ㄙˋ ㄕˊ ㄍㄜˋ。 ㄑㄧㄥˇ ㄈㄚ ㄧㄡˊ ㄐㄧㄢˋ ㄍㄟˇ ㄨㄛˇ。", "feedback": "Your order was for 100 cartons. Subtract the 70 in the first delivery to check the second quantity."},
+        ],
+        answer: 0,
+        repair: {"simplified": "一共一百个，周四先到七十个。那周五还要送多少个？", "traditional": "一共一百個，週四先到七十個。那週五還要送多少個？", "translation": "There are 100 total, with 70 arriving Thursday. So how many should we deliver Friday?", "pinyin": "yī gòng yì bǎi gè, zhōu sì xiān dào qī shí gè. nà zhōu wǔ hái yào sòng duō shǎo gè?", "zhuyin": "ㄧ ㄍㄨㄥˋ ㄧˋ ㄅㄞˇ ㄍㄜˋ， ㄓㄡ ㄙˋ ㄒㄧㄢ ㄉㄠˋ ㄑㄧ ㄕˊ ㄍㄜˋ。 ㄋㄚˋ ㄓㄡ ㄨˇ ㄏㄞˊ ㄧㄠˋ ㄙㄨㄥˋ ㄉㄨㄛ ㄕㄠˇ ㄍㄜˋ？"},
+      },
+    ],
+    closing: {"simplified": "好，我马上发邮件，两次送到的时间和数量都会写清楚。", "traditional": "好，我馬上發郵件，兩次送到的時間和數量都會寫清楚。", "translation": "Okay, I'll email you right away with the arrival time and quantity for both deliveries.", "pinyin": "hǎo, wǒ mǎ shàng fā yóu jiàn, liǎng cì sòng dào de shí jiān hé shù liàng dū huì xiě qīng chǔ.", "zhuyin": "ㄏㄠˇ， ㄨㄛˇ ㄇㄚˇ ㄕㄤˋ ㄈㄚ ㄧㄡˊ ㄐㄧㄢˋ， ㄌㄧㄤˇ ㄘˋ ㄙㄨㄥˋ ㄉㄠˋ ˙ㄉㄜ ㄕˊ ㄐㄧㄢ ㄏㄜˊ ㄕㄨˋ ㄌㄧㄤˋ ㄉㄨ ㄏㄨㄟˋ ㄒㄧㄝˇ ㄑㄧㄥ ㄔㄨˇ。"},
+    takeaway: "Use 至少要收到 to give your minimum by a deadline. Repeat how many will 送到 on each date before asking for written confirmation.",
+    transfer: {
+      prompt: "You ordered 48 boxes. You need at least 18 by 3 p.m. Tuesday. A first delivery of exactly 18 works, and the remaining boxes can arrive Wednesday morning. Reply with the two quantities and request an email.",
+      sample: {"simplified": "周二下午三点前我们至少要收到十八箱。先送十八箱，剩下的三十箱周三上午到就行。请发邮件说明一下。", "traditional": "週二下午三點前我們至少要收到十八箱。先送十八箱，剩下的三十箱週三上午到就行。請發郵件說明一下。", "translation": "We need to receive at least 18 boxes by three on Tuesday. Deliver 18 first. The remaining 30 can arrive Wednesday morning. Please put that in an email.", "pinyin": "zhōu èr xià wǔ sān diǎn qián wǒ men zhì shǎo yào shōu dào shí bā xiāng. xiān sòng shí bā xiāng, shèng xià de sān shí xiāng zhōu sān shàng wǔ dào jiù xíng. qǐng fā yóu jiàn shuō míng yí xià.", "zhuyin": "ㄓㄡ ㄦˋ ㄒㄧㄚˋ ㄨˇ ㄙㄢ ㄉㄧㄢˇ ㄑㄧㄢˊ ㄨㄛˇ ˙ㄇㄣ ㄓˋ ㄕㄠˇ ㄧㄠˋ ㄕㄡ ㄉㄠˋ ㄕˊ ㄅㄚ ㄒㄧㄤ。 ㄒㄧㄢ ㄙㄨㄥˋ ㄕˊ ㄅㄚ ㄒㄧㄤ， ㄕㄥˋ ㄒㄧㄚˋ ˙ㄉㄜ ㄙㄢ ㄕˊ ㄒㄧㄤ ㄓㄡ ㄙㄢ ㄕㄤˋ ㄨˇ ㄉㄠˋ ㄐㄧㄡˋ ㄒㄧㄥˊ。 ㄑㄧㄥˇ ㄈㄚ ㄧㄡˊ ㄐㄧㄢˋ ㄕㄨㄛ ㄇㄧㄥˊ ㄧˊ ㄒㄧㄚˋ。"},
+    },
+  },
+  "hsk-4-reservation-change": {
+    brief: "It’s 4:30 p.m. on August 9. Your train was moved to tomorrow morning, so you can no longer use the first night of your hotel booking. You can check in tomorrow and still leave on August 11.",
+    role: "Traveler calling the hotel",
+    objective: "Move only your check-in date, ask about this booking’s fee and change deadline, and confirm the revised one-night total.",
+    reference: {"simplified": "云桥宾馆｜订房号码 H308｜8月9日入住，8月11日退房｜每晚320元", "traditional": "雲橋賓館｜訂房號碼 H308｜8月9日入住，8月11日退房｜每晚320元", "label": "Original booking confirmation", "translation": "Yunqiao Hotel | Booking H308 | Check in August 9, check out August 11 | 320 yuan per night"},
+    turns: [
+      {
+        speaker: "Desk clerk",
+        line: {"simplified": "您好，云桥宾馆。请问您的订房号码是多少？您想怎么改？", "traditional": "您好，雲橋賓館。請問您的訂房號碼是多少？您想怎麼改？", "translation": "Hello, Yunqiao Hotel. What is your booking number, and what would you like to change?", "pinyin": "nín hǎo, yún qiáo bīn guǎn. qǐng wèn nín de dìng fáng hào mǎ shì duō shǎo? nín xiǎng zěn me gǎi?", "zhuyin": "ㄋㄧㄣˊ ㄏㄠˇ， ㄩㄣˊ ㄑㄧㄠˊ ㄅㄧㄣ ㄍㄨㄢˇ。 ㄑㄧㄥˇ ㄨㄣˋ ㄋㄧㄣˊ ˙ㄉㄜ ㄉㄧㄥˋ ㄈㄤˊ ㄏㄠˋ ㄇㄚˇ ㄕˋ ㄉㄨㄛ ㄕㄠˇ？ ㄋㄧㄣˊ ㄒㄧㄤˇ ㄗㄣˇ ˙ㄇㄜ ㄍㄞˇ？"},
+        choices: [
+          {"simplified": "订房号码是H308。我想把入住和退房都推迟一天。", "traditional": "訂房號碼是H308。我想把入住和退房都推遲一天。", "translation": "The booking is H308. I'd like to move check-in and checkout back one day.", "pinyin": "dìng fáng hào mǎ shì H sān líng bā. wǒ xiǎng bǎ rù zhù hé tuì fáng dōu tuī chí yī tiān.", "zhuyin": "ㄉㄧㄥˋ ㄈㄤˊ ㄏㄠˋ ㄇㄚˇ ㄕˋ H ㄙㄢ ㄌㄧㄥˊ ㄅㄚ。 ㄨㄛˇ ㄒㄧㄤˇ ㄅㄚˇ ㄖㄨˋ ㄓㄨˋ ㄏㄜˊ ㄊㄨㄟˋ ㄈㄤˊ ㄉㄡ ㄊㄨㄟ ㄔˊ ㄧ ㄊㄧㄢ。", "audioText": "订房号码是H三零八。我想把入住和退房都推迟一天。", "feedback": "Moving both dates adds a night you won't use. Specify the new check-in and keep August 11 as checkout."},
+          {"simplified": "订房号码是H308。火车改到明早了，我想只把入住改到八月十日，退房日期还是十一日。", "traditional": "訂房號碼是H308。火車改到明早了，我想只把入住改到八月十日，退房日期還是十一日。", "translation": "The booking is H308. My train was moved to tomorrow morning. I'd like to move just check-in to August 10 and still check out on the 11th.", "pinyin": "dìng fáng hào mǎ shì H sān líng bā. huǒ chē gǎi dào míng zǎo le, wǒ xiǎng zhǐ bǎ rù zhù gǎi dào bā yuè shí rì, tuì fáng rì qī hái shì shí yī rì.", "zhuyin": "ㄉㄧㄥˋ ㄈㄤˊ ㄏㄠˋ ㄇㄚˇ ㄕˋ H ㄙㄢ ㄌㄧㄥˊ ㄅㄚ。 ㄏㄨㄛˇ ㄔㄜ ㄍㄞˇ ㄉㄠˋ ㄇㄧㄥˊ ㄗㄠˇ ˙ㄌㄜ， ㄨㄛˇ ㄒㄧㄤˇ ㄓˇ ㄅㄚˇ ㄖㄨˋ ㄓㄨˋ ㄍㄞˇ ㄉㄠˋ ㄅㄚ ㄩㄝˋ ㄕˊ ㄖˋ， ㄊㄨㄟˋ ㄈㄤˊ ㄖˋ ㄑㄧ ㄏㄞˊ ㄕˋ ㄕˊ ㄧ ㄖˋ。", "audioText": "订房号码是H三零八。火车改到明早了，我想只把入住改到八月十日，退房日期还是十一日。", "feedback": "The clerk can find your booking and change the right date."},
+        ],
+        answer: 1,
+        repair: {"simplified": "我查到了。您十日入住，退房日期还是十一日，对吗？", "traditional": "我查到了。您十日入住，退房日期還是十一日，對嗎？", "translation": "I found it. You'll check in on the 10th and still check out on the 11th, right?", "pinyin": "wǒ chá dào le. nín shí rì rù zhù, tuì fáng rì qī hái shì shí yī rì, duì ma?", "zhuyin": "ㄨㄛˇ ㄔㄚˊ ㄉㄠˋ ˙ㄌㄜ。 ㄋㄧㄣˊ ㄕˊ ㄖˋ ㄖㄨˋ ㄓㄨˋ， ㄊㄨㄟˋ ㄈㄤˊ ㄖˋ ㄑㄧ ㄏㄞˊ ㄕˋ ㄕˊ ㄧ ㄖˋ， ㄉㄨㄟˋ ˙ㄇㄚ？"},
+      },
+      {
+        speaker: "Desk clerk",
+        line: {"simplified": "可以，十日还有房。请问您还有什么想先问清楚的吗？", "traditional": "可以，十日還有房。請問您還有什麼想先問清楚的嗎？", "translation": "Yes, we have a room on the 10th. Is there anything you'd like to check first?", "pinyin": "kě yǐ, shí rì hái yǒu fáng. qǐng wèn nín hái yǒu shén me xiǎng xiān wèn qīng chǔ de ma?", "zhuyin": "ㄎㄜˇ ㄧˇ， ㄕˊ ㄖˋ ㄏㄞˊ ㄧㄡˇ ㄈㄤˊ。 ㄑㄧㄥˇ ㄨㄣˋ ㄋㄧㄣˊ ㄏㄞˊ ㄧㄡˇ ㄕㄣˊ ˙ㄇㄜ ㄒㄧㄤˇ ㄒㄧㄢ ㄨㄣˋ ㄑㄧㄥ ㄔㄨˇ ˙ㄉㄜ ˙ㄇㄚ？"},
+        choices: [
+          {"simplified": "改这次订房要付费吗？最晚几点能免费改？", "traditional": "改這次訂房要付費嗎？最晚幾點能免費改？", "translation": "Is there a fee to change this booking? What's the latest I can change it for free?", "pinyin": "gǎi zhè cì dìng fáng yào fù fèi ma? zuì wǎn jǐ diǎn néng miǎn fèi gǎi?", "zhuyin": "ㄍㄞˇ ㄓㄜˋ ㄘˋ ㄉㄧㄥˋ ㄈㄤˊ ㄧㄠˋ ㄈㄨˋ ㄈㄟˋ ˙ㄇㄚ？ ㄗㄨㄟˋ ㄨㄢˇ ㄐㄧˇ ㄉㄧㄢˇ ㄋㄥˊ ㄇㄧㄢˇ ㄈㄟˋ ㄍㄞˇ？", "feedback": "You ask about the change fee and get a deadline you can act on."},
+          {"simplified": "我明天到了再改吧，应该不用付费。", "traditional": "我明天到了再改吧，應該不用付費。", "translation": "I'll change it when I arrive tomorrow. It should be free.", "pinyin": "wǒ míng tiān dào le zài gǎi ba, yīng gāi bù yòng fù fèi.", "zhuyin": "ㄨㄛˇ ㄇㄧㄥˊ ㄊㄧㄢ ㄉㄠˋ ˙ㄌㄜ ㄗㄞˋ ㄍㄞˇ ˙ㄅㄚ， ㄧㄥ ㄍㄞ ㄅㄨˋ ㄩㄥˋ ㄈㄨˋ ㄈㄟˋ。", "feedback": "Ask about the fee and deadline before assuming you can wait until tomorrow."},
+        ],
+        answer: 0,
+        repair: {"simplified": "明天再改的话，费用可能不一样。您想先问一下这次订房的规定吗？", "traditional": "明天再改的話，費用可能不一樣。您想先問一下這次訂房的規定嗎？", "translation": "The cost could be different if you change it tomorrow. Would you like to check the terms of this booking first?", "pinyin": "míng tiān zài gǎi de huà, fèi yòng kě néng bù yí yàng. nín xiǎng xiān wèn yí xià zhè cì dìng fáng de guī dìng ma?", "zhuyin": "ㄇㄧㄥˊ ㄊㄧㄢ ㄗㄞˋ ㄍㄞˇ ˙ㄉㄜ ㄏㄨㄚˋ， ㄈㄟˋ ㄩㄥˋ ㄎㄜˇ ㄋㄥˊ ㄅㄨˋ ㄧˊ ㄧㄤˋ。 ㄋㄧㄣˊ ㄒㄧㄤˇ ㄒㄧㄢ ㄨㄣˋ ㄧˊ ㄒㄧㄚˋ ㄓㄜˋ ㄘˋ ㄉㄧㄥˋ ㄈㄤˊ ˙ㄉㄜ ㄍㄨㄟ ㄉㄧㄥˋ ˙ㄇㄚ？"},
+      },
+      {
+        speaker: "Desk clerk",
+        line: {"simplified": "这次订房今天下午六点前改免费。现在改的话，房费还是每晚三百二十元。您现在要改吗？", "traditional": "這次訂房今天下午六點前改免費。現在改的話，房費還是每晚三百二十元。您現在要改嗎？", "translation": "For this booking, changes are free until six this evening. If you change it now, the rate is still 320 yuan per night. Shall I change it now?", "pinyin": "zhè cì dìng fáng jīn tiān xià wǔ liù diǎn qián gǎi miǎn fèi. xiàn zài gǎi de huà, fáng fèi hái shì měi wǎn sān bǎi èr shí yuán. nín xiàn zài yào gǎi ma?", "zhuyin": "ㄓㄜˋ ㄘˋ ㄉㄧㄥˋ ㄈㄤˊ ㄐㄧㄣ ㄊㄧㄢ ㄒㄧㄚˋ ㄨˇ ㄌㄧㄡˋ ㄉㄧㄢˇ ㄑㄧㄢˊ ㄍㄞˇ ㄇㄧㄢˇ ㄈㄟˋ。 ㄒㄧㄢˋ ㄗㄞˋ ㄍㄞˇ ˙ㄉㄜ ㄏㄨㄚˋ， ㄈㄤˊ ㄈㄟˋ ㄏㄞˊ ㄕˋ ㄇㄟˇ ㄨㄢˇ ㄙㄢ ㄅㄞˇ ㄦˋ ㄕˊ ㄩㄢˊ。 ㄋㄧㄣˊ ㄒㄧㄢˋ ㄗㄞˋ ㄧㄠˋ ㄍㄞˇ ˙ㄇㄚ？"},
+        choices: [
+          {"simplified": "现在改吧。还是两晚，一共六百四十元，对吗？", "traditional": "現在改吧。還是兩晚，一共六百四十元，對嗎？", "translation": "Please change it now. It will still be two nights, 640 yuan total, right?", "pinyin": "xiàn zài gǎi ba. hái shì liǎng wǎn, yī gòng liù bǎi sì shí yuán, duì ma?", "zhuyin": "ㄒㄧㄢˋ ㄗㄞˋ ㄍㄞˇ ˙ㄅㄚ。 ㄏㄞˊ ㄕˋ ㄌㄧㄤˇ ㄨㄢˇ， ㄧ ㄍㄨㄥˋ ㄌㄧㄡˋ ㄅㄞˇ ㄙˋ ㄕˊ ㄩㄢˊ， ㄉㄨㄟˋ ˙ㄇㄚ？", "feedback": "Check the new dates. August 10 to 11 is one night, and there's no change fee before six."},
+          {"simplified": "请现在帮我改吧。十日入住，十一日退房，住一晚，一共三百二十元，对吗？", "traditional": "請現在幫我改吧。十日入住，十一日退房，住一晚，一共三百二十元，對嗎？", "translation": "Please change it now. Check in on the 10th, check out on the 11th, and stay one night for 320 yuan total, correct?", "pinyin": "qǐng xiàn zài bāng wǒ gǎi ba. shí rì rù zhù, shí yī rì tuì fáng, zhù yī wǎn, yī gòng sān bǎi èr shí yuán, duì ma?", "zhuyin": "ㄑㄧㄥˇ ㄒㄧㄢˋ ㄗㄞˋ ㄅㄤ ㄨㄛˇ ㄍㄞˇ ˙ㄅㄚ。 ㄕˊ ㄖˋ ㄖㄨˋ ㄓㄨˋ， ㄕˊ ㄧ ㄖˋ ㄊㄨㄟˋ ㄈㄤˊ， ㄓㄨˋ ㄧ ㄨㄢˇ， ㄧ ㄍㄨㄥˋ ㄙㄢ ㄅㄞˇ ㄦˋ ㄕˊ ㄩㄢˊ， ㄉㄨㄟˋ ˙ㄇㄚ？", "feedback": "You approve the change before six and confirm the new dates and total."},
+        ],
+        answer: 1,
+        repair: {"simplified": "十日住进来，十一日退房。这样是几晚？", "traditional": "十日住進來，十一日退房。這樣是幾晚？", "translation": "Check-in is on the 10th and checkout is on the 11th. How many nights is that?", "pinyin": "shí rì zhù jìn lái, shí yī rì tuì fáng. zhè yàng shì jǐ wǎn?", "zhuyin": "ㄕˊ ㄖˋ ㄓㄨˋ ㄐㄧㄣˋ ㄌㄞˊ， ㄕˊ ㄧ ㄖˋ ㄊㄨㄟˋ ㄈㄤˊ。 ㄓㄜˋ ㄧㄤˋ ㄕˋ ㄐㄧˇ ㄨㄢˇ？"},
+      },
+    ],
+    closing: {"simplified": "对，已经改好了，一共三百二十元。新的订房信息会发到您手机上。", "traditional": "對，已經改好了，一共三百二十元。新的訂房信息會發到您手機上。", "translation": "Yes, I've changed it. The total is 320 yuan. We'll send the updated booking details to your phone.", "pinyin": "duì, yǐ jīng gǎi hǎo le, yī gòng sān bǎi èr shí yuán. xīn de dìng fáng xìn xī huì fā dào nín shǒu jī shàng.", "zhuyin": "ㄉㄨㄟˋ， ㄧˇ ㄐㄧㄥ ㄍㄞˇ ㄏㄠˇ ˙ㄌㄜ， ㄧ ㄍㄨㄥˋ ㄙㄢ ㄅㄞˇ ㄦˋ ㄕˊ ㄩㄢˊ。 ㄒㄧㄣ ˙ㄉㄜ ㄉㄧㄥˋ ㄈㄤˊ ㄒㄧㄣˋ ㄒㄧ ㄏㄨㄟˋ ㄈㄚ ㄉㄠˋ ㄋㄧㄣˊ ㄕㄡˇ ㄐㄧ ㄕㄤˋ。"},
+    takeaway: "Use 只把入住改到 to move the check-in date. Repeat the checkout date and count the nights before confirming the new total.",
+    transfer: {
+      prompt: "Your original booking is May 6–9. Move check-in to May 7, keep checkout on May 9, and ask what time the free change period ends for your booking.",
+      sample: {"simplified": "我想只把入住改到五月七日，九日退房。请问这次订房最晚几点可以免费改？", "traditional": "我想只把入住改到五月七日，九日退房。請問這次訂房最晚幾點可以免費改？", "translation": "I'd like to move just check-in to May 7 and check out on the 9th. What's the latest I can change this booking for free?", "pinyin": "wǒ xiǎng zhǐ bǎ rù zhù gǎi dào wǔ yuè qī rì, jiǔ rì tuì fáng. qǐng wèn zhè cì dìng fáng zuì wǎn jǐ diǎn kě yǐ miǎn fèi gǎi?", "zhuyin": "ㄨㄛˇ ㄒㄧㄤˇ ㄓˇ ㄅㄚˇ ㄖㄨˋ ㄓㄨˋ ㄍㄞˇ ㄉㄠˋ ㄨˇ ㄩㄝˋ ㄑㄧ ㄖˋ， ㄐㄧㄡˇ ㄖˋ ㄊㄨㄟˋ ㄈㄤˊ。 ㄑㄧㄥˇ ㄨㄣˋ ㄓㄜˋ ㄘˋ ㄉㄧㄥˋ ㄈㄤˊ ㄗㄨㄟˋ ㄨㄢˇ ㄐㄧˇ ㄉㄧㄢˇ ㄎㄜˇ ㄧˇ ㄇㄧㄢˇ ㄈㄟˋ ㄍㄞˇ？"},
+    },
+  },
 } satisfies Record<string, LessonInteraction>;
