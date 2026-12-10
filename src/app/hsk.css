@@ -1,0 +1,161 @@
+.level-intro {
+  align-items: start;
+}
+
+.level-intro p {
+  max-width: 54ch;
+  margin: .2rem 0 .45rem;
+}
+
+.level-intro > div > span,
+.syllabus-note,
+.track-nav span {
+  color: #4d6257;
+  font-size: .875rem;
+}
+
+.track-nav,
+.audio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+
+.track-nav button[aria-pressed="true"] {
+  background: #173d30;
+  border-color: #173d30;
+  color: #fff;
+}
+
+.track-nav span {
+  margin-inline-start: auto;
+}
+
+.catalog-card {
+  min-height: 0;
+}
+
+.catalog-card > p:first-child {
+  margin: 0;
+}
+
+.sample-line {
+  margin-top: auto;
+}
+
+.primary-cta,
+.open-course {
+  background: #885111;
+}
+
+.primary-cta:hover,
+.open-course:hover {
+  background: #693d0c;
+}
+
+:is(button, a, summary, input, textarea):focus-visible {
+  outline: 3px solid #1f5d47;
+  outline-offset: 3px;
+}
+
+.lesson-vocabulary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .65rem;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-vocabulary li {
+  display: grid;
+  align-content: start;
+  gap: .2rem;
+  padding: .8rem;
+  background: #f1f6f2;
+  border-radius: .55rem;
+}
+
+.lesson-vocabulary strong,
+.dialogue strong {
+  font-size: 1.15rem;
+}
+
+.dialogue article > button {
+  align-self: start;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.dialogue small {
+  margin-block: .2rem .35rem;
+  line-height: 1.55;
+  color: #4d6257;
+}
+
+.lesson-vocabulary small {
+  color: #526158;
+}
+
+.lesson-plan {
+  margin-top: 1.5rem;
+}
+
+.lesson-plan li + li,
+.scenario-practice li + li {
+  margin-top: .6rem;
+}
+
+.reading-text {
+  font-size: 1.25rem;
+  max-width: 36em;
+  line-height: 1.9;
+  background: #f1f6f2;
+  padding: 1rem;
+  border-radius: .55rem;
+}
+
+.course-panel .quiz {
+  margin-top: 1.25rem;
+  padding: 1rem 0 0;
+  border: 0;
+}
+
+.course-panel summary {
+  width: fit-content;
+  padding: .4rem 0;
+  cursor: pointer;
+}
+
+.quiz-score {
+  margin-bottom: .75rem;
+}
+
+.scenario-practice label {
+  display: block;
+  font-weight: 700;
+}
+
+.scenario-practice textarea {
+  width: 100%;
+  font: inherit;
+  padding: .7rem;
+  margin: .4rem 0 .7rem;
+  border: 1px solid #a7baad;
+  border-radius: .5rem;
+  resize: vertical;
+}
+
+@media (max-width: 700px) {
+  .course-nav {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .track-nav {
+    margin-bottom: .75rem;
+  }
+  .track-nav span {
+    margin-inline-start: 0;
+  }
+}

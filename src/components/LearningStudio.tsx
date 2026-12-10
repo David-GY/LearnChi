@@ -1,14 +1,17 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useDisplayPreferences } from "@/context/DisplayPreferences";
 import type { Language } from "@/lib/types";
-import { cumulativeQuiz } from "@/lib/courseLibrary";
+import { getPracticalLesson } from "@/lib/courseLibrary";
 import { catalogByLanguage, curriculumLevels, hydrateCatalogLesson, type CatalogLesson } from "@/lib/curriculumCatalog";
+import { getHskReview, hskLevels, hskSyllabusUrl, hskTracks } from "@/lib/hskCurriculum";
+import type { HskTrack } from "@/lib/hskTypes";
 import { AssessmentQuiz } from "./AssessmentQuiz";
 import { ConversationCoach } from "./ConversationCoach";
 import { CourseLesson } from "./CourseLesson";
 import { FlashcardDeck } from "./FlashcardDeck";
+import { ScenarioPractice } from "./ScenarioPractice";
 
 type Area = "lesson" | "flashcards" | "conversation" | "assessment";
 type Screen = "home" | "catalog" | "learn";
@@ -18,16 +21,28 @@ export function LearningStudio() {
   const [language, setLanguage] = useState<Language>("mandarin");
   const [screen, setScreen] = useState<Screen>("home");
   const [level, setLevel] = useState("HSK 1");
+  const [track, setTrack] = useState<HskTrack | "All">("All");
   const [selected, setSelected] = useState<CatalogLesson>();
   const [area, setArea] = useState<Area>("lesson");
+  const heading = useRef<HTMLHeadingElement>(null);
+  const lastScreen = useRef<Screen>("home");
   const lessons = catalogByLanguage(language);
   const levels = curriculumLevels(language);
-  const visibleLessons = lessons.filter(item => item.level === level);
+  const levelNumber = language === "mandarin" ? Number(level.slice(4)) : 0;
+  const hskLevel = hskLevels[levelNumber - 1];
+  const levelLessons = lessons.filter(item => item.level === level);
+  const visibleLessons = levelLessons.filter(lesson => !hskLevel || track === "All" || lesson.topic === track);
   const hydratedLesson = useMemo(() => selected ? hydrateCatalogLesson(selected, preferences.characters) : undefined, [selected, preferences.characters]);
+
+  useEffect(() => {
+    if (lastScreen.current !== screen) heading.current?.focus();
+    lastScreen.current = screen;
+  }, [screen]);
 
   const chooseLanguage = (next: Language) => {
     setLanguage(next);
     setLevel(curriculumLevels(next)[0]);
+    setTrack("All");
   };
   const openLesson = (lesson: CatalogLesson) => {
     setSelected(lesson);
@@ -38,8 +53,8 @@ export function LearningStudio() {
   if (screen === "home") return <main className="home-page">
     <header className="brand"><div className="brand-mark">學</div><div><b>LearnChi</b><span>Mandarin + Fil-Chi Hokkien</span></div></header>
     <section className="home-hero">
-      <div><p className="eyebrow">Practical Mandarin + Fil-Chi Hokkien</p><h1>Chinese for real life.</h1><p>Choose your course, writing system, and pronunciation guide.</p></div>
-      <div className="home-stats"><strong>{language === "mandarin" ? "27" : "12"}</strong><span>life-focused lessons</span><strong>{language === "mandarin" ? "HSK 1–9" : "MOE A1–C2"}</strong><span>complete progression</span></div>
+      <div><h1 tabIndex={-1} ref={heading}>Chinese for real life.</h1><p>Practice Mandarin for work, daily life, and travel, or study Fil-Chi Hokkien for home and community.</p></div>
+      <div className="home-stats"><strong>{lessons.length}</strong><span>scenario lessons</span><strong>{language === "mandarin" ? "HSK 1–9" : "MOE A1–C2"}</strong><span>study levels</span></div>
     </section>
     <section className="preference-panel" aria-label="Learning preferences">
       <div className="preference-step"><span>1</span><div><h2>Language</h2><p>Choose the course you want to study.</p><div className="choice-grid two"><button className={language === "mandarin" ? "selected" : ""} onClick={() => chooseLanguage("mandarin")}><b>普通話</b><span>Mandarin</span><small>HSK 1–9</small></button><button className={language === "hokkien" ? "selected" : ""} onClick={() => chooseLanguage("hokkien")}><b>福建話</b><span>Fil-Chi Hokkien</span><small>MOE A1–C2</small></button></div></div></div>
@@ -50,18 +65,32 @@ export function LearningStudio() {
   </main>;
 
   if (screen === "catalog") return <main className="catalog-page">
-    <header className="catalog-header"><div><button className="text-button" onClick={() => setScreen("home")}>← Home & settings</button><p className="eyebrow">{language === "mandarin" ? "New HSK 3.0 pathway" : "Fil-Chi Hokkien pathway"}</p><h1>{language === "mandarin" ? "Mandarin course library" : "Hokkien course library"}</h1><p>{lessons.length} practical lessons for daily, social, academic, and professional life.</p></div><div className="settings-summary"><span>{preferences.characters === "traditional" ? "Traditional" : "Simplified"}</span><span>{language === "mandarin" ? (preferences.mandarinPhonetic === "pinyin" ? "Pinyin" : "Kuoyin") : (preferences.hokkienPhonetic === "poj" ? "POJ" : "Tâi-lô")}</span></div></header>
-    <nav className="difficulty-nav" aria-label="Difficulty levels">{levels.map(item => <button className={item === level ? "active" : ""} onClick={() => setLevel(item)} key={item}>{item}</button>)}</nav>
-    <section className="level-intro"><div><p className="eyebrow">Current level</p><h2>{level}</h2></div><p>{language === "mandarin" ? (Number(level.split(" ")[1]) <= 3 ? "Foundation: build high-frequency language and reliable pronunciation." : Number(level.split(" ")[1]) <= 6 ? "Independent use: handle complex everyday, academic, and workplace situations." : "Advanced mastery: analyze, persuade, and operate professionally with nuance.") : "A proficiency-aligned path grounded in Philippine Chinese home, community, and business life."}</p></section>
-    <section className="catalog-grid">{visibleLessons.map((lesson,index) => <article className="catalog-card" key={lesson.id}><div className="lesson-number">{String(index + 1).padStart(2,"0")}</div><p>{lesson.topic}</p><h2>{lesson.title}</h2><p>{lesson.summary}</p><div className="lesson-meta"><span>30 min</span><span>Grammar</span><span>Quiz</span></div><p className="lesson-focus">{lesson.focus}</p><div className="sample-line"><b>{preferences.characters === "simplified" ? lesson.sample.simplified : lesson.sample.traditional}</b><span>{lesson.sample.phonetic}</span></div><button className="open-course" onClick={() => openLesson(lesson)}>Open lesson →</button></article>)}</section>
+    <header className="catalog-header"><div><button className="text-button" onClick={() => setScreen("home")}>← Home & settings</button><h1 ref={heading} tabIndex={-1}>{language === "mandarin" ? "Mandarin course library" : "Hokkien course library"}</h1><p>{lessons.length} scenario lessons.</p></div><div className="settings-summary"><span>{preferences.characters === "traditional" ? "Traditional" : "Simplified"}</span><span>{language === "mandarin" ? (preferences.mandarinPhonetic === "pinyin" ? "Pinyin" : "Kuoyin") : (preferences.hokkienPhonetic === "poj" ? "POJ" : "Tâi-lô")}</span></div></header>
+    <nav className="difficulty-nav" aria-label="Difficulty levels">{levels.map(item => <button aria-pressed={item === level} className={item === level ? "active" : ""} onClick={() => { setLevel(item); setTrack("All"); }} key={item}>{item}</button>)}</nav>
+    <section className="level-intro">
+      <div><h2>{level}</h2><span>{levelLessons.length} lessons</span></div>
+      <div><p>{hskLevel?.goal ?? (language === "mandarin" ? "Practice extended conversations, writing, and discussion." : "Practice for Philippine Chinese home, community, and business life.")}</p>
+        {hskLevel && <p className="syllabus-note"><a href={hskSyllabusUrl}>HSK 3.0 syllabus</a> · {hskLevel.words.toLocaleString("en-US")} cumulative exam vocabulary entries. LearnChi teaches a selection through scenarios.</p>}
+      </div>
+    </section>
+    {hskLevel && <nav className="track-nav" aria-label="Lesson topics">
+      {(["All", ...hskTracks] as const).map(topic => <button key={topic} aria-pressed={topic === track} onClick={() => setTrack(topic)}>{topic}</button>)}
+      <span aria-live="polite">{visibleLessons.length} shown</span>
+    </nav>}
+    <section className="catalog-grid" aria-label="Lessons">{visibleLessons.map(lesson => <article className="catalog-card" key={lesson.id}>
+      <p className="eyebrow">{lesson.topic}</p><h2>{lesson.title}</h2><p>{lesson.summary}</p>
+      <p className="lesson-focus">{preferences.characters === "traditional" ? (lesson.traditionalFocus ?? lesson.focus) : lesson.focus}</p>
+      <div className="sample-line"><b lang={lesson.language === "mandarin" ? (preferences.characters === "simplified" ? "zh-Hans" : "zh-Hant") : undefined}>{lesson.sample[preferences.characters]}</b><span>{preferences.mandarinPhonetic === "zhuyin" ? (lesson.sample.zhuyin ?? lesson.sample.phonetic) : lesson.sample.phonetic}</span></div>
+      <button className="open-course" onClick={() => openLesson(lesson)} aria-label={`Open lesson: ${lesson.title}`}>Open lesson <span aria-hidden="true">→</span></button>
+    </article>)}</section>
   </main>;
 
   return <main>
-    <header className="site-header"><div><button className="text-button" onClick={() => setScreen("catalog")}>← Course library</button><p className="eyebrow">{selected?.level} · {selected?.topic}</p><h1>LearnChi Studio</h1></div><button onClick={() => setScreen("home")}>Change settings</button></header>
-    <nav className="app-nav">{(["lesson","flashcards","conversation","assessment"] as Area[]).map(item => <button className={area === item ? "active" : ""} onClick={() => setArea(item)} key={item}>{item === "assessment" ? "10-question quiz" : item}</button>)}</nav>
+    <header className="site-header"><div><button className="text-button" onClick={() => setScreen("catalog")}>← Course library</button><p className="eyebrow">{selected?.level} · {selected?.topic}</p><h1 ref={heading} tabIndex={-1}>LearnChi Studio</h1></div><button onClick={() => setScreen("home")}>Change settings</button></header>
+    <nav className="app-nav" aria-label="Study tools">{(["lesson","flashcards","conversation","assessment"] as Area[]).map(item => <button aria-pressed={area === item} className={area === item ? "active" : ""} onClick={() => setArea(item)} key={item}>{item === "assessment" ? (hskLevel ? "Level review" : "Practice quiz") : item}</button>)}</nav>
     {area === "lesson" && hydratedLesson && <CourseLesson key={`${hydratedLesson.id}-${preferences.characters}`} language={language} lesson={hydratedLesson}/>} 
-    {area === "flashcards" && <FlashcardDeck key={language} language={language}/>} 
-    {area === "conversation" && <ConversationCoach key={language} language={language}/>} 
-    {area === "assessment" && <AssessmentQuiz questions={cumulativeQuiz} title="Cumulative 10-question quiz"/>}
+    {area === "flashcards" && <FlashcardDeck key={hydratedLesson?.id} language={language} words={hydratedLesson?.vocabulary}/>}
+    {area === "conversation" && (hydratedLesson?.vocabulary ? <ScenarioPractice lesson={hydratedLesson}/> : <ConversationCoach key={language} language={language}/>)}
+    {area === "assessment" && <AssessmentQuiz key={level} questions={hskLevel ? getHskReview(levelNumber, preferences.characters) : getPracticalLesson(language).quiz} title={hskLevel ? `${level} review` : "Practice quiz"}/>}
   </main>;
 }

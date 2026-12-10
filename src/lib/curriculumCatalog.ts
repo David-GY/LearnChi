@@ -1,3 +1,4 @@
+import { getHskLesson, hskLessons, makeHskLesson } from "./hskCurriculum";
 import { getPracticalLesson, type PracticalLesson } from "./courseLibrary";
 import type { CharacterSystem, Language } from "./types";
 
@@ -10,26 +11,31 @@ export interface CatalogLesson {
   title: string;
   summary: string;
   focus: string;
+  traditionalFocus?: string;
   vocabularyIds: string[];
-  sample: { simplified: string; traditional: string; phonetic: string; translation: string };
+  sample: { simplified: string; traditional: string; phonetic: string; zhuyin?: string; translation: string };
 }
 
 const m = (level:number, slug:string, topic:string, title:string, summary:string, focus:string, simplified:string, traditional:string, phonetic:string, translation:string, vocabularyIds:string[]):CatalogLesson => ({id:`hsk-${level}-${slug}`,language:"mandarin",level:`HSK ${level}`,levelOrder:level,topic,title,summary,focus,vocabularyIds,sample:{simplified,traditional,phonetic,translation}});
 const h = (level:string, order:number, slug:string, topic:string, title:string, summary:string, focus:string, hanji:string, phonetic:string, translation:string, vocabularyIds:string[]):CatalogLesson => ({id:`hokkien-${level.toLowerCase()}-${slug}`,language:"hokkien",level:`MOE ${level}`,levelOrder:order,topic,title,summary,focus,vocabularyIds,sample:{simplified:hanji,traditional:hanji,phonetic,translation}});
 
 export const curriculumCatalog: CatalogLesson[] = [
-  m(1,"introductions","People","Meet someone new","Exchange names, nationality, and a simple greeting.","是 identification sentences","我是大卫，很高兴认识你。","我是大衛，很高興認識你。","wǒ shì Dàwèi, hěn gāoxìng rènshi nǐ","I’m David. Nice to meet you.",["i","you","good","friend"]),
-  m(1,"family","Family","Introduce your family","Name close relatives and say who someone is.","的 for simple possession","这是我的家人。","這是我的家人。","zhè shì wǒ de jiārén","This is my family.",["i","family","have","good"]),
-  m(1,"cafe","Food","Order a simple meal","Ask for rice, water, and basic café items.","想 + verb for polite wants","我想吃饭，也想喝水。","我想吃飯，也想喝水。","wǒ xiǎng chīfàn, yě xiǎng hē shuǐ","I’d like a meal and water.",["eat","drink","want-soft","thanks"]),
-  m(2,"schedule","Daily life","Plan your weekday","Talk about today, tomorrow, work, and school.","Time before the verb","我明天要去学校。","我明天要去學校。","wǒ míngtiān yào qù xuéxiào","I’m going to school tomorrow.",["today","tomorrow","go","school","want"]),
-  m(2,"shopping","Shopping","Buy everyday necessities","Ask prices, quantities, and whether something is available.","多少钱 and measure-word questions","这个多少钱？","這個多少錢？","zhège duōshao qián","How much is this?",["have","none","can","thanks"]),
-  m(2,"directions","Transport","Find your way around town","Ask where a place is and follow short directions.","在 for location","学校在哪里？","學校在哪裡？","xuéxiào zài nǎlǐ","Where is the school?",["go","school","home","can"]),
-  m(3,"doctor","Health","Explain a health problem","Describe symptoms and understand basic advice.","了 for a change of state","我今天不太舒服。","我今天不太舒服。","wǒ jīntiān bú tài shūfu","I don’t feel very well today.",["today","not","can","home"]),
-  m(3,"travel","Travel","Check in and solve travel needs","Handle a hotel arrival, dates, and simple requests.","先…再… sequencing","我们先回酒店，再去吃饭。","我們先回酒店，再去吃飯。","wǒmen xiān huí jiǔdiàn, zài qù chīfàn","We’ll return to the hotel first, then eat.",["go","eat","today","tomorrow"]),
-  m(3,"hobbies","Leisure","Talk about hobbies","Compare free-time interests and make weekend plans.","比 comparisons","看电影比在家工作有意思。","看電影比在家工作有意思。","kàn diànyǐng bǐ zài jiā gōngzuò yǒuyìsi","Watching a film is more interesting than working at home.",["home","work","friend","want-soft"]),
-  m(4,"meetings","Work","Participate in a meeting","Offer an opinion, agree politely, and assign a next step.","把 for handling tasks","请把报告发给大家。","請把報告發給大家。","qǐng bǎ bàogào fā gěi dàjiā","Please send the report to everyone.",["work","can","you","thanks"]),
-  m(4,"housing","Home","Rent an apartment","Discuss location, facilities, rent, and household rules.","除了…以外","除了房租以外，还要付水电费。","除了房租以外，還要付水電費。","chúle fángzū yǐwài, hái yào fù shuǐdiànfèi","Besides rent, utilities must also be paid.",["home","have","none","can"]),
-  m(4,"relationships","Social life","Handle invitations gracefully","Invite, accept, decline, and give a tactful reason.","虽然…但是…","虽然我很想去，但是明天要工作。","雖然我很想去，但是明天要工作。","suīrán wǒ hěn xiǎng qù, dànshì míngtiān yào gōngzuò","Although I’d like to go, I work tomorrow.",["friend","go","tomorrow","work"]),
+  ...hskLessons.map((lesson): CatalogLesson => {
+    const sample = lesson.dialogue[0];
+    return {
+      id: lesson.id,
+      language: "mandarin",
+      level: `HSK ${lesson.level}`,
+      levelOrder: lesson.level,
+      topic: lesson.track,
+      title: lesson.title,
+      summary: lesson.summary,
+      focus: lesson.grammar.name.simplified,
+      traditionalFocus: lesson.grammar.name.traditional,
+      vocabularyIds: [],
+      sample: { ...sample.text, phonetic: sample.text.pinyin, translation: sample.translation },
+    };
+  }),
   m(5,"news","Media","Discuss a news story","Summarize an event and separate fact from opinion.","据…报道 for sourcing","据新闻报道，新的政策下月实施。","據新聞報道，新的政策下月實施。","jù xīnwén bàodào, xīn de zhèngcè xiàyuè shíshī","According to the news, the policy begins next month.",["today","have","not","can"]),
   m(5,"environment","Community","Debate an environmental choice","Explain causes, consequences, and practical solutions.","不仅…而且…","这个计划不仅省钱，而且减少浪费。","這個計劃不僅省錢，而且減少浪費。","zhège jìhuà bùjǐn shěngqián, érqiě jiǎnshǎo làngfèi","The plan saves money and reduces waste.",["can","not","work","family"]),
   m(5,"complaint","Services","Resolve a service complaint","Describe a problem firmly and negotiate a remedy.","既然…就…","既然商品有问题，就应该退款。","既然商品有問題，就應該退款。","jìrán shāngpǐn yǒu wèntí, jiù yīnggāi tuìkuǎn","Since the product is faulty, it should be refunded.",["have","can","not","thanks"]),
@@ -64,6 +70,9 @@ export const curriculumLevels = (language: Language) => [...new Set(curriculumCa
 export const catalogByLanguage = (language: Language) => curriculumCatalog.filter(item => item.language === language);
 
 export function hydrateCatalogLesson(entry: CatalogLesson, characters: CharacterSystem): PracticalLesson {
+  const hsk = getHskLesson(entry.id);
+  if (hsk) return makeHskLesson(hsk, characters);
+
   const base = getPracticalLesson(entry.language);
   const target = characters === "simplified" ? entry.sample.simplified : entry.sample.traditional;
   const topicGrammar = {

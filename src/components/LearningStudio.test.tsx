@@ -37,4 +37,37 @@ describe("LearningStudio", () => {
     expect(screen.getByRole("button", { name: "MOE A1" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "MOE C2" })).toBeInTheDocument();
   });
+
+  it("filters by topic and uses the lesson's own vocabulary and pronunciation settings", async () => {
+    const user = userEvent.setup();
+    renderStudio();
+    await user.click(screen.getByRole("button", { name: /Kuoyin/i }));
+    await user.click(screen.getByRole("button", { name: /Browse Mandarin lessons/i }));
+    await user.click(screen.getByRole("button", { name: "HSK 4" }));
+    await user.click(screen.getByRole("button", { name: "Travel" }));
+    expect(screen.getByRole("button", { name: "Travel" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.queryByRole("heading", { name: "Discuss terms with a supplier" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /open lesson: rebook/i }));
+    expect(screen.getByText("晚點")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Speaking" }));
+    expect(screen.getByText(/ㄑㄧㄢˊ ㄧ/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "flashcards" }));
+    await user.click(screen.getByRole("button", { name: "Flip flashcard" }));
+    expect(screen.getByText("to be delayed")).toBeInTheDocument();
+  });
+
+  it("scores a reading response and lets the learner retry", async () => {
+    const user = userEvent.setup();
+    renderStudio();
+    await user.click(screen.getByRole("button", { name: /Browse Mandarin lessons/i }));
+    await user.click(screen.getByRole("button", { name: /open lesson: greet a visitor/i }));
+    await user.click(screen.getByRole("button", { name: "Reading" }));
+    const submit = screen.getByRole("button", { name: "Submit quiz" });
+    expect(submit).toBeDisabled();
+    await user.click(screen.getByRole("radio", { name: "She works here." }));
+    await user.click(submit);
+    expect(screen.getByRole("status")).toHaveTextContent("1 / 1");
+    await user.click(screen.getByRole("button", { name: "Try again" }));
+    expect(submit).toBeDisabled();
+  });
 });

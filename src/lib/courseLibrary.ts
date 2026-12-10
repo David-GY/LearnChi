@@ -1,4 +1,5 @@
 import type { Language } from "./types";
+import type { HskWord } from "./hskTypes";
 
 export interface LearningCard {
   id: string; simplified: string; traditional: string; meaning: string; memoryTip: string;
@@ -6,10 +7,26 @@ export interface LearningCard {
   hokkien: { poj: string; tailo: string; example: string };
 }
 export interface GrammarPoint { id: string; name: string; pattern: string; explanation: string; examples: { target: string; translation: string }[]; }
-export interface LessonSegment { id: string; minutes: number; skill: "grammar"|"speaking"|"listening"|"review"; title: string; instructions: string; }
-export interface ListeningTask { id: string; prompt: string; transcript: string; translation: string; choices: string[]; answer: number; }
+export interface LessonSegment { id: string; minutes: number; skill: "grammar"|"speaking"|"listening"|"reading"|"review"; title: string; instructions: string; }
+export interface ListeningTask { id: string; prompt: string; transcript: string; translation: string; choices: string[]; answer: number; audioText?: string; explanation?: string; }
 export interface CourseQuizQuestion { id: string; prompt: string; choices: string[]; answer: number; explanation: string; }
-export interface PracticalLesson { id:string; language:Language; title:string; durationMinutes:30; scenario:string; outcomes:string[]; segments:LessonSegment[]; vocabularyIds:string[]; grammar:GrammarPoint[]; dialogue:{speaker:string;target:string;phonetic:string;translation:string}[]; speakingPrompts:string[]; listening:ListeningTask[]; quiz:CourseQuizQuestion[]; }
+export interface PracticalLesson {
+  id: string;
+  language: Language;
+  title: string;
+  durationMinutes: 30;
+  scenario: string;
+  outcomes: string[];
+  segments: LessonSegment[];
+  vocabularyIds: string[];
+  vocabulary?: HskWord[];
+  grammar: GrammarPoint[];
+  dialogue: { speaker: string; target: string; phonetic: string; zhuyin?: string; audioText?: string; translation: string }[];
+  speakingPrompts: string[];
+  listening: ListeningTask[];
+  reading?: { text: string; translation: string; question: CourseQuizQuestion };
+  quiz: CourseQuizQuestion[];
+}
 
 const card = (id:string, simplified:string, traditional:string, meaning:string, pinyin:string, zhuyin:string, poj:string, tailo:string, mandarinExample:string, hokkienExample:string, memoryTip:string): LearningCard => ({ id,simplified,traditional,meaning,memoryTip,mandarin:{pinyin,zhuyin,example:mandarinExample},hokkien:{poj,tailo,example:hokkienExample} });
 export const learningCards: LearningCard[] = [
