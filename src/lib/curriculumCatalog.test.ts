@@ -76,6 +76,12 @@ describe("difficulty curriculum", () => {
     expect(catalogByLanguage("hokkien")).toHaveLength(12);
   });
 
+  it("uses the duplication reading in the technical rollout reply", () => {
+    const sample = interactions["hsk-9-leadership"]?.transfer.sample;
+    expect(sample?.pinyin).toContain("qù chóng");
+    expect(sample?.zhuyin).toContain("ㄑㄩˋ ㄔㄨㄥˊ");
+  });
+
   it("hydrates every card into distinct practical lesson content", () => {
     const ids = curriculumCatalog.map(item => hydrateCatalogLesson(item,"traditional").id);
     const titles = curriculumCatalog.map(item => hydrateCatalogLesson(item,"traditional").title);
